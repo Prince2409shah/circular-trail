@@ -103,9 +103,9 @@ def test_migration_creates_all_tables(session: Session) -> None:
     assert expected <= tables
 
 
-def test_migration_head_is_0002(alembic_cfg: Config) -> None:
+def test_migration_head_is_0003(alembic_cfg: Config) -> None:
     script = ScriptDirectory.from_config(alembic_cfg)
-    assert script.get_current_head() == "0002"
+    assert script.get_current_head() == "0003"
 
 
 def test_downgrade_then_upgrade_round_trip(alembic_cfg: Config) -> None:
@@ -275,3 +275,45 @@ def test_as_of_returns_document_order_not_text_order(session: Session) -> None:
         add_version(session, p, f, f"text of {path}", date(2020, 1, 1), None)
     rows = provisions_as_of(session, "rbi-order-test", date(2024, 1, 1))
     assert [r.path for r in rows] == ["2", "5A", "10", "Annex I/1"]
+
+
+# --- Phase 1.3 additions (migration 0003) --------------------------------------------------
+
+
+def test_unknown_change_kind_is_rejected(session: Session) -> None:
+    md = add_instrument(session, "rbi-md-kyc-2016")
+    other = add_instrument(session, "rbi-circ-x", "circular")
+    session.add(
+        Relation(
+            relation_type="AMENDS",
+            change_kind="rewritten",
+            source_instrument_id=other.id,
+            target_instrument_id=md.id,
+            evidence_text="x",
+            extraction_method="footnote_regex",
+        )
+    )
+    with pytest.raises(IntegrityError, match="ck_relations_change_kind"):
+        session.flush()
+
+
+def test_gazette_notification_from_goi_is_accepted(session: Session) -> None:
+    session.add(
+        Instrument(
+            instrument_key="goi-gsr-538e",
+            regulator="GOI",
+            instrument_type="gazette_notification",
+            title="G.S.R. 538(E)",
+        )
+    )
+    session.flush()
+
+
+def test_rbi_id_is_unique(session: Session) -> None:
+    a = add_instrument(session, "rbi-circ-a", "circular")
+    a.rbi_id = 12497
+    session.flush()
+    b = add_instrument(session, "rbi-circ-b", "circular")
+    b.rbi_id = 12497
+    with pytest.raises(IntegrityError, match="uq_instruments_rbi_id"):
+        session.flush()

@@ -40,10 +40,21 @@ NAMING_CONVENTION = {
     "pk": "pk_%(table_name)s",
 }
 
-REGULATORS = ("RBI", "SEBI")
-INSTRUMENT_TYPES = ("master_direction", "direction", "circular", "amendment")
+# GOI: Gazette notifications of the Government of India (PML Rules amendments) that RBI
+# footnotes cite as the source of a change.
+REGULATORS = ("RBI", "SEBI", "GOI")
+INSTRUMENT_TYPES = (
+    "master_direction",
+    "direction",
+    "circular",
+    "amendment",
+    "gazette_notification",
+)
 DATE_BASES = ("explicit", "inferred", "uncertain")
 RELATION_TYPES = ("AMENDS", "SUPERSEDES", "WITHDRAWS", "REFERS_TO", "EQUIVALENT_TO")
+# What an AMENDS/WITHDRAWS edge did to the target clause. Phase 1.4 treats them differently:
+# an inserted clause had no earlier version; an amended one did; a deleted one stops.
+CHANGE_KINDS = ("amended", "inserted", "deleted")
 EXTRACTION_METHODS = ("footnote_regex", "text_regex", "llm", "manual")
 
 
@@ -71,6 +82,9 @@ class Instrument(Base):
     title: Mapped[str] = mapped_column(Text)
     reference_no: Mapped[str | None] = mapped_column(Text)
     issued_on: Mapped[date | None] = mapped_column(Date)
+    # The Id in an RBI notification URL (NotificationUser.aspx?Id=12497). One circular found
+    # through a footnote link and the same circular saved as a page become one row.
+    rbi_id: Mapped[int | None] = mapped_column(Integer, unique=True)
 
 
 class SourceFile(Base):
@@ -154,6 +168,9 @@ class Relation(Base):
             name="effective_basis",
         ),
         CheckConstraint("confidence IS NULL OR confidence BETWEEN 0 AND 1", name="confidence"),
+        CheckConstraint(
+            f"change_kind IS NULL OR {_in('change_kind', CHANGE_KINDS)}", name="change_kind"
+        ),
         # An instrument never amends itself; longer cycles are handled by the CYCLE clause in
         # queries.amendment_chain, because a CHECK can only see one row.
         CheckConstraint("source_instrument_id <> target_instrument_id", name="no_self_link"),
@@ -179,6 +196,7 @@ class Relation(Base):
     # NULL means a document-level relation; filled means it acts on one clause.
     target_provision_id: Mapped[int | None] = mapped_column(ForeignKey("provisions.id"))
     effective_on: Mapped[date | None] = mapped_column(Date)
+    change_kind: Mapped[str | None] = mapped_column(String(16))
     effective_basis: Mapped[str | None] = mapped_column(String(16))
     evidence_text: Mapped[str] = mapped_column(Text)
     evidence_source_file_id: Mapped[int | None] = mapped_column(ForeignKey("source_files.id"))
