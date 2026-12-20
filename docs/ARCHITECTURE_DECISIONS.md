@@ -40,8 +40,10 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-005: HTML-first ingestion for RBI
 
-- **Status:** proposed (2026-12-20), confirm in Phase 1.
-- **Decision:** parse RBI notification HTML pages as the primary source; PDFs only as fallback.
+- **Status:** proposed, blocked on access check (2026-12-20).
+- **Decision:** parse RBI notification HTML pages as the primary source; PDFs only as fallback. No automated download until RBI's access rules are confirmed.
+- **Access check so far:** on 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 with an "Unauthorised Access" page. The crawl rules are therefore unknown, and automated access is not confirmed as permitted. Other pages were not tested from that machine.
 - **Why:** the PDF host returned a bot-check page to automated fetches; HTML keeps paragraph structure and footnote links, which parse more reliably than PDF layout.
 - **Trade-off:** some annexes and tables exist only as PDFs and may need manual download.
-- **Interview answer:** "I picked the source format that is both permitted for automated access and structurally richer, and kept PDFs as a fallback."
+- **Fallback:** save the small corpus by hand in a normal browser and parse the saved HTML files. The block is not to be bypassed (no disguising the script as a browser).
+- **Interview answer:** "I choose a source only after confirming its access rules. RBI's site refused my script, so I did not work around the block; because the corpus is small, manual download is the fallback. HTML is my preferred format because it keeps paragraph structure and footnote links."

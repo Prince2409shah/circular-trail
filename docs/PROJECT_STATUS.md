@@ -20,7 +20,7 @@ Phase 0 (setup and corpus spike): **complete pending review of these docs.**
 
 ## Not done / known gaps
 
-- robots.txt for rbi.org.in not yet checked from a home connection.
+- RBI crawl rules still unknown: fetching `https://www.rbi.org.in/robots.txt` with a script from Prince's machine on 2026-12-20 returned HTTP 418 "Unauthorised Access". Next: open it in a normal browser.
 - Footnote list and repeal chapter of the KYC directions not yet extracted.
 - No ingestion code yet.
 
@@ -30,6 +30,7 @@ $0.00 spent of $10.00.
 
 ## Blockers
 
+- Automated download of RBI pages is on hold until access rules are confirmed (ADR-005). Fallback: download the small corpus by hand. This does not block the schema work below.
 - Low free RAM (~0.9 GB with containers up): close browsers while working; `docker compose stop` when done.
 
 ## Exact next task
