@@ -40,10 +40,20 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-005: HTML-first ingestion for RBI
 
-- **Status:** proposed, blocked on access check (2026-12-20).
+- **Status:** accepted for the file format (HTML first, PDF fallback); how files are collected is decided in ADR-006 (2026-12-20).
 - **Decision:** parse RBI notification HTML pages as the primary source; PDFs only as fallback. No automated download until RBI's access rules are confirmed.
-- **Access check so far:** on 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 with an "Unauthorised Access" page. The crawl rules are therefore unknown, and automated access is not confirmed as permitted. Other pages were not tested from that machine.
+- **Access check:** on 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 with an "Unauthorised Access" page. The crawl rules are therefore unknown, and automated access is not confirmed as permitted. Opening the same URL in Prince's normal browser also showed "You are not authorized to view this page". Other pages were not tested by script from that machine.
 - **Why:** the PDF host returned a bot-check page to automated fetches; HTML keeps paragraph structure and footnote links, which parse more reliably than PDF layout.
 - **Trade-off:** some annexes and tables exist only as PDFs and may need manual download.
 - **Fallback:** save the small corpus by hand in a normal browser and parse the saved HTML files. The block is not to be bypassed (no disguising the script as a browser).
 - **Interview answer:** "I choose a source only after confirming its access rules. RBI's site refused my script, so I did not work around the block; because the corpus is small, manual download is the fallback. HTML is my preferred format because it keeps paragraph structure and footnote links."
+
+## ADR-006: Manual collection of RBI documents with a hash manifest
+
+- **Status:** accepted (2026-12-20).
+- **Original approach:** a polite scraper with scheduled ingestion.
+- **Decision:** Prince saves RBI pages in a normal browser (Save as "Webpage, HTML only") into `data/raw/rbi/`. That folder is git-ignored, so RBI files are not redistributed. A committed manifest, `corpus/manifest.csv`, records `doc_key`, `source_url`, `saved_as`, `retrieved_on`, `sha256` and `notes` for each file. Ingestion reads local files only and is idempotent on `sha256`. "Scheduled ingestion" becomes "ingest new files dropped into the folder".
+- **Why:** `https://www.rbi.org.in/robots.txt` returned HTTP 418 to a script and "not authorized" in a browser, so no crawl rules could be read. The corpus is small (estimated 40 to 120 pages).
+- **Trade-offs:** manual effort; no automatic alerts when RBI changes a page; human error when saving (mitigated by hash and parse checks).
+- **Production alternative:** a licensed data feed or written permission from RBI.
+- **Interview answer:** "When the source refused automated access and published no rules, I didn't work around it; I collected a small corpus by hand and made it reproducible with a hashed manifest."

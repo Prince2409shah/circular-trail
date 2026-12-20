@@ -6,7 +6,7 @@ Date: 2026-12-20. Goal: decide whether historical versions of the KYC rules can 
 
 Historical reconstruction is feasible but must be built from **amendment circulars + footnotes**, not from downloaded snapshots. RBI updates directions in place ("Updated as on ..."), so the live page only shows the latest text. Ingestion should be **HTML-first**: the notification HTML pages are fetchable, while the `rbidocs.rbi.org.in` PDF host returned a human-verification (bot check) page to an automated fetch.
 
-**Access caveat:** "fetchable" means the pages could be read through a web fetch tool from the cloud; it does not mean automated access is permitted. On 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 "Unauthorised Access", so the crawl rules are unknown. No crawler until they are confirmed; the fallback is downloading the small corpus by hand.
+**Access caveat:** "fetchable" means the pages could be read through a web fetch tool from the cloud; it does not mean automated access is permitted. On 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 "Unauthorised Access", and the same URL showed "not authorized" in a normal browser, so the crawl rules are unknown. There will be no crawler: pages are saved by hand (ADR-006).
 
 ## Documents inspected
 
@@ -29,11 +29,12 @@ Historical reconstruction is feasible but must be built from **amendment circula
 ## Open items (carry into Phase 1)
 
 - [x] Request `https://www.rbi.org.in/robots.txt` from Prince's machine (it was not reachable from the cloud environment). Result on 2026-12-20: HTTP 418 "Unauthorised Access" to a script.
-- [ ] Open robots.txt and the site's terms in a normal browser and record the access rules.
-- [ ] Decide between automated and manual download based on those rules (ADR-005).
+- [x] Open robots.txt in a normal browser. Result on 2026-12-20: "You are not authorized to view this page".
+- [x] Decide between automated and manual download: manual, with a hash manifest (ADR-006).
+- [ ] Read the RBI site's terms of use in a normal browser and record anything about reuse.
 - [ ] Read the repeal chapter and annexes of the 2025 NBFC direction.
 - [ ] Extract the footnote list of the 2016 MD (HTML) and count distinct amending circulars.
 - [ ] Find other surviving "Updated as on" snapshot pages for the 2016 MD.
-- [ ] Confirm whether the PDF host blocks only automated fetches; if so, HTML stays the primary source.
+- [ ] Check whether PDFs open in a normal browser, for annexes that exist only as PDF.
 
 Sources were read through a web fetch tool on 2026-12-20; facts marked "not yet verified" were not visible in the fetched portion.
