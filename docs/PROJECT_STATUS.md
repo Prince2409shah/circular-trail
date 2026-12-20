@@ -21,8 +21,8 @@ Phase 0 (setup and corpus spike): **complete pending review of these docs.**
 ## Not done / known gaps
 
 - RBI crawl rules could not be read: on 2026-12-20 robots.txt returned HTTP 418 to a script and "not authorized" in a normal browser. Collection is manual (ADR-006).
-- No RBI documents collected yet: `corpus/manifest.csv` has only its header row.
-- Footnote list and repeal chapter of the KYC directions not yet extracted.
+- First 4 RBI pages saved and listed in `corpus/manifest.csv`. The amendment circulars cited in the 2016 footnotes are not collected yet.
+- Footnotes not yet extracted into structured data.
 - No ingestion code yet.
 
 ## Budget
@@ -31,11 +31,8 @@ $0.00 spent of $10.00.
 
 ## Blockers
 
-- First batch of 4 RBI pages is pending from Prince, saved by hand into `data/raw/rbi/` (ADR-006). This does not block the schema work below.
 - Low free RAM (~0.9 GB with containers up): close browsers while working; `docker compose stop` when done.
 
 ## Exact next task
 
 Phase 1, step 1: design the PostgreSQL schema for `documents`, `clause_versions` (with validity range) and `relations`, learning SQL basics on these tables, with the first Alembic migration.
-
-In parallel (Prince): save the first 4 RBI pages as "Webpage, HTML only" into `data/raw/rbi/`, then add their rows to `corpus/manifest.csv`.
