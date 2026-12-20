@@ -99,7 +99,21 @@ def test_deleted_paragraphs_are_flagged(case: tuple[str, ParsedDocument]) -> Non
     assert expected <= {p.path for p in doc.provisions if p.is_deleted}
 
 
-def test_main_body_has_no_duplicate_paths(case: tuple[str, ParsedDocument]) -> None:
-    """Duplicates get a '#2' suffix and a warning; in the main body that means a parse bug."""
+def test_main_body_has_no_duplicate_text_labels(case: tuple[str, ParsedDocument]) -> None:
+    """A '#2' path on a label typed in the text means the nesting went wrong.
+
+    '#2' on a synthesised label is allowed: the page itself has two lists sharing a label.
+    """
     _, doc = case
-    assert [p.path for p in doc.provisions if p.annex is None and "#" in p.path] == []
+    bad = [
+        p.path
+        for p in doc.provisions
+        if p.annex is None and "#" in p.path and p.label_source == "text"
+    ]
+    assert bad == []
+
+
+def test_known_shared_list_labels(case: tuple[str, ParsedDocument]) -> None:
+    key, doc = case
+    shared = [p.path for p in doc.provisions if p.annex is None and "#" in p.path]
+    assert shared == (["23(i)#2"] if key == "md-kyc-2016-current" else [])

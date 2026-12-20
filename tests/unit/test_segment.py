@@ -77,7 +77,7 @@ def test_sup_marker_is_removed_before_reading_the_number(old: ParsedDocument) ->
 
 
 def test_inserted_and_undotted_numbers(old: ParsedDocument) -> None:
-    expected = ["1", "2", "3", "4", "5", "5A", "10", "11A", "15", "18", "33A", "74"]
+    expected = ["1", "2", "3", "4", "5", "5A", "10", "11A", "15", "18", "24", "25", "33A", "74"]
     assert old.top_level_numbers() == expected
 
 
@@ -129,6 +129,28 @@ def test_heading_label_after_plain_text_starts_a_new_group(old: ParsedDocument) 
     assert paths["18(b)(i)(a)"].label_source == "synthesised"
     assert paths["18(b)(ii)"].text.startswith("Disruption")
     assert "18(ii)(a)" not in paths
+
+
+def test_items_wrapped_in_a_span_are_still_items(old: ParsedDocument) -> None:
+    """RBI colours amended items as <ol><li/><span><li/></span></ol>; keep them as items."""
+    paths = by_path(old)
+    assert paths["24(ii)"].text == "The account shall be monitored."
+    assert paths["24(ii)"].footnote_refs == ["7"]
+    assert paths["24(iii)"].text.startswith("The relaxation")
+
+
+def test_second_list_sharing_a_label_is_flagged(old: ParsedDocument) -> None:
+    assert by_path(old)["24(i)#2"].text == "nine"
+    assert "two lists share the label '24(i)'; stored as 24(i)#2" in old.warnings
+
+
+def test_lettered_head_inside_a_paragraph_is_a_clause(old: ParsedDocument) -> None:
+    """'B. Responsibilities ...' followed by 'i. Ordering RE:' is 25(B), not a section."""
+    paths = by_path(old)
+    assert paths["25(A)(ii)"].text.startswith("Domestic")
+    assert paths["25(B)(i)(a)"].label_source == "synthesised"
+    assert paths["25(B)(ii)"].text == "Beneficiary RE:"
+    assert paths["25(C)(i)"].heading == "Obligations in respect of unregulated entities"
 
 
 # --- lists, continuations, headings --------------------------------------------------------
@@ -207,7 +229,7 @@ def test_footnote_continuation_paragraphs_are_joined(old: ParsedDocument) -> Non
 
 def test_no_warnings_on_clean_pages(new: ParsedDocument, old: ParsedDocument) -> None:
     assert new.warnings == []
-    assert old.warnings == []
+    assert old.warnings == ["two lists share the label '24(i)'; stored as 24(i)#2"]
 
 
 def test_unknown_footnote_marker_is_a_warning() -> None:

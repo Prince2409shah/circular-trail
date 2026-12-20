@@ -14,6 +14,7 @@ Each block does exactly one thing:
 
 import re
 from dataclasses import dataclass, field
+from itertools import pairwise
 from typing import Literal
 
 from circulartrail.ingestion.html_rbi import Block, RawPage
@@ -209,7 +210,12 @@ class Segmenter:
             n = 2
             while f"{path}#{n}" in self.paths:
                 n += 1
-            self.warnings.append(f"duplicate path {path!r}; stored as {path}#{n}")
+            if source == "synthesised":
+                # Two unlabelled lists under one clause, e.g. 23 has (i)-(iii) and later
+                # (a)-(i): the page itself gives both an "(i)". Not a parser error.
+                self.warnings.append(f"two lists share the label {path!r}; stored as {path}#{n}")
+            else:
+                self.warnings.append(f"duplicate path {path!r}; stored as {path}#{n}")
             path = f"{path}#{n}"
         self.paths.add(path)
         self.drafts.append(
@@ -243,7 +249,7 @@ class Segmenter:
 
     # --- block handlers --------------------------------------------------------------------
 
-    def _structural(self, b: Block) -> bool:
+    def _structural(self, b: Block, nxt: Block | None = None) -> bool:
         """Chapter, annex, section heading or signature. Returns True if handled."""
         text = b.text
         if len(text) < 200 and (m := _CHAPTER.match(text)) and (b.is_head or b.centered):
@@ -266,13 +272,25 @@ class Segmenter:
         if (
             self.mode == "body"
             and b.is_head
-            and (_SECTION.match(text) or (b.centered and not _NUMBER.match(text)))
+            and (
+                (_SECTION.match(text) and self._section_not_clause(text, nxt))
+                or (b.centered and not _NUMBER.match(text))
+            )
         ):
             # "B. Applicability", "Part II - ...", or a chapter's title on its own line.
             self.pending_heading = text
             return True
         # The word "Introduction" on its own line adds nothing to the introduction text.
         return self.mode == "intro" and b.is_head and text.lower().startswith("introduction")
+
+    def _section_not_clause(self, text: str, nxt: Block | None) -> bool:
+        """'B. Applicability' before paragraph 3 is a section heading; 'B. Responsibilities
+        of ordering RE ...' inside paragraph 64, followed by 'i. Ordering RE:', is clause 64(B).
+        The next block decides: a new numbered paragraph means it was a section heading.
+        """
+        if text.startswith("Part") or self.top is None or nxt is None:
+            return True
+        return bool(_NUMBER.match(nxt.text) or _CHAPTER.match(nxt.text))
 
     def _numbered(self, b: Block) -> bool:
         m = _NUMBER.match(b.text)
@@ -346,7 +364,9 @@ class Segmenter:
         self._new(label, source, None, text, b.refs)
 
     def run(self) -> list[ParsedProvision]:
-        for b in self.blocks:
+        texts = [i for i, b in enumerate(self.blocks) if b.kind == "p" and b.text]
+        following = {a: self.blocks[b] for a, b in pairwise(texts)}
+        for i, b in enumerate(self.blocks):
             if self.mode == "end":
                 continue
             if b.kind == "list_start":
@@ -372,7 +392,7 @@ class Segmenter:
             if not b.text:
                 self._append("", b.refs)
                 continue
-            if self._structural(b):
+            if self._structural(b, following.get(i)):
                 continue
             if self.mode == "intro":
                 self._append(b.text, b.refs)

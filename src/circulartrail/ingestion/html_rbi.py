@@ -112,6 +112,23 @@ def _list_type(el: Tag) -> str:
     return str(declared) if declared else "1"
 
 
+def _list_items(el: Tag) -> list[Tag]:
+    """Direct items of a list, looking through wrappers: RBI colours amended items with
+    <ol><li>..</li><span style="color: Orchid"><li>..</li></span></ol>, which is invalid HTML
+    but is how the page marks a change. A wrapper without items is returned as is.
+    """
+    items: list[Tag] = []
+    for child in el.children:
+        if not isinstance(child, Tag):
+            continue
+        if child.name == "li" or child.name in ("ol", "ul"):
+            items.append(child)
+            continue
+        inner = [li for li in child.find_all("li") if li.find_parent(["ol", "ul"]) is el]
+        items.extend(inner or [child])
+    return items
+
+
 class _Flattener:
     def __init__(self) -> None:
         self.blocks: list[Block] = []
@@ -163,9 +180,7 @@ class _Flattener:
         self.blocks.append(Block("list_start", list_type=kind))
         start = int(str(el.get("start", "1")) or 1) if str(el.get("start", "1")).isdigit() else 1
         index = start - 1
-        for li in el.children:
-            if not isinstance(li, Tag):
-                continue
+        for li in _list_items(el):
             if li.name != "li":
                 # Stray markup between items (seen in RBI pages): keep it with the last item.
                 text, refs = text_and_refs(li)
