@@ -21,6 +21,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    Integer,
     MetaData,
     String,
     Text,
@@ -92,12 +93,20 @@ class SourceFile(Base):
 
 class Provision(Base):
     __tablename__ = "provisions"
-    __table_args__ = (UniqueConstraint("instrument_id", "path"),)
+    __table_args__ = (
+        UniqueConstraint("instrument_id", "path"),
+        Index("ix_provisions_instrument_id_ordinal", "instrument_id", "ordinal"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     instrument_id: Mapped[int] = mapped_column(ForeignKey("instruments.id"))
-    path: Mapped[str] = mapped_column(String(64))  # e.g. "63(9)", "Annex I.3"
+    path: Mapped[str] = mapped_column(String(64))  # e.g. "63(9)", "Annex I/3"
     heading: Mapped[str | None] = mapped_column(Text)
+    # Position in the instrument's current consolidated text. Paths are labels, not sort keys:
+    # as text "10" < "2", and "5A", "33B", "Annex I/3" defeat any simple natural sort.
+    # Not unique on purpose: a re-parse can shift positions, and a provision that disappears
+    # from a newer page keeps its old ordinal until 1.4 marks it withdrawn.
+    ordinal: Mapped[int] = mapped_column(Integer)
 
 
 class ProvisionVersion(Base):

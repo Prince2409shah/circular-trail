@@ -88,7 +88,7 @@ def add_edge(session: Session, source: Instrument, target: Instrument, on: date)
 def paragraph(session: Session) -> tuple[Instrument, Provision, SourceFile]:
     md = add_instrument(session, "rbi-md-kyc-2016")
     f = add_file(session, md, "md-kyc-2016-current")
-    p = Provision(instrument_id=md.id, path="38(b)")
+    p = Provision(instrument_id=md.id, path="38(b)", ordinal=1)
     session.add(p)
     session.flush()
     return md, p, f
@@ -103,9 +103,9 @@ def test_migration_creates_all_tables(session: Session) -> None:
     assert expected <= tables
 
 
-def test_migration_head_is_0001(alembic_cfg: Config) -> None:
+def test_migration_head_is_0002(alembic_cfg: Config) -> None:
     script = ScriptDirectory.from_config(alembic_cfg)
-    assert script.get_current_head() == "0001"
+    assert script.get_current_head() == "0002"
 
 
 def test_downgrade_then_upgrade_round_trip(alembic_cfg: Config) -> None:
@@ -262,3 +262,16 @@ def test_btree_gist_extension_installed(session: Session) -> None:
         text("SELECT 1 FROM pg_extension WHERE extname = 'btree_gist'")
     ).scalar()
     assert installed == 1
+
+
+def test_as_of_returns_document_order_not_text_order(session: Session) -> None:
+    """Regression test for the Phase 1.1 bug: ORDER BY path put "10" before "2"."""
+    md = add_instrument(session, "rbi-order-test")
+    f = add_file(session, md, "order-test")
+    for ordinal, path in enumerate(["2", "5A", "10", "Annex I/1"], start=1):
+        p = Provision(instrument_id=md.id, path=path, ordinal=ordinal)
+        session.add(p)
+        session.flush()
+        add_version(session, p, f, f"text of {path}", date(2020, 1, 1), None)
+    rows = provisions_as_of(session, "rbi-order-test", date(2024, 1, 1))
+    assert [r.path for r in rows] == ["2", "5A", "10", "Annex I/1"]

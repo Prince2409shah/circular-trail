@@ -18,7 +18,7 @@ _AS_OF_SQL = text(
     JOIN instruments AS i ON i.id = p.instrument_id
     WHERE i.instrument_key = :instrument_key
       AND v.valid_period @> CAST(:as_of AS date)
-    ORDER BY p.path
+    ORDER BY p.ordinal, p.path
     """
 )
 
