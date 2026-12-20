@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: circulartrail
+          POSTGRES_USER: circulartrail
+          POSTGRES_PASSWORD: circulartrail
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U circulartrail"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      qdrant:
+        image: qdrant/qdrant:v1.20.1
+        ports: ["6333:6333"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src tests
+      - run: uv run pytest
+      - name: Wait for Qdrant
+        run: for i in $(seq 1 30); do curl -sf http://localhost:6333/readyz && break; sleep 2; done
+      - run: uv run pytest -m integration
