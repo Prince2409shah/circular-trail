@@ -1,0 +1,5 @@
+doc_key,source_url,saved_as,retrieved_on,sha256,notes
+md-kyc-2016-current,https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566,data/raw/rbi/md-kyc-2016-current.html,2026-12-20,8d9676f32fb877af0de232e975ffe9a094bd79fd177ac0d6f48913eadd8f21a2,updated as on 2025-08-14
+md-kyc-2016-asof-2018-07-12,https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10292&Mode=0,data/raw/rbi/md-kyc-2016-asof-2018-07-12.html,2026-12-20,53397ba59e5c4b102991cffa8c73e412f822d2125d7b4a770698b655bc1031c1,updated as on 2018-07-12
+nbfc-kyc-2025,https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12943&Mode=0,data/raw/rbi/nbfc-kyc-2025.html,2026-12-20,2889e3fec4cdbcf27a01221658168b17f97ff73071e5d23d4a1700ace4b1ca0f,updated as on 2025-12-29; annexes I and II are PDF only
+nbfc-kyc-2025-amend-2025-12-29,https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13236,data/raw/rbi/nbfc-kyc-2025-amend-2025-12-29.html,2026-12-20,aa884e3f18ee5c8b55a306e8b9fc93f74ecdd56d5908558855349bdfc310695a,amendment dated 2025-12-29; no updated-as-on line

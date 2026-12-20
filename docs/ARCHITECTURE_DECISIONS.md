@@ -1,0 +1,59 @@
+# Architecture decisions
+
+Each entry: context, decision, alternatives, trade-offs, upgrade path, and how to explain it in an interview. Budget-driven compromises also record the original approach and estimated savings.
+
+## ADR-001: PostgreSQL as system of record; Neo4j and Redis deferred
+
+- **Status:** accepted (2026-12-19). Neo4j revisited by experiment in Phase 4.
+- **Original approach:** Neo4j + Qdrant + PostgreSQL + Redis from the start.
+- **Decision:** PostgreSQL holds documents, clause versions, validity intervals, relation edges and logs. Qdrant holds vectors. Amendment chains are recursive CTEs over an edges table. Redis only if a measured latency or cost need appears.
+- **Why:** the corpus is a few thousand clause versions and edges; four stores mean dual writes that can disagree and ~1.5 GB extra RAM on a 16 GB laptop that already runs low.
+- **Savings:** $0 direct (all local), but avoids RAM pressure and sync bugs; avoids a paid always-on VM sized for four databases.
+- **Trade-offs:** multi-hop path queries are more verbose in SQL than Cypher; no graph visualisation tooling out of the box.
+- **Production alternative:** a dedicated graph store (Neo4j) as a read model rebuilt from Postgres, plus Redis for hot query caching.
+- **Upgrade path:** Phase 4 compares SQL CTE vs Cypher on resolution correctness, latency and code complexity; Neo4j is added as a rebuildable read model if it wins.
+- **Interview answer:** "The graph is a capability, not a database. At our scale Postgres recursive CTEs resolve amendment chains correctly with one source of truth; I measured whether Neo4j improved anything before adding a second store."
+
+## ADR-002: First corpus is RBI KYC for NBFCs
+
+- **Status:** accepted (2026-12-19).
+- **Decision:** one domain end to end: KYC Master Direction 2016, its amendment circulars, the 28 Nov 2025 NBFC KYC Directions and later amendments, plus directly cross-referenced directions. SEBI only after RBI passes its gates.
+- **Why:** dense amendment history, partial amendments, varied effective dates, and the Nov 2025 consolidation as a natural temporal trap. Small enough to verify by hand.
+- **Trade-off:** results may not generalise to other domains; stated explicitly in the README.
+- **Interview answer:** "I reduced scale, not depth: one domain with every hard temporal case beats thousands of documents I can't verify."
+
+## ADR-003: Native Windows + PowerShell instead of WSL2
+
+- **Status:** accepted (2026-12-19), at Prince's preference.
+- **Decision:** develop in PowerShell on Windows 11 with Docker Desktop; repo at `C:\dev\circular-trail` (outside OneDrive); `.gitattributes` forces LF; CI on Linux is the portability check.
+- **Trade-offs:** less Linux practice now; path and line-ending differences possible; no Makefile (use `uv run` commands).
+- **Upgrade path:** deployment phase uses a Linux host; Linux skills are picked up there.
+- **Interview answer:** "Developer comfort on Windows, with Linux CI as the contract that the code is portable."
+
+## ADR-004: No local LLM; Gemini free tier for development
+
+- **Status:** accepted (2026-12-19).
+- **Original approach:** optionally run an LLM locally (Ollama).
+- **Decision:** no local LLM (Iris Xe GPU, 16 GB RAM). Gemini Flash-Lite free tier during development behind a provider-agnostic client with caching; paid tier only for final reported runs, with explicit approval. `CT_ALLOW_PAID_LLM_CALLS=false` and `CT_MAX_USD_PER_RUN=0` by default.
+- **Trade-offs:** free-tier content may be used by Google to improve products (acceptable for public circulars, not for private data); rate limits are not published and can change.
+- **Interview answer:** "Hardware ruled out local generation, so I made the LLM swappable, cached every response, and enforced a dollar cap in config."
+
+## ADR-005: HTML-first ingestion for RBI
+
+- **Status:** accepted for the file format (HTML first, PDF fallback); how files are collected is decided in ADR-006 (2026-12-20).
+- **Decision:** parse RBI notification HTML pages as the primary source; PDFs only as fallback. No automated download until RBI's access rules are confirmed.
+- **Access check:** on 2026-12-20 a script on Prince's machine requested `https://www.rbi.org.in/robots.txt` and got HTTP 418 with an "Unauthorised Access" page. The crawl rules are therefore unknown, and automated access is not confirmed as permitted. Opening the same URL in Prince's normal browser also showed "You are not authorized to view this page". Other pages were not tested by script from that machine.
+- **Why:** the PDF host returned a bot-check page to automated fetches; HTML keeps paragraph structure and footnote links, which parse more reliably than PDF layout.
+- **Trade-off:** some annexes and tables exist only as PDFs and may need manual download.
+- **Fallback:** save the small corpus by hand in a normal browser and parse the saved HTML files. The block is not to be bypassed (no disguising the script as a browser).
+- **Interview answer:** "I choose a source only after confirming its access rules. RBI's site refused my script, so I did not work around the block; because the corpus is small, manual download is the fallback. HTML is my preferred format because it keeps paragraph structure and footnote links."
+
+## ADR-006: Manual collection of RBI documents with a hash manifest
+
+- **Status:** accepted (2026-12-20).
+- **Original approach:** a polite scraper with scheduled ingestion.
+- **Decision:** Prince saves RBI pages in a normal browser (Save as "Webpage, HTML only") into `data/raw/rbi/`. That folder is git-ignored, so RBI files are not redistributed. A committed manifest, `corpus/manifest.csv`, records `doc_key`, `source_url`, `saved_as`, `retrieved_on`, `sha256` and `notes` for each file. Ingestion reads local files only and is idempotent on `sha256`. "Scheduled ingestion" becomes "ingest new files dropped into the folder".
+- **Why:** `https://www.rbi.org.in/robots.txt` returned HTTP 418 to a script and "not authorized" in a browser, so no crawl rules could be read. The corpus is small (estimated 40 to 120 pages).
+- **Trade-offs:** manual effort; no automatic alerts when RBI changes a page; human error when saving (mitigated by hash and parse checks).
+- **Production alternative:** a licensed data feed or written permission from RBI.
+- **Interview answer:** "When the source refused automated access and published no rules, I didn't work around it; I collected a small corpus by hand and made it reproducible with a hashed manifest."

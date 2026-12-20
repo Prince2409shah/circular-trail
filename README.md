@@ -3,13 +3,19 @@
 Time-aware regulatory RAG over RBI circulars and Master Directions.
 An informational research tool, not legal advice.
 
-## Local setup (WSL2)
+## Local setup (Windows, PowerShell)
 
-```bash
-cp .env.example .env          # then edit values
+Needs [uv](https://docs.astral.sh/uv/) and Docker Desktop (running).
+
+```powershell
+Copy-Item .env.example .env   # then edit values
 uv sync                       # creates .venv from uv.lock
 docker compose up -d          # Postgres + Qdrant
 docker compose ps             # both should show "healthy"
 uv run pytest                 # unit tests
 uv run pytest -m integration  # needs the services running
 ```
+
+With the values from `.env.example`, Postgres listens on `127.0.0.1:5433` (not the usual 5432,
+so it does not clash with a PostgreSQL installed directly on Windows). Qdrant is on
+`127.0.0.1:6333`.
