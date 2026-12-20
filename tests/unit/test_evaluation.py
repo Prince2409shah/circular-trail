@@ -44,8 +44,8 @@ def test_read_gold_skips_unlabelled_and_none_rows(tmp_path: Path) -> None:
     p = tmp_path / "g.csv"
     p.write_text(
         "footnote,target_path,change_kind,source_ref,effective_on,notes\n"
-        "1,3,amended,DOR.AML.REC.111/14.01.001/2023-24,2023-10-17,\n"
-        "1,4,amended,DOR.AML.REC.111/14.01.001/2023-24,2023-10-17,on two clauses\n"
+        "1,3,amended,DOR.AML.REC.111/14.01.001/2023-24,2023-04-28,\n"
+        "1,4,amended,DOR.AML.REC.111/14.01.001/2023-24,2023-04-28,on two clauses\n"
         "2,,none,,,a plain note\n"
         "3,,,,,\n",
         encoding="utf-8",

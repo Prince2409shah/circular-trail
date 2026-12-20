@@ -21,7 +21,7 @@ from circulartrail.storage.queries import amendment_chain
 
 pytestmark = pytest.mark.integration
 
-REF_111 = "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023"
+REF_111 = "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023"
 REF_46 = "Inserted vide DOR.AML.REC.46/14.01.001/2021-22 dated May 10, 2021"
 
 

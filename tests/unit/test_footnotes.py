@@ -61,7 +61,7 @@ def test_reference_spellings_normalise_to_one_key(raw: str, canonical: str, key:
 def test_amended_vide_circular_with_link() -> None:
     ch = read_footnote(
         note(
-            "Amended vide circular DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023",
+            "Amended vide circular DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023",
             ids=(12497,),
         )
     )
@@ -70,7 +70,7 @@ def test_amended_vide_circular_with_link() -> None:
     assert ch.source is not None
     assert ch.source.key == "rbi-circ-dor-aml-rec-111-2023-24"
     assert ch.source.rbi_id == 12497
-    assert ch.effective_on == date(2023, 10, 17)
+    assert ch.effective_on == date(2023, 4, 28)
     assert ch.effective_basis == "inferred"
 
 
@@ -153,7 +153,7 @@ def test_consolidated_and_shifted_raise_a_warning() -> None:
     """Footnote 135: three paragraphs merged; footnote 82: text moved elsewhere."""
     ch = read_footnote(
         note(
-            "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023. "
+            "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023. "
             "Paragraphs 51, 52 and 53 consolidated into paragraph 51."
         )
     )
@@ -162,7 +162,7 @@ def test_consolidated_and_shifted_raise_a_warning() -> None:
 
 def test_several_link_ids_are_reported() -> None:
     ch = read_footnote(
-        note("Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023", ids=(1, 2))
+        note("Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023", ids=(1, 2))
     )
     assert ch.source is not None and ch.source.rbi_id is None
     assert any("several" in w for w in ch.warnings)

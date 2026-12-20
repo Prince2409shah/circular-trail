@@ -7,10 +7,12 @@ footnotes.read_footnote says what one footnote records. This module adds the pag
 - the RBI Id of each cited circular, agreed across all footnotes that cite it. When one
   footnote's link disagrees with the majority, its date decides who made the slip:
   * same date as the majority: the link is the slip; it is overruled and reported.
-  * different date: the printed number is the slip. Footnote 138 of the KYC page prints
-    DOR.AML.REC.111/2023-24 "dated April 28, 2023" and links Id 12042, while the 60 other
-    REC.111 footnotes say October 17, 2023 and link Id 12497. Two facts (date, link) against
-    one (number): the footnote is attributed to its own link, and reported.
+    Footnote 138 of the KYC page is this case: it prints DOR.AML.REC.111/2023-24 dated
+    April 28, 2023, exactly like the 60 other REC.111 footnotes, but links Id 12042 where
+    they link 12497. Nothing but the link disagrees, so it is attributed to 12497.
+  * different date: the printed number is the likelier slip (date and link, two facts,
+    against one), so the footnote follows its own link, and is reported. Not seen on the
+    pages so far; kept because it is the honest reading if it ever happens.
 
 Output is a plan (FootnoteRelations), not database rows; load.load_relations writes it.
 """

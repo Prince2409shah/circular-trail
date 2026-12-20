@@ -33,7 +33,7 @@ under the first one.
 | target_path | the clause the superscript sits on, written as the parser writes paths: paragraph, then each bracket level | `38(a)(ii)`, `5A`, `Annex I/3` |
 | change_kind | `amended`, `inserted` or `deleted`, from the first word of the footnote. `none` if the footnote records no change | `inserted` |
 | source_ref | the document that made the change, copied as printed. Copy the reference number if there is one; otherwise the G.S.R. number; otherwise "amendment dated <date>"; otherwise the link's Id | `DOR.AML.REC.111/14.01.001/2023-24` |
-| effective_on | the date printed after "dated", as YYYY-MM-DD. Leave empty if there is no date or it is unreadable | `2023-10-17` |
+| effective_on | the date printed after "dated", as YYYY-MM-DD. Leave empty if there is no date or it is unreadable | `2023-04-28` |
 | notes | anything odd: a link that points to a different circular than the text, "consolidated", "shifted", a broken date | `link goes to Id 12042` |
 
 Spelling differences in references do not matter ("REC. 46" and "REC.No.46" are scored as

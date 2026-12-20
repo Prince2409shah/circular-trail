@@ -2,10 +2,10 @@
 
 A footnote on a consolidated Master Direction looks like
 
-    Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023
+    Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023
 
 which says: the circular DOR.AML.REC.111/2023-24 amended the clause carrying this footnote,
-on (or from) October 17, 2023. This module turns that sentence into a FootnoteChange.
+on (or from) April 28, 2023. This module turns that sentence into a FootnoteChange.
 
 It is pure: text in, data out, no database and no page. Everything it is unsure about goes
 into `warnings` or `skip_reason`, never into a silent guess.
@@ -54,7 +54,7 @@ _RBI_REF = re.compile(
 )
 _GSR = re.compile(r"\bG\s*\.?\s*S\s*\.?\s*R\s*\.?\s*(\d+)\s*\(\s*E\s*\)", re.IGNORECASE)
 _UNNAMED_AMENDMENT = re.compile(r"\bamendment\s+dated\b", re.IGNORECASE)
-# "dated October 17, 2023": the date that belongs to the cited document. Taking the first
+# "dated April 28, 2023": the date that belongs to the cited document. Taking the first
 # date after "dated" avoids picking up a date quoted inside the old wording.
 _DATED = re.compile(r"\bdated\s+(.{0,40})", re.IGNORECASE)
 # Words that mean the change moved or merged text: the target is not simply "this clause".

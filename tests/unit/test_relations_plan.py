@@ -13,7 +13,7 @@ from circulartrail.ingestion.models import (
 )
 from circulartrail.ingestion.relations import extract_relations
 
-REF_111 = "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023"
+REF_111 = "Amended vide DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023"
 INTERIM = Path(__file__).resolve().parents[2] / "data" / "interim"
 
 
@@ -64,19 +64,19 @@ def test_minority_link_is_overruled_and_reported() -> None:
 
 
 def test_a_misprinted_number_follows_its_own_link_and_date() -> None:
-    """Footnote 138 verbatim: REC.111 'dated April 28, 2023', link 12042. Every other REC.111
-    footnote says October 17, 2023 and links 12497. Date and link outvote the number."""
-    real_138 = "Inserted vide circular DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023."
+    """Hypothetical (not on the pages so far): a footnote prints REC.111 but with REC.44's
+    date, October 17, 2023, and links REC.44's Id 12549. Date and link outvote the number."""
+    odd = "Inserted vide circular DOR.AML.REC.111/14.01.001/2023-24 dated October 17, 2023."
     plan = extract_relations(
         doc(
-            [prov("1", 1, ["1"]), prov("2", 2, ["2"]), prov("52", 3, ["138"])],
-            [fn("1", REF_111, 12497), fn("2", REF_111, 12497), fn("138", real_138, 12042)],
+            [prov("1", 1, ["1"]), prov("2", 2, ["2"]), prov("9", 3, ["9"])],
+            [fn("1", REF_111, 12497), fn("2", REF_111, 12497), fn("9", odd, 12549)],
         )
     )
     src = {e.change.number: e.change.source for e in plan.edges}
-    assert src["138"] is not None and src["138"].key == "rbi-notification-12042"
+    assert src["9"] is not None and src["9"].key == "rbi-notification-12549"
     assert src["1"] is not None and src["1"].rbi_id == 12497
-    assert any("footnote 138" in w and "slip" in w for w in plan.warnings)
+    assert any("footnote 9" in w and "slip" in w for w in plan.warnings)
 
 
 def test_a_tie_records_no_id() -> None:
@@ -122,10 +122,13 @@ def test_real_page_every_footnote_handled(kyc: ParsedDocument) -> None:
     assert handled == {f.number for f in kyc.footnotes}
 
 
-def test_real_page_footnote_138_follows_its_link(kyc: ParsedDocument) -> None:
+def test_real_page_footnote_138_link_is_overruled(kyc: ParsedDocument) -> None:
+    """138 has the same number and date as the 60 other REC.111 footnotes; only its link
+    (12042) differs, so the link is the slip."""
     plan = extract_relations(kyc)
     e138 = [e for e in plan.edges if e.change.number == "138"]
-    assert e138 and all(e.change.source and e.change.source.rbi_id == 12042 for e in e138)
+    assert e138 and all(e.change.source and e.change.source.rbi_id == 12497 for e in e138)
+    assert any(w.startswith("footnote 138: links Id 12042") for w in plan.warnings)
 
 
 def test_real_nbfc_footnote_is_read() -> None:
