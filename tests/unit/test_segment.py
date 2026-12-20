@@ -77,19 +77,8 @@ def test_sup_marker_is_removed_before_reading_the_number(old: ParsedDocument) ->
 
 
 def test_inserted_and_undotted_numbers(old: ParsedDocument) -> None:
-    assert old.top_level_numbers() == [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "5A",
-        "10",
-        "11A",
-        "15",
-        "33A",
-        "74",
-    ]
+    expected = ["1", "2", "3", "4", "5", "5A", "10", "11A", "15", "18", "33A", "74"]
+    assert old.top_level_numbers() == expected
 
 
 def test_nested_labels_build_paths(new: ParsedDocument) -> None:
@@ -120,6 +109,26 @@ def test_dot_and_bare_roman_labels(old: ParsedDocument) -> None:
     paths = by_path(old)
     assert paths["3(a)(i)"].text.startswith("\u201cAadhaar")
     assert paths["3(a)(xi)"].text.startswith("\u201cGroup")
+
+
+def test_label_form_separates_levels(old: ParsedDocument) -> None:
+    """(a) and a. are different levels: a. under xviii. must not close (a)."""
+    paths = by_path(old)
+    assert paths["3(a)(xviii)(a)"].text.startswith("Where the customer is a company")
+    assert paths["3(a)(xviii)(a)(2)"].label_source == "synthesised"
+    assert paths["3(a)(xviii)(b)"].text.startswith("Where the customer is a partnership")
+    assert paths["3(a)(xix)"].text.startswith("\u201cCertified Copy")
+    assert paths["3(b)(i)"].text.startswith("\u201cCustomer")
+
+
+def test_heading_label_after_plain_text_starts_a_new_group(old: ParsedDocument) -> None:
+    """'...adhere to the following:' then 'a) V-CIP Infrastructure' gives 18(a), not 18(ii)(a)."""
+    paths = by_path(old)
+    assert paths["18(a)"].text == "V-CIP Infrastructure"
+    assert paths["18(a)(ii)"].text.startswith("The RE shall ensure end-to-end")
+    assert paths["18(b)(i)(a)"].label_source == "synthesised"
+    assert paths["18(b)(ii)"].text.startswith("Disruption")
+    assert "18(ii)(a)" not in paths
 
 
 # --- lists, continuations, headings --------------------------------------------------------

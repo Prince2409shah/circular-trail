@@ -95,10 +95,21 @@ def synthesise(list_type: str, index: int) -> tuple[Style, str]:
     return "arabic", str(index)
 
 
+Form = Literal["paren", "close", "dot", "list"]  # (a)  a)  a.  <ol> item
+
+_FIRST = {"a", "i", "1", "A"}
+_CONTINUATION_WORDS = ("provided", "explanation", "illustration", "note", "further", "it is")
+
+
 @dataclass
 class Level:
+    """One open level of numbering. Style AND form identify a level: in the 2016 Direction
+    "(a)" and "a." are different levels (3(a)(iv) "Beneficial Owner" has a. b. c. d. under it).
+    """
+
     style: Style
     label: str
+    form: Form = "paren"
     synthetic: bool = False
 
 
@@ -110,11 +121,11 @@ def _next_alpha(label: str) -> set[str]:
     return {label[0] + chr(ord(label[-1]) + 1), chr(ord(label[0]) + 1) * len(label)}
 
 
-def resolve_style(token: str, stack: list[Level]) -> Style:
+def resolve_style(token: str, stack: list[Level], form: Form = "paren") -> Style:
     """Decide what kind of label a token is. Only (i), (v), (x) are truly ambiguous.
 
     (i) right after (h) continues the letters; (v) after (iv) continues the numerals.
-    With no evidence either way, (i) starts a new roman level.
+    Levels written in the same form are the evidence; with none, (i) starts a roman level.
     """
     if token.isdigit() or token[:-1].isdigit():
         return "arabic"
@@ -126,8 +137,9 @@ def resolve_style(token: str, stack: list[Level]) -> Style:
         return "roman"
     if is_alpha and not is_roman:
         return "alpha"
-    alpha = next((lv for lv in reversed(stack) if lv.style == "alpha"), None)
-    roman = next((lv for lv in reversed(stack) if lv.style == "roman"), None)
+    same_form = [lv for lv in stack if lv.form == form] or stack
+    alpha = next((lv for lv in reversed(same_form) if lv.style == "alpha"), None)
+    roman = next((lv for lv in reversed(same_form) if lv.style == "roman"), None)
     if alpha is not None and token in _next_alpha(alpha.label):
         return "alpha"
     if roman is not None and token == to_roman(from_roman(roman.label) + 1):
@@ -171,6 +183,7 @@ class Segmenter:
         self.drafts: list[_Draft] = []
         self.paths: set[str] = set()
         self.current: int | None = None
+        self.after_text = False  # plain text was appended since the last label
         self.warnings: list[str] = []
 
     # --- provision helpers -----------------------------------------------------------------
@@ -224,6 +237,8 @@ class Segmenter:
         draft = self.drafts[self.current]
         if text:
             draft.parts.append(text)
+            if not text.lower().startswith(_CONTINUATION_WORDS) and not text.startswith("\u2022"):
+                self.after_text = True
         draft.refs.extend(refs)
 
     # --- block handlers --------------------------------------------------------------------
@@ -274,7 +289,7 @@ class Segmenter:
                 )
                 return False
             self.last_top_int = as_int
-        self.top, self.stack, self.lists = number, [], []
+        self.top, self.stack, self.lists, self.after_text = number, [], [], False
         heading = rest if b.is_head else self.pending_heading
         self.pending_heading = None
         inner = _LABEL.match(rest)
@@ -288,16 +303,33 @@ class Segmenter:
 
     def _labelled(self, b: Block, m: re.Match[str]) -> None:
         token = next(g for g in m.groups() if g)
-        style = resolve_style(token, self.stack)
+        form: Form = "paren" if m["paren"] else "close" if m["close"] else "dot"
+        style = resolve_style(token, self.stack, form)
         rest = b.text[m.end() :]
         same = next(
-            (i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i].style == style), None
+            (
+                i
+                for i in range(len(self.stack) - 1, -1, -1)
+                if self.stack[i].style == style and self.stack[i].form == form
+            ),
+            None,
         )
         floor = len(self.lists[-1].parent_stack) if self.lists else 0
         if same is not None and same >= floor:
             self.stack = self.stack[:same]
-        self.stack.append(Level(style, token))
+        elif self._starts_new_group(token, rest, b):
+            # "...shall adhere to the following:" then "a) V-CIP Infrastructure": a new
+            # group of the top-level paragraph, not a child of the clause before it.
+            self.stack = []
+        self.stack.append(Level(style, token, form))
+        self.after_text = False
         self._new(token, "text", rest if b.is_head else None, rest, b.refs)
+
+    def _starts_new_group(self, token: str, rest: str, b: Block) -> bool:
+        heading_like = b.is_head or (
+            len(rest) <= 60 and rest[:1].isupper() and not rest.rstrip().endswith((".", ";", ","))
+        )
+        return token in _FIRST and heading_like and self.after_text and bool(self.stack)
 
     def _list_item(self, b: Block) -> None:
         ctx = self.lists[-1] if self.lists else None
@@ -310,7 +342,7 @@ class Segmenter:
         m = _LABEL.match(text)
         if m and next(g for g in m.groups() if g) == label:
             source, text = "text", text[m.end() :]
-        self.stack = [*ctx.parent_stack, Level(style, label, synthetic=True)]
+        self.stack = [*ctx.parent_stack, Level(style, label, "list", synthetic=True)]
         self._new(label, source, None, text, b.refs)
 
     def run(self) -> list[ParsedProvision]:
