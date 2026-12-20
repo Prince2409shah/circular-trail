@@ -63,6 +63,22 @@ def test_minority_link_is_overruled_and_reported() -> None:
     assert any("footnote 138" in w and "12042" in w for w in plan.warnings)
 
 
+def test_a_misprinted_number_follows_its_own_link_and_date() -> None:
+    """Footnote 138 verbatim: REC.111 'dated April 28, 2023', link 12042. Every other REC.111
+    footnote says October 17, 2023 and links 12497. Date and link outvote the number."""
+    real_138 = "Inserted vide circular DOR.AML.REC.111/14.01.001/2023-24 dated April 28, 2023."
+    plan = extract_relations(
+        doc(
+            [prov("1", 1, ["1"]), prov("2", 2, ["2"]), prov("52", 3, ["138"])],
+            [fn("1", REF_111, 12497), fn("2", REF_111, 12497), fn("138", real_138, 12042)],
+        )
+    )
+    src = {e.change.number: e.change.source for e in plan.edges}
+    assert src["138"] is not None and src["138"].key == "rbi-notification-12042"
+    assert src["1"] is not None and src["1"].rbi_id == 12497
+    assert any("footnote 138" in w and "slip" in w for w in plan.warnings)
+
+
 def test_a_tie_records_no_id() -> None:
     plan = extract_relations(
         doc([prov("1", 1, ["1"]), prov("2", 2, ["2"])], [fn("1", REF_111, 5), fn("2", REF_111, 6)])
@@ -106,7 +122,19 @@ def test_real_page_every_footnote_handled(kyc: ParsedDocument) -> None:
     assert handled == {f.number for f in kyc.footnotes}
 
 
-def test_real_page_footnote_138_is_reconciled(kyc: ParsedDocument) -> None:
+def test_real_page_footnote_138_follows_its_link(kyc: ParsedDocument) -> None:
     plan = extract_relations(kyc)
     e138 = [e for e in plan.edges if e.change.number == "138"]
-    assert e138 and all(e.change.source and e.change.source.rbi_id == 12497 for e in e138)
+    assert e138 and all(e.change.source and e.change.source.rbi_id == 12042 for e in e138)
+
+
+def test_real_nbfc_footnote_is_read() -> None:
+    path = INTERIM / "nbfc-kyc-2025.json"
+    if not path.exists():
+        pytest.skip("run the parser first: data/interim/nbfc-kyc-2025.json is missing")
+    d = ParsedDocument.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    plan = extract_relations(d)
+    assert plan.skipped == {}
+    assert [(e.target_path, e.change.effective_basis) for e in plan.edges] == [
+        ("63(9)(iv)", "explicit")
+    ]

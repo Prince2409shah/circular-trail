@@ -166,3 +166,20 @@ def test_several_link_ids_are_reported() -> None:
     )
     assert ch.source is not None and ch.source.rbi_id is None
     assert any("several" in w for w in ch.warnings)
+
+
+def test_with_effect_from_gives_an_explicit_date() -> None:
+    """The 2025 NBFC Direction's footnote 1, verbatim."""
+    ch = read_footnote(
+        note(
+            "Inserted with effect from December 29, 2025 vide Reserve Bank of India "
+            "(Non-Banking Financial Companies – Know Your Customer) Amendment Directions, "  # noqa: RUF001 (verbatim from the page)
+            "2025 dated December 29, 2025",
+            ids=(13236,),
+        )
+    )
+    assert ch.skip_reason is None
+    assert ch.change_kind == "inserted"
+    assert ch.source is not None and ch.source.key == "rbi-notification-13236"
+    assert (ch.effective_on, ch.effective_basis) == (date(2025, 12, 29), "explicit")
+    assert ch.issued_on == date(2025, 12, 29)

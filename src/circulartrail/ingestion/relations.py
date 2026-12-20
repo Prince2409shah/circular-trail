@@ -4,15 +4,20 @@ footnotes.read_footnote says what one footnote records. This module adds the pag
 
 - the target: every provision whose text carries that footnote's marker. One footnote can sit
   on several clauses, and one clause can carry several footnotes.
-- the RBI Id of each cited circular, agreed across all footnotes that cite it. Footnote 138 of
-  the KYC page cites DOR.AML.REC.111/2023-24 but links to Id 12042; the majority link for that
-  reference is 12497, so the odd link is overruled and reported, not trusted.
+- the RBI Id of each cited circular, agreed across all footnotes that cite it. When one
+  footnote's link disagrees with the majority, its date decides who made the slip:
+  * same date as the majority: the link is the slip; it is overruled and reported.
+  * different date: the printed number is the slip. Footnote 138 of the KYC page prints
+    DOR.AML.REC.111/2023-24 "dated April 28, 2023" and links Id 12042, while the 60 other
+    REC.111 footnotes say October 17, 2023 and link Id 12497. Two facts (date, link) against
+    one (number): the footnote is attributed to its own link, and reported.
 
 Output is a plan (FootnoteRelations), not database rows; load.load_relations writes it.
 """
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
+from datetime import date
 
 from circulartrail.ingestion.footnotes import FootnoteChange, SourceRef, read_footnote
 from circulartrail.ingestion.models import ParsedDocument
@@ -102,17 +107,43 @@ def _reconcile_rbi_ids(changes: list[FootnoteChange], warnings: list[str]) -> li
             for k in keys:
                 del chosen[k]
 
+    dates: dict[str, Counter[date]] = defaultdict(Counter)
+    for ch in changes:
+        if ch.source and ch.source.instrument_type == "circular" and ch.issued_on:
+            dates[ch.source.key][ch.issued_on] += 1
+
     result = []
     for ch in changes:
-        if ch.source and ch.source.instrument_type == "circular":
-            new_id = chosen.get(ch.source.key)
-            if new_id != ch.source.rbi_id:
-                if ch.source.rbi_id is not None and new_id is not None:
+        src = ch.source
+        if src and src.instrument_type == "circular":
+            new_id = chosen.get(src.key)
+            own = src.rbi_id
+            usual = dates[src.key].most_common(1)[0][0] if dates[src.key] else None
+            if own is not None and new_id is not None and own != new_id:
+                if ch.issued_on is not None and usual is not None and ch.issued_on != usual:
                     warnings.append(
-                        f"footnote {ch.number}: links Id {ch.source.rbi_id} but cites "
-                        f"{ch.source.reference}, which other footnotes link to Id {new_id}"
+                        f"footnote {ch.number}: prints {src.reference} dated {ch.issued_on}, "
+                        f"but that reference is dated {usual} elsewhere; its link (Id {own}) "
+                        "agrees with its date, so the printed number is taken as the slip"
                     )
-                ch = replace(ch, source=_with_id(ch.source, new_id))
+                    ch = replace(
+                        ch,
+                        source=SourceRef(
+                            key=f"rbi-notification-{own}",
+                            reference=f"RBI notification Id {own} (printed as {src.reference})",
+                            regulator="RBI",
+                            instrument_type="circular",
+                            rbi_id=own,
+                        ),
+                    )
+                    result.append(ch)
+                    continue
+                warnings.append(
+                    f"footnote {ch.number}: links Id {own} but cites "
+                    f"{src.reference}, which other footnotes link to Id {new_id}"
+                )
+            if new_id != own:
+                ch = replace(ch, source=_with_id(src, new_id))
         result.append(ch)
     return result
 

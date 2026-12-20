@@ -30,10 +30,17 @@ from circulartrail.ingestion.models import ParsedFootnote
 ChangeKind = Literal["amended", "inserted", "deleted"]
 RelationType = Literal["AMENDS", "WITHDRAWS"]
 SourceType = Literal["circular", "amendment", "gazette_notification"]
-DateBasis = Literal["inferred", "uncertain"]
+DateBasis = Literal["explicit", "inferred", "uncertain"]
 
-# The verb must open the footnote. "Amended vide", "Inserted vide", "Deleted vide".
-_VERB = re.compile(r"^\s*(Amended|Inserted|Deleted)\s+vide\b", re.IGNORECASE)
+# The verb must open the footnote: "Amended vide", "Inserted vide", "Deleted vide". Newer
+# pages put the date the change took effect between them: "Inserted with effect from
+# December 29, 2025 vide ..." (the 2025 NBFC Direction). That date is explicit, so it wins.
+_VERB = re.compile(
+    r"^\s*(Amended|Inserted|Deleted)"
+    r"(?:\s+with\s+effect\s+from\s+(.{0,40}?\d{4}))?"
+    r"\s+vide\b",
+    re.IGNORECASE,
+)
 
 # RBI reference numbers, as spelt on the KYC page. Spaces may appear around any dot or slash,
 # "BC"/"REC" and "No." are optional, and the serial can be missing (B footnote 6:
@@ -53,7 +60,7 @@ _DATED = re.compile(r"\bdated\s+(.{0,40})", re.IGNORECASE)
 # Words that mean the change moved or merged text: the target is not simply "this clause".
 _RESTRUCTURE = re.compile(r"\b(consolidated|shifted|renumbered|merged)\b", re.IGNORECASE)
 
-_NO_VERB = "does not start with Amended/Inserted/Deleted vide"
+_NO_VERB = "does not start with Amended/Inserted/Deleted [with effect from <date>] vide"
 _NO_SOURCE = "names no circular, gazette notification or dated amendment, and has no link"
 
 _RELATION: dict[str, RelationType] = {
@@ -85,6 +92,7 @@ class FootnoteChange:
     source: SourceRef | None = None
     effective_on: date | None = None
     effective_basis: DateBasis | None = None
+    issued_on: date | None = None  # the "dated ..." of the cited document
     warnings: list[str] = field(default_factory=list)
     skip_reason: str | None = None
 
@@ -158,6 +166,7 @@ def read_footnote(note: ParsedFootnote) -> FootnoteChange:
 
     if _DATED.search(head) and when is None:
         warnings.append("has 'dated' but the date could not be read; effective_on left empty")
+    effective_on, basis = _effective(verb[2], when, warnings)
     if m := _RESTRUCTURE.search(text):
         warnings.append(f"says text was {m[1].lower()}: target clause may not be this one alone")
 
@@ -167,12 +176,27 @@ def read_footnote(note: ParsedFootnote) -> FootnoteChange:
         change_kind=kind,
         relation_type=_RELATION[kind],
         source=source,
-        effective_on=when,
-        # The footnote gives the circular's issue date. Until the circular itself is read, we
-        # do not know that the change took effect that day, so the basis is "inferred".
-        effective_basis="inferred" if when else "uncertain",
+        effective_on=effective_on,
+        effective_basis=basis,
+        issued_on=when,
         warnings=warnings,
     )
+
+
+def _effective(
+    wef: str | None, issued: date | None, warnings: list[str]
+) -> tuple[date | None, DateBasis]:
+    """Pick the date the change took effect, and say how sure we are.
+
+    "with effect from <date>" is stated by RBI: explicit. Otherwise the footnote only gives the
+    circular's issue date; until the circular itself is read we do not know the change took
+    effect that day, so the basis is "inferred". No readable date at all: "uncertain".
+    """
+    if wef is not None:
+        if (stated := parse_date(wef)) is not None:
+            return stated, "explicit"
+        warnings.append(f"'with effect from {wef}' could not be read; using the issue date")
+    return issued, "inferred" if issued else "uncertain"
 
 
 def _source(head: str, when: date | None, rbi_id: int | None) -> SourceRef | None:

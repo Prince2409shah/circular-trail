@@ -168,7 +168,7 @@ def _source_instrument(session: Session, src: SourceRef, edge: PlannedEdge) -> i
         found = session.scalar(select(Instrument.id).where(Instrument.rbi_id == src.rbi_id))
         if found is not None:
             return found
-    when = edge.change.effective_on
+    when = edge.change.issued_on
     title = f"{src.reference} dated {when:%B} {when.day}, {when.year}" if when else src.reference
     stmt = (
         insert(Instrument)
