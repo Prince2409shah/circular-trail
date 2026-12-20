@@ -1,0 +1,84 @@
+"""Read queries over the clause-version store, written as plain SQL on purpose.
+
+Plain SQL keeps the temporal logic visible and easy to explain; the ORM is used for writes.
+"""
+
+from dataclasses import dataclass
+from datetime import date
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+_AS_OF_SQL = text(
+    """
+    SELECT p.path, v.text, lower(v.valid_period) AS valid_from,
+           upper(v.valid_period) AS valid_to, v.valid_from_basis
+    FROM provision_versions AS v
+    JOIN provisions  AS p ON p.id = v.provision_id
+    JOIN instruments AS i ON i.id = p.instrument_id
+    WHERE i.instrument_key = :instrument_key
+      AND v.valid_period @> CAST(:as_of AS date)
+    ORDER BY p.path
+    """
+)
+
+# source = the amending document, target = the document being changed.
+# CYCLE (PostgreSQL 14+) marks a row whose source_instrument_id already appeared on its own
+# path, so a bad extraction like A amends B, B amends A cannot loop forever.
+# depth < 20 stays as a backstop.
+_CHAIN_SQL = text(
+    """
+    WITH RECURSIVE chain (source_instrument_id, target_instrument_id, effective_on, depth) AS (
+        SELECT r.source_instrument_id, r.target_instrument_id, r.effective_on, 1
+        FROM relations AS r
+        JOIN instruments AS i ON i.id = r.target_instrument_id
+        WHERE i.instrument_key = :instrument_key
+          AND r.relation_type IN ('AMENDS', 'SUPERSEDES')
+      UNION ALL
+        SELECT r.source_instrument_id, r.target_instrument_id, r.effective_on, c.depth + 1
+        FROM relations AS r
+        JOIN chain AS c ON r.target_instrument_id = c.source_instrument_id
+        WHERE r.relation_type IN ('AMENDS', 'SUPERSEDES')
+          AND c.depth < 20
+    ) CYCLE source_instrument_id SET is_cycle USING visited
+    SELECT s.instrument_key AS source_key, t.instrument_key AS target_key,
+           c.effective_on, c.depth
+    FROM chain AS c
+    JOIN instruments AS s ON s.id = c.source_instrument_id
+    JOIN instruments AS t ON t.id = c.target_instrument_id
+    WHERE NOT c.is_cycle
+    ORDER BY c.depth, c.effective_on NULLS LAST, s.instrument_key
+    """
+)
+
+
+@dataclass(frozen=True)
+class ProvisionAsOf:
+    path: str
+    text: str
+    valid_from: date
+    valid_to: date | None  # None = still in force
+    valid_from_basis: str
+
+
+@dataclass(frozen=True)
+class ChainLink:
+    source_key: str
+    target_key: str
+    effective_on: date | None
+    depth: int
+
+
+def provisions_as_of(session: Session, instrument_key: str, as_of: date) -> list[ProvisionAsOf]:
+    """Return the wording of every provision of an instrument that was valid on `as_of`.
+
+    The exclusion constraint guarantees at most one row per provision.
+    """
+    rows = session.execute(_AS_OF_SQL, {"instrument_key": instrument_key, "as_of": as_of})
+    return [ProvisionAsOf(*row) for row in rows]
+
+
+def amendment_chain(session: Session, instrument_key: str) -> list[ChainLink]:
+    """Return every instrument that amended or superseded `instrument_key`, directly or not."""
+    rows = session.execute(_CHAIN_SQL, {"instrument_key": instrument_key})
+    return [ChainLink(*row) for row in rows]
