@@ -5,21 +5,32 @@ Idempotent by design: running it twice on the same file leaves the same rows.
 - source_files: insert once per doc_key; the same doc_key with different bytes is an error
 - provisions: upsert on (instrument_id, path), only for role=current pages
 - relations (Phase 1.3): upsert on the uq_relations_edge constraint, only for current pages
+- provision_versions (Phase 1.4): rebuilt per provision only when the planned set differs
+- EQUIVALENT_TO (Phase 1.4): clause mapping to the replaced instrument, rebuilt the same way
 """
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import delete, select
+from sqlalchemy.dialects.postgresql import Range, insert
 from sqlalchemy.orm import Session
 
 from circulartrail.ingestion.corpus import CorpusEntry, CorpusError
 from circulartrail.ingestion.footnotes import SourceRef
+from circulartrail.ingestion.mapping import map_clauses
 from circulartrail.ingestion.models import ParsedDocument
 from circulartrail.ingestion.relations import PlannedEdge, extract_relations
-from circulartrail.storage.models import Instrument, Provision, Relation, SourceFile
+from circulartrail.ingestion.versions import plan_versions
+from circulartrail.storage.models import (
+    Instrument,
+    Provision,
+    ProvisionVersion,
+    Relation,
+    SourceFile,
+)
 
 # Only RBI notification pages carry the Id that footnote links use. The Master Direction
 # page (BS_ViewMasDirections.aspx?id=...) has a different numbering, so it is not matched.
@@ -273,4 +284,172 @@ def load_relations(
         )
         session.execute(stmt)
     result.edges_written = len(rows)
+    return result
+
+
+# --- Phase 1.4: versions and clause mapping ------------------------------------------------
+
+
+@dataclass
+class VersionLoadResult:
+    planned: int = 0
+    provisions_rewritten: int = 0
+    provisions_unchanged: int = 0
+    gaps: int = 0
+    corroborated: int = 0
+    snapshot_fills: int = 0
+    warnings: list[str] = field(default_factory=list)
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _file_ids(session: Session, doc_keys: list[str]) -> dict[str, int]:
+    rows = session.execute(
+        select(SourceFile.doc_key, SourceFile.id).where(SourceFile.doc_key.in_(doc_keys))
+    )
+    return {k: i for k, i in rows}
+
+
+def _provision_ids(session: Session, instrument_id: int) -> dict[str, int]:
+    rows = session.execute(
+        select(Provision.path, Provision.id).where(Provision.instrument_id == instrument_id)
+    )
+    return {path: pid for path, pid in rows}
+
+
+def load_versions(
+    session: Session,
+    doc: ParsedDocument,
+    instrument_id: int,
+    snapshots: list[ParsedDocument],
+) -> VersionLoadResult:
+    """Write each provision's versions. A provision whose planned versions equal the stored
+    ones is left alone; otherwise its versions are replaced (they are derived data)."""
+    result = VersionLoadResult()
+    if doc.issued_on is None:
+        result.warnings.append(f"{doc.doc_key}: no issue date; versions not built")
+        return result
+    plan = plan_versions(doc, doc.issued_on, snapshots)
+    result.planned = len(plan.versions)
+    result.gaps = sum(len(g) for g in plan.gaps.values())
+    result.corroborated = plan.corroborated
+    result.snapshot_fills = len(plan.snapshot_matches)
+    result.warnings = list(plan.warnings)
+
+    files = _file_ids(session, [doc.doc_key, *(s.doc_key for s in snapshots)])
+    pids = _provision_ids(session, instrument_id)
+    wanted: dict[int, set[tuple[str, object, object, str, int]]] = {}
+    texts: dict[str, str] = {}
+    for v in plan.versions:
+        pid = pids.get(v.path)
+        if pid is None:
+            result.warnings.append(f"{v.path}: not a loaded provision; version skipped")
+            continue
+        sha = _sha(v.text)
+        texts[sha] = v.text
+        wanted.setdefault(pid, set()).add((sha, v.valid_from, v.valid_to, v.basis, files[v.source]))
+
+    existing: dict[int, set[tuple[str, object, object, str, int]]] = {}
+    rows = session.execute(
+        select(ProvisionVersion).where(ProvisionVersion.provision_id.in_(list(wanted)))
+    ).scalars()
+    for r in rows:
+        existing.setdefault(r.provision_id, set()).add(
+            (
+                r.text_sha256,
+                r.valid_period.lower,
+                r.valid_period.upper,
+                r.valid_from_basis,
+                r.source_file_id,
+            )
+        )
+
+    for pid, versions in wanted.items():
+        if existing.get(pid) == versions:
+            result.provisions_unchanged += 1
+            continue
+        session.execute(delete(ProvisionVersion).where(ProvisionVersion.provision_id == pid))
+        session.add_all(
+            ProvisionVersion(
+                provision_id=pid,
+                text=texts[sha],
+                text_sha256=sha,
+                valid_period=Range(start, end, bounds="[)"),
+                valid_from_basis=basis,
+                source_file_id=file_id,
+            )
+            for sha, start, end, basis, file_id in sorted(versions, key=lambda t: str(t[1]))
+        )
+        result.provisions_rewritten += 1
+    session.flush()
+    return result
+
+
+@dataclass
+class MappingLoadResult:
+    mapped: int = 0
+    unmapped: int = 0
+    removed_stale: int = 0
+    unmapped_reasons: dict[str, str] = field(default_factory=dict)
+
+
+def load_equivalences(
+    session: Session,
+    new: ParsedDocument,
+    new_instrument_id: int,
+    old: ParsedDocument,
+    old_instrument_id: int,
+) -> MappingLoadResult:
+    """EQUIVALENT_TO links from each clause of `new` to its counterpart in `old`."""
+    mapping = map_clauses(new, old)
+    result = MappingLoadResult(
+        mapped=len(mapping.matches),
+        unmapped=len(mapping.unmapped),
+        unmapped_reasons=mapping.unmapped,
+    )
+    new_ids = _provision_ids(session, new_instrument_id)
+    old_ids = _provision_ids(session, old_instrument_id)
+    file_id = _file_ids(session, [new.doc_key]).get(new.doc_key)
+    rows = [
+        {
+            "relation_type": "EQUIVALENT_TO",
+            "source_instrument_id": new_instrument_id,
+            "source_provision_id": new_ids[m.new_path],
+            "target_instrument_id": old_instrument_id,
+            "target_provision_id": old_ids[m.old_path],
+            # The 2025 Directions took effect when published; the date is the issue date.
+            "effective_on": new.issued_on,
+            "effective_basis": "inferred" if new.issued_on else None,
+            "evidence_text": f"text similarity {m.score:.2f}: {m.new_path} ~ {m.old_path}",
+            "evidence_source_file_id": file_id,
+            "extraction_method": "text_similarity",
+            "confidence": m.score,
+        }
+        for m in mapping.matches
+        if m.new_path in new_ids and m.old_path in old_ids
+    ]
+    keep = {(r["source_provision_id"], r["target_provision_id"]) for r in rows}
+    stale = [
+        r.id
+        for r in session.scalars(
+            select(Relation).where(
+                Relation.source_instrument_id == new_instrument_id,
+                Relation.relation_type == "EQUIVALENT_TO",
+                Relation.extraction_method == "text_similarity",
+            )
+        )
+        if (r.source_provision_id, r.target_provision_id) not in keep
+    ]
+    if stale:
+        session.execute(delete(Relation).where(Relation.id.in_(stale)))
+    result.removed_stale = len(stale)
+    if rows:
+        stmt = insert(Relation).values(rows)
+        stmt = stmt.on_conflict_do_update(
+            constraint="uq_relations_edge",
+            set_={k: stmt.excluded[k] for k in ("evidence_text", "confidence", "effective_basis")},
+        )
+        session.execute(stmt)
     return result

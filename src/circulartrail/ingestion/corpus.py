@@ -5,6 +5,8 @@ documents.csv one row per saved file: which instrument it belongs to and its rol
   role=current   the instrument's latest consolidated text; its paragraphs define provisions
   role=snapshot  an older consolidated text; parsed and recorded, its wording becomes
                  versions in Phase 1.4, but it does not create provisions
+  replaces       (optional) instrument_key of an older instrument this one restates; its
+                 clauses are mapped to the old ones with EQUIVALENT_TO links
 """
 
 import csv
@@ -28,6 +30,7 @@ class CorpusEntry:
     regulator: str
     instrument_type: str
     role: Role
+    replaces: str | None = None
 
 
 class CorpusError(ValueError):
@@ -65,6 +68,7 @@ def read_corpus(root: Path) -> dict[str, CorpusEntry]:
             regulator=d["regulator"].strip(),
             instrument_type=d["instrument_type"].strip(),
             role=cast(Role, role),  # checked just above
+            replaces=(d.get("replaces") or "").strip() or None,
         )
     return entries
 

@@ -82,3 +82,51 @@ def amendment_chain(session: Session, instrument_key: str) -> list[ChainLink]:
     """Return every instrument that amended or superseded `instrument_key`, directly or not."""
     rows = session.execute(_CHAIN_SQL, {"instrument_key": instrument_key})
     return [ChainLink(*row) for row in rows]
+
+
+# One md5 per table over natural keys and content (not ids or timestamps), so two databases,
+# or one database before and after a re-run, can be compared: equal fingerprints = same data.
+_FINGERPRINT_SQL = {
+    "instruments": """
+        SELECT count(*), md5(coalesce(string_agg(concat_ws('|', instrument_key, regulator,
+               instrument_type, title, reference_no, issued_on, rbi_id), E'\\n'
+               ORDER BY instrument_key), ''))
+        FROM instruments""",
+    "source_files": """
+        SELECT count(*), md5(coalesce(string_agg(concat_ws('|', doc_key, sha256,
+               updated_as_on), E'\\n' ORDER BY doc_key), ''))
+        FROM source_files""",
+    "provisions": """
+        SELECT count(*), md5(coalesce(string_agg(concat_ws('|', i.instrument_key, p.path,
+               p.heading, p.ordinal), E'\\n' ORDER BY i.instrument_key, p.path), ''))
+        FROM provisions p JOIN instruments i ON i.id = p.instrument_id""",
+    "provision_versions": """
+        SELECT count(*), md5(coalesce(string_agg(concat_ws('|', i.instrument_key, p.path,
+               v.text_sha256, v.valid_period, v.valid_from_basis, f.doc_key), E'\\n'
+               ORDER BY i.instrument_key, p.path, lower(v.valid_period)), ''))
+        FROM provision_versions v
+        JOIN provisions p ON p.id = v.provision_id
+        JOIN instruments i ON i.id = p.instrument_id
+        JOIN source_files f ON f.id = v.source_file_id""",
+    "relations": """
+        SELECT count(*), md5(coalesce(string_agg(x.line, E'\\n' ORDER BY x.line), ''))
+        FROM (
+            SELECT concat_ws('|', r.relation_type, s.instrument_key, sp.path, t.instrument_key,
+                   tp.path, r.change_kind, r.effective_on, r.effective_basis, r.evidence_text,
+                   r.extraction_method, r.confidence) AS line
+            FROM relations r
+            JOIN instruments s ON s.id = r.source_instrument_id
+            JOIN instruments t ON t.id = r.target_instrument_id
+            LEFT JOIN provisions sp ON sp.id = r.source_provision_id
+            LEFT JOIN provisions tp ON tp.id = r.target_provision_id
+        ) AS x""",
+}
+
+
+def fingerprint(session: Session) -> dict[str, tuple[int, str]]:
+    """{table: (row count, md5 of its content)}."""
+    out: dict[str, tuple[int, str]] = {}
+    for table, sql in _FINGERPRINT_SQL.items():
+        count, digest = session.execute(text(sql)).one()
+        out[table] = (int(count), str(digest))
+    return out

@@ -55,7 +55,7 @@ RELATION_TYPES = ("AMENDS", "SUPERSEDES", "WITHDRAWS", "REFERS_TO", "EQUIVALENT_
 # What an AMENDS/WITHDRAWS edge did to the target clause. Phase 1.4 treats them differently:
 # an inserted clause had no earlier version; an amended one did; a deleted one stops.
 CHANGE_KINDS = ("amended", "inserted", "deleted")
-EXTRACTION_METHODS = ("footnote_regex", "text_regex", "llm", "manual")
+EXTRACTION_METHODS = ("footnote_regex", "text_regex", "text_similarity", "llm", "manual")
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:

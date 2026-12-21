@@ -103,9 +103,9 @@ def test_migration_creates_all_tables(session: Session) -> None:
     assert expected <= tables
 
 
-def test_migration_head_is_0003(alembic_cfg: Config) -> None:
+def test_migration_head_is_0004(alembic_cfg: Config) -> None:
     script = ScriptDirectory.from_config(alembic_cfg)
-    assert script.get_current_head() == "0003"
+    assert script.get_current_head() == "0004"
 
 
 def test_downgrade_then_upgrade_round_trip(alembic_cfg: Config) -> None:
