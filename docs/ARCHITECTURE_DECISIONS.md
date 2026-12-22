@@ -57,3 +57,13 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** manual effort; no automatic alerts when RBI changes a page; human error when saving (mitigated by hash and parse checks).
 - **Production alternative:** a licensed data feed or written permission from RBI.
 - **Interview answer:** "When the source refused automated access and published no rules, I didn't work around it; I collected a small corpus by hand and made it reproducible with a hashed manifest."
+
+## ADR-007: Search over one clause plus its parents' text
+
+- **Status:** accepted (2026-12-22). Its effect on retrieval quality is not measured yet; the Phase 2 evaluation will compare it with bare clause text.
+- **Context:** the store holds one row per clause, but many clauses only make sense under their parent. Clause 31(a) of the 2016 Direction says "Registration certificate"; "partnership firm" appears only in clause 31. 64 of its 686 clauses are under 40 characters.
+- **Decision:** the unit of retrieval stays one clause, so citations stay exact. The text we index for it is its parents' text, outermost first, then its own. All of it must come from the same date.
+- **Alternatives:** the clause alone (loses the subject); fixed-size chunks (cut across clauses, so citations and validity dates blur); one text per top-level paragraph (imprecise citations, and a change to one sub-clause changes the whole text); an LLM-written context sentence per clause (costs money, not reproducible, can invent facts).
+- **Trade-offs:** parent words repeat in every child, so siblings look more alike; texts get longer. A clause's searchable text also changes when only its parent is amended, which the indexing step must handle.
+- **Upgrade path:** cap or drop far parents if evaluation shows that siblings crowd the results.
+- **Interview answer:** "I index small and cite small, but embed with context: each clause carries its parents' wording from the same date, because legal sub-clauses are often sentence fragments."
