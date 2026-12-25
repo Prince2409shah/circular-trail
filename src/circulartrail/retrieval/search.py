@@ -25,7 +25,8 @@ class Hit:
     score: float  # comparable only within one mode
     instrument_key: str
     path: str
-    text: str
+    text: str  # the clause's own words
+    context: str  # parents' words + own words
     valid_from: date
     valid_to: date | None
 
@@ -80,6 +81,7 @@ def _to_hit(point: models.ScoredPoint) -> Hit:
         instrument_key=p["instrument_key"],
         path=p["path"],
         text=p["text"],
+        context=p["context"],
         valid_from=date.fromordinal(p["valid_from"]),
         valid_to=None if p["valid_to"] == OPEN_END else date.fromordinal(p["valid_to"]),
     )

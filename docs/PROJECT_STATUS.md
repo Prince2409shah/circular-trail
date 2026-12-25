@@ -4,25 +4,29 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 3 (cited answers), on branch `phase3-answers`. Task 3.1 (model client) is written; no real Gemini call has been made yet.
+Phase 3 (cited answers) is complete in code, on branch `phase3-answers`. **Its gate is not closed:** nothing has been measured with the real model yet. That needs a free Gemini key and checked labels.
 
-Phase 2 is complete in code, but **its gate is not closed:** a person still has to check the 100 evaluation questions. Two manual checks from Phase 1 are also open.
+The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) are also open.
 
 ## Completed
 
 - Phase 0: uv project, typed config with cost guards, Docker Compose (Postgres 16 on 5433, Qdrant 1.20.1 on 6333), ruff, mypy strict, pytest, pre-commit, GitHub Actions CI.
 - Phase 1: schema (migrations 0001 to 0004), RBI HTML parser, amendment links from footnotes, clause versions over time, 2016 to 2025 clause mapping, one-command `ingest`.
 - Phase 2: searchable text with parents' context, dated search units, BM25 and dense search in one Qdrant index, date filter, rank fusion, metrics, 100 draft questions, one `eval` command (ADR-007 to 009).
-- Phase 3.1: `circulartrail.llm`, a Gemini client behind one interface, with a budget and saved replies (ADR-010).
+- Phase 3: a Gemini client behind one interface, with a budget and saved replies (ADR-010); dates read by rules and search terms added by the model (ADR-011); claims with exact quotes, checked by code (ADR-012); the LangGraph pipeline (ADR-013); answer metrics, 125 dev and 150 test questions, all drafts (ADR-014).
 
 ## Actually tested
 
+- Phase 3: on the Windows laptop (2026-12-25), mypy, 258 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model, and no real call has been made.
 - Phase 2 on the Windows laptop (2026-12-25): mypy, 169 unit and 39 integration tests passed. Two `eval` runs on fresh indexes gave byte-identical scores. Results: `docs/EXPERIMENT_LOG.md`, E001.
 - Phase 1 gate on the laptop (2026-12-21): two `ingest` runs gave identical fingerprints. The dev database holds 1,230 clause versions, 165 amendment links and 398 clause links.
 - CI has only run the Phase 0 skeleton (commit `ebb4194`). Later phases are not pushed.
 
 ## Not done / known gaps
 
+- **Phase 3 gate:** answer quality, cost and speed with the real model are unknown. 0 of 275 answer labels checked by a person.
+- The checks cannot tell whether a true quote supports its claim (Phase 6).
+- Questions that compare two dates are sent back to the user.
 - **Phase 2 gate:** 0 of 100 questions checked by a person. Until then every retrieval number is a draft.
 - 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
 - Clauses without their own footnote are dated from 2016, even if their parent was inserted later (5A came in October 2023, 5A(a) is stored from February 2016).
@@ -38,4 +42,4 @@ $0.00 spent of $10.00.
 
 ## Exact next task
 
-Phase 3.2: find the date in a question and rewrite everyday words into the regulator's terms. In parallel, Prince adds a free Gemini key to `.env` and checks the 100 questions in `evaluation/datasets/retrieval_dev_v1.csv`.
+Prince adds a free Gemini key to `.env` and checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`). Then run `answering.cli eval` with the setups `full`, `no-date` and `no-terms`, and record the results in `docs/EXPERIMENT_LOG.md`. Phase 4 starts only when Prince says so.

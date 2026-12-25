@@ -26,6 +26,7 @@ def _payload(u: SearchUnit) -> dict[str, object]:
         "instrument_key": u.instrument_key,
         "path": u.path,
         "text": u.text,
+        "context": u.search_text,  # with the parents' words: what the language model reads
         "valid_from": u.valid_from.toordinal(),
         "valid_to": u.valid_to.toordinal() if u.valid_to else OPEN_END,
     }

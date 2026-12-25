@@ -39,7 +39,7 @@ class CachedLLM:
                 value=schema.model_validate(data["value"]),
                 usage=Usage(**data["usage"]),
                 cost_usd=0.0,
-                seconds=0.0,
+                seconds=data["seconds"],
                 cached=True,
             )
         except FileNotFoundError:
@@ -51,6 +51,7 @@ class CachedLLM:
         self._folder.mkdir(parents=True, exist_ok=True)
         data = {
             "value": reply.value.model_dump(mode="json"),
+            "seconds": round(reply.seconds, 3),
             "usage": {
                 "input_tokens": reply.usage.input_tokens,
                 "output_tokens": reply.usage.output_tokens,

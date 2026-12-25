@@ -19,7 +19,7 @@ class Check(BaseModel):
     capital: str
 
 
-def make_llm(settings: Settings) -> LLM:
+def make_llm(settings: Settings, pause: float = 0.0) -> LLM:
     """The model used by the pipeline: Gemini, behind the budget and the saved replies."""
     key = settings.gemini_api_key.get_secret_value() if settings.gemini_api_key else ""
     if not key:
@@ -30,7 +30,7 @@ def make_llm(settings: Settings) -> LLM:
         settings.max_usd_per_run,
         settings.max_llm_calls_per_run,
     )
-    gemini = GeminiLLM(key, settings.llm_model, budget)
+    gemini = GeminiLLM(key, settings.llm_model, budget, pause=pause)
     return CachedLLM(gemini, settings.llm_model, Path(settings.llm_cache_dir))
 
 

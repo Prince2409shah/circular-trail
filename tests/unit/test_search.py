@@ -53,6 +53,7 @@ def test_date_filter_switches_the_wording_on_the_exact_day(retriever: Retriever)
     assert [h.text for h in before] == [UNITS[0].text]
     assert [h.text for h in after] == [UNITS[1].text]
     assert before[0].valid_to == CHANGE and after[0].valid_to is None
+    assert after[0].context == UNITS[1].search_text
 
 
 @pytest.mark.parametrize("mode", ["bm25", "dense", "hybrid"])

@@ -39,4 +39,10 @@ Paid calls stay off unless `CT_ALLOW_PAID_LLM_CALLS=true`.
 
 ```powershell
 uv run python -m circulartrail.llm.cli   # one tiny call, to check the key
+uv run python -m circulartrail.answering.cli ask "What share made someone a controlling owner in 2020?"
+uv run python -m circulartrail.answering.cli eval   # measure answers on the dev questions
 ```
+
+Every claim comes with its clause, the dates it was in force and an exact quote. Claims that fail
+the checks are removed, and without a proven claim there is no answer. On the free tier, Google may
+use your questions to improve its products, so do not ask about real customers.

@@ -99,3 +99,38 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** a saved reply hides a change on the provider's side until the folder `data/llm_cache` is cleared. The error class comes from a private module of the library; a test guards it. The code cannot see whether a key has billing, so "free" depends on using a key without it, and the number of calls is limited as well.
 - **Upgrade path:** another provider is one new class, compared on the same questions.
 - **Interview answer:** "I check the worst-case cost before the call, not the real cost after it, and I count failed replies too, because they are billed."
+
+## ADR-011: Fixed rules read the date; the model only adds search terms
+
+- **Status:** accepted (2026-12-25). The effect of the added terms is not measured yet.
+- **Decision:** `read_date` finds the day with regular expressions and takes the last day of a period. If the wording does not name one day, the user is asked. The model lists formal terms, which are added to the question for searching, and reports words about time as a safety net.
+- **Alternatives:** the model reads the date (flexible, but a wrong date gives a perfect-looking answer from the wrong law); always today (wrong for historical questions); the model rewrites the whole question (can lose what the user asked).
+- **Trade-offs:** some wordings are not understood ("two years ago") and lead to a question back. "In 2023" becomes 31 December, even if the rule changed during the year; the answer always shows the date used.
+- **Upgrade path:** report a change inside the period; compare two dates.
+- **Interview answer:** "The date decides which law applies, so I read it with testable rules and ask when they can't decide. The model does what it is good at, which is knowing that video KYC is called V-CIP."
+
+## ADR-012: Every claim needs an exact quote, checked by code
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** the model returns claims, each with one source and the words that prove it. Code checks that the source exists, was in force, contains the quote, and holds every number of the claim. Failing claims are removed. No claim left after two attempts means a refusal.
+- **Alternatives:** trust the citations (models cite real clauses for invented rules); ask the model for its confidence (poorly calibrated); a second model as judge (costs a call per claim, and can be wrong too; planned for Phase 6 on top of this).
+- **Trade-offs:** a true quote used for a wrong claim passes. A correct claim is lost if the model shortens the quote or calculates a number.
+- **Upgrade path:** an entailment model in Phase 6.
+- **Interview answer:** "The model proposes, code disposes. A quote is cheap to check and hard to fake."
+
+## ADR-013: LangGraph for the flow, plain functions for the steps
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** a LangGraph `StateGraph` with five nodes, one loop (at most one retry) and two early exits. Nodes and edges are plain functions of the state; no LangChain model or retriever classes are used.
+- **Alternatives:** plain Python (enough for five steps, but the paths are harder to see, and streaming would be written by hand); an agent that chooses its own steps (harder to test and to limit in cost).
+- **Trade-offs:** one more dependency, whose types mypy cannot fully check (one ignore in `_build`).
+- **Interview answer:** "It is a fixed workflow, not an agent. In compliance I want to know every path the system can take."
+
+## ADR-014: Judge answers by key facts first
+
+- **Status:** accepted (2026-12-25). Labels are drafts, and no real run has been made.
+- **Decision:** each question lists the facts that a right answer must hold and, for changed rules, the outdated values that it must not. Dev (125 questions) is for improving; test (150) shares no clause with dev and runs once, after a person has checked it. `no-date` is the baseline: ordinary RAG.
+- **Alternatives:** a model as judge from the start (costs quota, and needs checking against a person first); similarity to a sample answer (rewards wording, and "10%" and "25%" look almost the same).
+- **Trade-offs:** facts are matched as words, so a sentence that denies the fact still counts.
+- **Upgrade path:** a judge model in Phase 6, compared with human labels.
+- **Interview answer:** "For regulation, one wrong number makes the answer wrong, so I score the numbers, not the style."

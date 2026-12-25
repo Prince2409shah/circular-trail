@@ -12,17 +12,25 @@ from google.genai.interactions import Interaction
 from pydantic import BaseModel, ValidationError
 
 from circulartrail.llm.budget import Budget
-from circulartrail.llm.client import LLMError, Reply, Usage
+from circulartrail.llm.client import BadReplyError, LLMError, Reply, Usage
 
 MAX_OUTPUT_TOKENS = 4096  # answers are short; this also caps the cost of a runaway reply
 
 
 class GeminiLLM:
     def __init__(
-        self, api_key: str, model: str, budget: Budget, http: types.HttpOptions | None = None
+        self,
+        api_key: str,
+        model: str,
+        budget: Budget,
+        http: types.HttpOptions | None = None,
+        pause: float = 0.0,
     ) -> None:
+        """`pause`: seconds between two calls, for long runs under a calls-per-minute limit."""
         self._model = model
         self._budget = budget
+        self._pause = pause
+        self._last_call = float("-inf")
         self._client = genai.Client(
             api_key=api_key,
             http_options=http
@@ -35,7 +43,8 @@ class GeminiLLM:
 
     def ask[T: BaseModel](self, system: str, prompt: str, schema: type[T]) -> Reply[T]:
         self._budget.before_call(system + prompt, MAX_OUTPUT_TOKENS)
-        start = time.perf_counter()
+        time.sleep(max(0.0, self._last_call + self._pause - time.perf_counter()))
+        start = self._last_call = time.perf_counter()
         try:
             # No temperature: Gemini 3.5 ignores it, so equal prompts can get different replies.
             result = self._client.interactions.create(
@@ -67,9 +76,9 @@ class GeminiLLM:
         cost = self._budget.after_call(usage)
 
         if result.status != "completed" or not result.output_text:
-            raise LLMError(f"Gemini returned no complete reply (status: {result.status})")
+            raise BadReplyError(f"Gemini returned no complete reply (status: {result.status})")
         try:
             value = schema.model_validate_json(result.output_text)
         except ValidationError as e:
-            raise LLMError(f"Gemini's reply does not fit {schema.__name__}: {e}") from e
+            raise BadReplyError(f"Gemini's reply does not fit {schema.__name__}: {e}") from e
         return Reply(value, usage, cost, seconds)

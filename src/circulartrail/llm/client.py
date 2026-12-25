@@ -14,6 +14,10 @@ class LLMError(RuntimeError):
     """The model gave no usable reply. The message says why."""
 
 
+class BadReplyError(LLMError):
+    """The model answered, but not usably. Only this question is affected; others may work."""
+
+
 class BudgetError(LLMError):
     """A call was refused before it was sent, because it could pass a limit."""
 
@@ -29,7 +33,7 @@ class Reply[T: BaseModel]:
     value: T  # already checked against the schema
     usage: Usage
     cost_usd: float  # 0.0 on the free tier and for saved replies
-    seconds: float
+    seconds: float  # how long the model took when it was really asked
     cached: bool = False
 
 

@@ -5,6 +5,7 @@ Gemini's client talks to a tiny web server on this computer that plays Google's 
 
 import json
 import threading
+import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -88,13 +89,16 @@ def free(max_calls: int = 10) -> Budget:
     return Budget(MODEL, allow_paid=False, max_usd=0.0, max_calls=max_calls)
 
 
-def gemini(google: FakeGoogle, budget: Budget) -> GeminiLLM:
-    options = types.HttpOptions(
+def local(google: FakeGoogle) -> types.HttpOptions:
+    return types.HttpOptions(
         base_url=f"http://127.0.0.1:{google.server.server_port}",
         timeout=5000,
         retry_options=types.HttpRetryOptions(attempts=3, initial_delay=0.01),
     )
-    return GeminiLLM("test-key", MODEL, budget, options)
+
+
+def gemini(google: FakeGoogle, budget: Budget) -> GeminiLLM:
+    return GeminiLLM("test-key", MODEL, budget, local(google))
 
 
 def test_reply_is_checked_and_counted(google: FakeGoogle) -> None:
@@ -106,6 +110,15 @@ def test_reply_is_checked_and_counted(google: FakeGoogle) -> None:
     assert (sent["system_instruction"], sent["input"]) == ("Be short.", "How long?")
     assert sent["response_format"]["schema"] == Answer.model_json_schema()
     assert sent["store"] is False
+
+
+def test_pause_keeps_calls_apart(google: FakeGoogle) -> None:
+    llm = GeminiLLM("test-key", MODEL, free(), local(google), pause=0.2)
+    begin = time.perf_counter()
+    llm.ask("", "q", Answer)
+    assert time.perf_counter() - begin < 0.2  # the first call does not wait
+    llm.ask("", "q", Answer)
+    assert time.perf_counter() - begin >= 0.2
 
 
 def test_too_many_requests_is_tried_again(google: FakeGoogle) -> None:
@@ -179,7 +192,7 @@ def test_same_question_is_answered_from_disk(tmp_path: Path) -> None:
     assert inner.calls == 1
     assert second.value == first.value
     assert (first.cached, second.cached, second.cost_usd) == (False, True, 0.0)
-    assert second.usage == first.usage
+    assert (second.usage, second.seconds) == (first.usage, first.seconds)
 
 
 def test_any_change_of_the_input_asks_again(tmp_path: Path) -> None:

@@ -34,7 +34,7 @@ def question(as_of: date = date(2024, 1, 1), verified: bool = False) -> Question
 
 
 def hit(path: str, start: date = OLD, end: date | None = None) -> Hit:
-    return Hit(f"{path}{start}", 1.0, "md", path, "text", start, end)
+    return Hit(f"{path}{start}", 1.0, "md", path, "text", "text", start, end)
 
 
 def test_metrics_by_hand() -> None:
