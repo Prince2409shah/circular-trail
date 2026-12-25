@@ -1,6 +1,6 @@
-"""The question-answering pipeline as a LangGraph graph (Phase 3.4, extended in Phase 4.8).
+"""The question-answering pipeline as a LangGraph graph (Phase 3.4, extended in 4.8 and 6.4).
 
-    understand --> retrieve --> write --> check --> finish
+    understand --> retrieve --> write --> check --> verify --> finish
         |             ^                     |
         |             +---- broaden <-------+   no claim survived, first attempt
         +--> compare --> finish   what changed between two days (no language model)
@@ -34,6 +34,7 @@ from circulartrail.graph.compare import Comparison, compare
 from circulartrail.graph.trail import ClauseTrail, TrailReader
 from circulartrail.llm.client import LLM, BadReplyError, Reply
 from circulartrail.retrieval.search import Hit, Retriever
+from circulartrail.verify.verifier import Item, Verifier
 
 SOURCES = 16  # with 8, lists such as "documents of a trust" came back incomplete
 SOURCES_RETRY = 32
@@ -54,6 +55,7 @@ class Options:
     expand: bool = True
     follow_links: bool = True
     rerank: bool = True
+    verify: bool = True  # only if the pipeline was given a verifier
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,7 @@ class CitedClaim:
     path: str
     valid_from: date
     valid_to: date | None
+    doubt: str = ""  # why a second reader is not convinced; the claim is still shown
 
 
 @dataclass(frozen=True)
@@ -128,12 +131,17 @@ class Pipeline:
         retriever: Retriever,
         options: Options | None = None,
         links: Links | None = None,
+        verifier: Verifier | None = None,
     ) -> None:
-        """links=None answers every question from the text alone, without trails."""
+        """links=None answers every question from the text alone, without trails.
+
+        verifier=None leaves out the second opinion on the claims.
+        """
         self._llm = llm
         self._retriever = retriever
         self._options = options or Options()
         self._links = links
+        self._verifier = verifier if self._options.verify else None
         self._graph = self._build()
 
     def ask(self, question: str, today: date, as_of: date | None = None) -> Answer:
@@ -154,6 +162,7 @@ class Pipeline:
             "write": self._write,
             "check": self._check,
             "broaden": self._broaden,
+            "verify": self._verify,
             "compare": self._compare,
             "trace": self._trace,
         }.items():
@@ -164,8 +173,9 @@ class Pipeline:
         )
         g.add_conditional_edges("retrieve", _after_retrieve, ["write", END])
         g.add_edge("write", "check")
-        g.add_conditional_edges("check", _after_check, ["broaden", END])
+        g.add_conditional_edges("check", _after_check, ["broaden", "verify", END])
         g.add_edge("broaden", "retrieve")
+        g.add_edge("verify", END)
         g.add_edge("compare", END)
         g.add_edge("trace", END)
         return g.compile()
@@ -264,6 +274,25 @@ class Pipeline:
         lost = len(s["draft"].claims) > len(kept)
         return {"claims": kept, "dropped": dropped, "incomplete": lost}
 
+    def _verify(self, s: State) -> State:
+        """Mark the claims that a second reader doubts. Nothing is removed."""
+        if self._verifier is None:
+            return {}
+        begin = time.perf_counter()
+        cited = {(h.instrument_key, h.path, h.valid_from): h for h in s["sources"]}
+        items = []
+        for c in s["claims"]:
+            h = cited[c.instrument_key, c.path, c.valid_from]
+            items.append(Item(h.text, h.context, c.text))
+        opinion = self._verifier.check(items)
+        steps = [_llm_step("verify", r) for r in opinion.replies]
+        return {
+            "claims": [
+                replace(c, doubt=d) for c, d in zip(s["claims"], opinion.doubts, strict=True)
+            ],
+            "steps": steps or [Step("verify", time.perf_counter() - begin)],
+        }
+
     def _broaden(self, s: State) -> State:
         out: State = {"attempt": s["attempt"] + 1}
         if self._options.expand:
@@ -295,7 +324,9 @@ def _after_retrieve(s: State) -> str:
 
 
 def _after_check(s: State) -> str:
-    return "broaden" if not s["claims"] and s["attempt"] < MAX_ATTEMPTS else END
+    if s["claims"]:
+        return "verify"
+    return "broaden" if s["attempt"] < MAX_ATTEMPTS else END
 
 
 # ---- helpers ----

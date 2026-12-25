@@ -194,3 +194,27 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 
 - **Conclusion:** the reranker stays on. Alone it clearly helps on general questions. Together with links the gain is not clear on either set alone. Read the gain with care: it is the best of several variants on these questions.
 - **Not measured:** the effect on Gemini's answers.
+
+## E009: Which checker finds unsupported claims? (2026-12-25)
+
+- **Question:** can a small local model find claims that their clause does not support?
+- **Data:** `claims_dev_v1.csv`: 236 claims, 84 wrong, 39 topics. 102 are real claims of Gemini (2 wrong), 134 were written for this test. **All labels are drafts.**
+- **Where:** Prince's laptop, CPU, 33 minutes. Cost $0.
+- **Command:** `uv run python -m circulartrail.verify.cli eval`. Full table: `evaluation/results/claims_v1/report.md`.
+- **Limit:** at most 5% false alarms on the training topics, tested on other topics (5 folds).
+
+| Checker | AUC (95%) | Wrong claims found | Right claims flagged | Time per claim |
+|---|---|---|---|---|
+| Rules of Phase 3 | | 0% | 0% | |
+| Missing words | 0.57 (0.48 to 0.66) | 0% | 4.6% | |
+| xsmall, clause, not proven | 0.67 (0.55 to 0.79) | 24% | 5.3% | 455 ms |
+| xsmall, clause, contradiction | 0.91 (0.87 to 0.95) | 64% | 5.3% | 455 ms |
+| small, clause, contradiction | 0.80 (0.75 to 0.85) | 45% | 4.6% | 428 ms |
+| base, clause, contradiction | 0.90 (0.85 to 0.94) | 75% | 5.9% | 813 ms |
+| **In the app: xsmall, clause, contradiction, limit 0.5** | | **51%** | **0.7%** | |
+
+- **Base against xsmall:** the 95% interval of the difference in found claims is -4 to +25 points. Not clear.
+- **Real claims only:** the setup in the app flagged 1 of 100 right claims and 0 of 2 wrong ones.
+- **If 2% of real claims are wrong:** 61% of the app's warnings would be right, against 20% with the 5% limit.
+- **Conclusion:** use the smallest model with the strict limit, as a warning (ADR-023, ADR-024). The limit 0.5 was chosen on these same claims.
+- **Not measured:** Gemini as judge, and the effect on whole answers.

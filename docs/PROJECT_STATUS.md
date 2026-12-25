@@ -4,7 +4,9 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 5 (reranking and fine-tuning) is in progress on branch `phase5-finetuning`. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
+Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is written but not measured, better refusals are not started, and 0 of 236 labels are checked, so the gate is open.
+
+Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
 
 Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
 
@@ -22,8 +24,11 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 - Phase 5 so far: a local reranker before links are followed (ADR-020), a split by topic (ADR-021), tools that write training questions and export data, and a Colab notebook rehearsed with tiny models only (ADR-022).
 
+- Phase 6 so far: 236 draft-labelled claims, three local entailment models compared, warnings in the app (ADR-023, ADR-024), a Gemini judge that is not switched on.
+
 ## Actually tested
 
+- Phase 6 so far: On the Windows laptop (25 Dec 2026): mypy clean, 360 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments.
 - Phase 5 so far: on the Windows laptop (2026-12-25), mypy, 340 unit and 45 integration tests passed. Search with the reranker is measured in E008.
 - Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).
 - Phase 3: on the Windows laptop (2026-12-25), mypy, 259 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model.
@@ -36,7 +41,7 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 - **Phase 5 gate:** no pretrained against fine-tuned comparison yet. The notebook has not run on Colab. The effect of the reranker on the answers is not measured.
 - **Phase 3 gate:** 0 of 275 answer labels checked by a person.
-- The checks cannot tell whether a true quote supports its claim (Phase 6).
+- About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones.
 - The search terms added by the model are not measured on their own (setup `no-terms`).
 - Following links did not change the answers on the 125 dev questions (80 of 100 right before and after, E007). The 20 link questions have not been answered by the model, so we do not know if links improve answers there.
 - The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.

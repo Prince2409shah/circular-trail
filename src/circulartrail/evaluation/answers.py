@@ -1,6 +1,6 @@
 """Measure answers: right facts, right citations, right refusals, cost and speed (Phase 3.5).
 
-No model judges the answers yet (that is Phase 6). An answer counts as right if it holds every
+No model judges the answers here. An answer counts as right if it holds every
 key fact of the label and no outdated one, for example "10%" and not "25%".
 """
 
@@ -48,6 +48,7 @@ class AnswerScore:
     stale_citation: bool
     source_found: bool | None  # was a right clause among the sources shown to the model?
     dropped_claims: int
+    doubted_claims: int  # shown with a warning
     llm_calls: int
     input_tokens: int
     output_tokens: int
@@ -122,6 +123,7 @@ def score(q: AnswerQuestion, a: Answer) -> AnswerScore:
         if q.answerable
         else None,
         dropped_claims=len(a.dropped),
+        doubted_claims=sum(bool(c.doubt) for c in a.claims),
         llm_calls=len(llm),
         input_tokens=sum(s.input_tokens for s in llm),
         output_tokens=sum(s.output_tokens for s in llm),
@@ -183,6 +185,7 @@ def report(results: Sequence[Result], model: str, setup: str) -> str:
         ),
         ("Refusal recall (unanswerable and refused)", _share([s.correct for s in no])),
         ("Claims removed by the checks", str(sum(s.dropped_claims for s in scores))),
+        ("Claims shown with a doubt", str(sum(s.doubted_claims for s in scores))),
         ("LLM calls per question", f"{mean(s.llm_calls for s in scores):.2f}"),
         (
             "Tokens per question, in / out",
@@ -210,7 +213,12 @@ def save(folder: Path, text: str, results: Sequence[Result]) -> None:
             "question": q.question,
             "as_of": str(q.as_of),
             "answer": [
-                {"text": c.text, "clause": f"{c.instrument_key} {c.path}", "quote": c.quote}
+                {
+                    "text": c.text,
+                    "clause": f"{c.instrument_key} {c.path}",
+                    "quote": c.quote,
+                    "doubt": c.doubt,
+                }
                 for c in a.claims
             ],
             "note": a.note,

@@ -30,7 +30,8 @@ uv run python -m circulartrail.retrieval.cli eval     # rebuild the index and me
 ```
 
 The first run downloads the embedding model (about 70 MB) and the reranker (about 90 MB) into
-`models/`. Both run on the CPU and cost nothing.
+`models/`, and the first answer downloads the claim checker (about 90 MB). They run on the CPU and
+cost nothing.
 
 ## Language model
 

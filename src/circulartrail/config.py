@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     # Reads question and clause together and orders the best 20 hits again. See ADR-020.
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
 
+    # Says whether a clause contradicts a claim. See ADR-023.
+    entailment_model: str = "Xenova/nli-deberta-v3-xsmall"
+
     # LLM access and cost guards. Paid calls stay disabled until explicitly approved.
     gemini_api_key: SecretStr | None = None
     allow_paid_llm_calls: bool = False

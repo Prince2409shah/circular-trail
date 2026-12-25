@@ -204,3 +204,20 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Alternatives:** training on a CPU (roughly 10 hours); a paid GPU (budget); copying 15 models back (about 1.5 GB).
 - **Trade-offs:** one manual step in the browser. A chosen model must be exported separately.
 - **Interview answer:** "Labels never leave the project: the notebook only produces scores, and I evaluate them with the application's own search code."
+
+## ADR-023: A small local model that looks for contradictions
+
+- **Status:** accepted (2026-12-25), on draft labels (E009).
+- **Decision:** `nli-deberta-v3-xsmall` (87 MB, CPU) reads the clause's own words and the claim. A claim is doubtful if the chance of a contradiction is above 0.5.
+- **Alternatives:** demanding proof (fails for list items, C6.1); the larger models (no clear gain, two to three times the size); a language model for every answer (one more call, not measured yet); word overlap (as good as guessing).
+- **Trade-offs:** about half of the wrong test claims get no warning, and the reason is always the same sentence.
+- **Upgrade path:** `JudgeVerifier` with this model as its first reader.
+- **Interview answer:** "The question decides the quality: 'does the clause rule this out?' worked, 'does it prove this?' did not."
+
+## ADR-024: Warn about doubtful claims, do not remove them
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** the exact checks of Phase 3 still remove claims. The model of Phase 6 only adds "Please check this one".
+- **Alternatives:** removing them (at 2% wrong claims, about four of ten removed claims would be right); a lower limit (finds more, but four of five warnings would be wrong); no check.
+- **Trade-offs:** the user has to read the clause for a doubtful claim. An error without a warning looks safe.
+- **Interview answer:** "A certain check may delete. An uncertain one may only warn."

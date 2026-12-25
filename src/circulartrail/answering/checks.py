@@ -2,7 +2,7 @@
 
 These checks catch an invented source, an invented or altered quote, a clause that was not in
 force, and a changed number. They cannot tell whether a correct quote really supports the
-claim: that is the job of the entailment model in Phase 6.
+claim: that is the job of the second reader in `circulartrail.verify`.
 """
 
 import re

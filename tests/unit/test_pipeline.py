@@ -18,6 +18,7 @@ from circulartrail.retrieval.index import build_index
 from circulartrail.retrieval.search import Retriever
 from circulartrail.retrieval.units import SearchUnit
 from circulartrail.storage.queries import ClauseChange, ClauseVersion
+from circulartrail.verify.verifier import Item, Opinion
 
 START, CHANGE, TODAY = date(2016, 2, 25), date(2023, 4, 28), date(2026, 12, 25)
 OLD = "Owner means entitlement to more than 25 per cent of the shares"
@@ -280,3 +281,28 @@ def test_reranking_can_be_switched_off(retriever: Retriever) -> None:
     llm = ScriptedLLM(NO_TERMS, draft(GOOD))
     Pipeline(llm, retriever, Options(rerank=False)).ask("Who controls it?", TODAY)
     assert reranker.asked == []
+
+
+class DoubtsEverything:
+    def __init__(self) -> None:
+        self.asked: list[Item] = []
+
+    def check(self, items: Sequence[Item]) -> Opinion:
+        self.asked += items
+        return Opinion(["the clause says more"] * len(items))
+
+
+def test_a_doubted_claim_is_shown_with_the_reason(retriever: Retriever) -> None:
+    reader = DoubtsEverything()
+    llm = ScriptedLLM(NO_TERMS, draft(GOOD, INVENTED))
+    a = Pipeline(llm, retriever, verifier=reader).ask(QUESTION, TODAY)
+    assert reader.asked == [Item(NEW, NEW, GOOD.text)]  # the invented claim was already removed
+    assert [c.doubt for c in a.claims] == ["the clause says more"]
+    assert a.steps[-1].name == "verify"
+
+
+def test_the_second_reader_can_be_switched_off(retriever: Retriever) -> None:
+    reader = DoubtsEverything()
+    llm = ScriptedLLM(NO_TERMS, draft(GOOD))
+    a = Pipeline(llm, retriever, Options(verify=False), verifier=reader).ask(QUESTION, TODAY)
+    assert (reader.asked, [c.doubt for c in a.claims]) == ([], [""])

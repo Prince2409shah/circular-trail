@@ -25,6 +25,8 @@ from circulartrail.retrieval.embed import FastEmbedder
 from circulartrail.retrieval.rerank import FastReranker
 from circulartrail.retrieval.search import Retriever
 from circulartrail.storage.db import make_engine, make_session_factory
+from circulartrail.verify.entailment import OnnxEntailment
+from circulartrail.verify.verifier import LocalVerifier
 
 SETUPS = {
     "full": Options(),
@@ -32,6 +34,7 @@ SETUPS = {
     "no-terms": Options(expand=False),
     "no-links": Options(follow_links=False),
     "no-rerank": Options(rerank=False),
+    "no-verify": Options(verify=False),
 }
 DATASETS = Path("evaluation/datasets")
 INTENT_EXAMPLES = DATASETS / "intent_dev_v1.csv"
@@ -49,7 +52,11 @@ def make_pipeline(settings: Settings, root: Path, options: Options, pause: float
         trail.TrailReader(make_session_factory(make_engine(settings))),
         IntentClassifier(read_examples(root / INTENT_EXAMPLES)),
     )
-    return Pipeline(make_llm(settings, pause), retriever, options, links)
+    verifier = None
+    if options.verify:
+        model = OnnxEntailment(settings.entailment_model, settings.embedding_cache_dir)
+        verifier = LocalVerifier(model)
+    return Pipeline(make_llm(settings, pause), retriever, options, links, verifier)
 
 
 def show(a: Answer) -> str:
@@ -61,6 +68,8 @@ def show(a: Answer) -> str:
             f"    {c.instrument_key} {c.path}, in force {c.valid_from} to {until}",
             f'    "{c.quote}"',
         ]
+        if c.doubt:
+            lines.append(f"    Please check this one: {c.doubt}")
         lines += [
             f"    {_changes(t)}"
             for t in a.trails
