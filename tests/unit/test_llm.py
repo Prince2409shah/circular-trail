@@ -42,6 +42,7 @@ class FakeGoogle:
         self.output = '{"text": "five years"}'
         self.status = "completed"
         self.failures = 0
+        self.retry_after: str | None = None
         self.requests: list[dict[str, Any]] = []
         fake = self
 
@@ -52,6 +53,8 @@ class FakeGoogle:
                 code, reply = fake.reply()
                 self.send_response(code)
                 self.send_header("Content-Type", "application/json")
+                if code == 429 and fake.retry_after:
+                    self.send_header("Retry-After", fake.retry_after)
                 self.end_headers()
                 self.wfile.write(json.dumps(reply).encode())
 
@@ -156,6 +159,25 @@ def test_gives_up_after_the_last_attempt(google: FakeGoogle) -> None:
     with pytest.raises(LLMError, match="429"):
         gemini(google, free()).ask("", "q", Answer)
     assert len(google.requests) == 3
+
+
+def test_daily_limit_is_reported_at_once(google: FakeGoogle) -> None:
+    """The library alone would sleep for 20 hours (challenge C5.1)."""
+    google.failures = 99
+    google.retry_after = "74970"
+    begin = time.perf_counter()
+    with pytest.raises(LLMError, match=r"used up.*20\.8 hours"):
+        gemini(google, free()).ask("", "q", Answer)
+    assert time.perf_counter() - begin < 5
+    assert len(google.requests) == 1
+
+
+def test_a_short_wait_is_respected(google: FakeGoogle) -> None:
+    google.failures = 1
+    google.retry_after = "1"
+    begin = time.perf_counter()
+    assert gemini(google, free()).ask("", "q", Answer).value.text == "five years"
+    assert time.perf_counter() - begin >= 1.0
 
 
 @pytest.mark.parametrize(

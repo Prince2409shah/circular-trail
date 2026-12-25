@@ -82,6 +82,19 @@ _REFERENCES_SQL = text(
 
 _ISSUED_ON_SQL = text("SELECT instrument_key, issued_on FROM instruments")
 
+_SAME_RULE_SQL = text(
+    """
+    SELECT si.instrument_key, sp.path, ti.instrument_key, tp.path
+    FROM relations AS r
+    JOIN provisions  AS sp ON sp.id = r.source_provision_id
+    JOIN instruments AS si ON si.id = sp.instrument_id
+    JOIN provisions  AS tp ON tp.id = r.target_provision_id
+    JOIN instruments AS ti ON ti.id = tp.instrument_id
+    WHERE r.relation_type = 'EQUIVALENT_TO'
+    ORDER BY sp.ordinal, sp.path, tp.ordinal, tp.path
+    """
+)
+
 
 @dataclass(frozen=True)
 class ProvisionAsOf:
@@ -132,6 +145,11 @@ def references(session: Session) -> dict[tuple[str, str, date], tuple[str, ...]]
     for key, path, start, target in session.execute(_REFERENCES_SQL):
         out[key, path, start] = (*out.get((key, path, start), ()), target)
     return out
+
+
+def same_rule_pairs(session: Session) -> list[tuple[tuple[str, str], tuple[str, str]]]:
+    """Clauses that state the same rule in the old and the new direction: (key, path) twice."""
+    return [((a, b), (c, d)) for a, b, c, d in session.execute(_SAME_RULE_SQL)]
 
 
 def issue_dates(session: Session) -> dict[str, date | None]:

@@ -25,7 +25,8 @@ from circulartrail.ingestion.corpus import CorpusEntry, read_corpus
 from circulartrail.retrieval.bm25 import K1, B
 from circulartrail.retrieval.embed import FastEmbedder
 from circulartrail.retrieval.index import build_index
-from circulartrail.retrieval.search import CANDIDATES, LINK_SEEDS, RRF_K, Retriever
+from circulartrail.retrieval.rerank import FastReranker
+from circulartrail.retrieval.search import CANDIDATES, LINK_SEEDS, RERANK_DEPTH, RRF_K, Retriever
 from circulartrail.retrieval.units import SearchUnit, build_units
 from circulartrail.storage.db import make_engine, make_session_factory
 from circulartrail.storage.queries import clause_history, issue_dates, references
@@ -74,10 +75,18 @@ def _index(settings: Settings, root: Path, client: QdrantClient) -> None:
         print(f"   {name}: {build_index(client, name, units, embedder)} points")
 
 
+def _reranker(settings: Settings) -> FastReranker:
+    return FastReranker(settings.rerank_model, settings.embedding_cache_dir)
+
+
 def _search(settings: Settings, client: QdrantClient, args: argparse.Namespace) -> None:
     embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
-    retriever = Retriever(client, collection_name(settings, True), embedder)
-    hits = retriever.search(args.query, args.as_of, args.mode, args.limit, args.links)
+    reranker = _reranker(settings) if args.rerank else None
+    retriever = Retriever(client, collection_name(settings, True), embedder, reranker)
+    question = args.query if args.rerank else None
+    hits = retriever.search(
+        args.query, args.as_of, args.mode, args.limit, args.links, rerank_for=question
+    )
     for i, h in enumerate(hits, 1):
         until = h.valid_to or "today"
         print(f"{i:2}. {h.instrument_key} {h.path}  [{h.valid_from} to {until}]  {h.score:.4f}")
@@ -92,8 +101,10 @@ def _eval(settings: Settings, root: Path, client: QdrantClient, name: str) -> in
         print("The question file has labels that can never be found:", *problems, sep="\n  ")
         return 1
     embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
+    reranker = _reranker(settings)
     retrievers = {
-        ctx: Retriever(client, collection_name(settings, ctx), embedder) for ctx in (True, False)
+        ctx: Retriever(client, collection_name(settings, ctx), embedder, reranker)
+        for ctx in (True, False)
     }
     results = run_setups(questions, retrievers)
     text = report(questions, results)
@@ -111,6 +122,8 @@ def _eval(settings: Settings, root: Path, client: QdrantClient, name: str) -> in
             "rrf_k": RRF_K,
             "candidates": CANDIDATES,
             "link_seeds": LINK_SEEDS,
+            "rerank_model": settings.rerank_model,
+            "rerank_depth": RERANK_DEPTH,
         },
     )
     print(text)
@@ -130,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--mode", choices=["bm25", "dense", "hybrid"], default="hybrid")
     s.add_argument("--limit", type=int, default=5)
     s.add_argument("--links", action="store_true", help="follow links between clauses")
+    s.add_argument("--rerank", action="store_true", help="let the reranker order the best hits")
     args = ap.parse_args(argv)
 
     settings = get_settings()

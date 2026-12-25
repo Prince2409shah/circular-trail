@@ -142,3 +142,50 @@ def test_equal_scores_are_ordered_by_id_whatever_order_qdrant_returns() -> None:
     two = [point("z", 9.0), point("a", 7.539205), point("b", 7.5392046), point("c", 7.0)]
     assert [p.id for p in break_ties(one)] == ["z", "a", "b", "c"]
     assert [p.id for p in break_ties(two)] == ["z", "a", "b", "c"]
+
+
+class PrefersVideo:
+    """A reranker that has read the texts: only clauses about video fit."""
+
+    def __init__(self) -> None:
+        self.read: list[str] = []
+
+    def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+        self.read = list(texts)
+        return [float("Video" in t) for t in texts]
+
+
+def test_the_reranker_puts_the_hits_in_a_new_order() -> None:
+    client = QdrantClient(":memory:")
+    build_index(client, "t", UNITS, FakeEmbedder())
+    reranker = PrefersVideo()
+    search = Retriever(client, "t", FakeEmbedder(), reranker)
+    day = date(2024, 1, 1)
+    assert search.search("money", day, limit=1)[0].path == "7"
+    assert [h.path for h in search.search("money", day, limit=1, rerank_for="money")] == ["9"]
+    assert len(reranker.read) == 3  # it read all candidates in force, not only the best one
+
+
+def test_reranking_without_a_reranker_is_an_error() -> None:
+    client = QdrantClient(":memory:")
+    build_index(client, "t", UNITS, FakeEmbedder())
+    with pytest.raises(ValueError, match="without a reranker"):
+        Retriever(client, "t", FakeEmbedder()).search("money", None, rerank_for="money")
+
+
+def test_links_are_followed_from_the_reranked_hits() -> None:
+    """The reranker does not judge a linked clause, so it cannot push it down (E008)."""
+
+    class LikesTheAccount:
+        def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+            return [{"Simplified account": 3.0, "Gold": 2.0}.get(t, 0.0) for t in texts]
+
+    client = QdrantClient(":memory:")
+    build_index(client, "t", LINKED, FakeEmbedder())
+    search = Retriever(client, "t", FakeEmbedder(), LikesTheAccount())
+    day = date(2024, 1, 1)
+    plain = search.search("account", day, rerank_for="account")
+    linked = search.search("account", day, follow_links=True, rerank_for="account")
+    assert [h.path for h in plain[:2]] == ["28", "40"]
+    assert linked[0].path != "40" and "16" in {h.path for h in linked[:3]}
+    assert "18" in {h.path for h in linked[:3]}

@@ -11,7 +11,7 @@ from google.genai import types
 
 # The library has no public name for this error yet, so a new version could move it.
 # test_gives_up_after_the_last_attempt would fail if that happens.
-from google.genai._interactions import APIError
+from google.genai._interactions import APIError, RateLimitError
 from google.genai.interactions import Interaction
 from pydantic import BaseModel, ValidationError
 
@@ -20,6 +20,22 @@ from circulartrail.llm.client import BadReplyError, LLMError, Reply, Usage
 
 MAX_OUTPUT_TOKENS = 4096  # answers are short; this also caps the cost of a runaway reply
 DEADLINE = 180.0  # seconds for one question to the model, all retries together
+
+
+MAX_WAIT = 60.0  # seconds; Google asks for more than this only when a daily limit is reached
+SERVER_ERRORS = [408, 500, 502, 503, 504]  # tried again by the library; 429 by us, see below
+
+
+def _asked_to_wait(error: RateLimitError) -> float | None:
+    """Seconds from the Retry-After header, or None if it is missing or not a number."""
+    try:
+        return float(error.response.headers["retry-after"])
+    except (KeyError, ValueError):
+        return None
+
+
+def _in_words(seconds: float) -> str:
+    return f"{seconds / 3600:.1f} hours" if seconds >= 3600 else f"{seconds / 60:.0f} minutes"
 
 
 def within[T](seconds: float, call: Callable[[], T]) -> T:
@@ -63,14 +79,17 @@ class GeminiLLM:
         self._pause = pause
         self._deadline = deadline
         self._last_call = float("-inf")
+        http = http or types.HttpOptions(
+            timeout=60_000,  # milliseconds
+            retry_options=types.HttpRetryOptions(attempts=4, initial_delay=2.0),
+        )
+        retry = http.retry_options or types.HttpRetryOptions()
+        self._attempts = retry.attempts or 1
+        self._delay = retry.initial_delay or 1.0
+        only_server_errors = retry.model_copy(update={"http_status_codes": SERVER_ERRORS})
         self._client = genai.Client(
             api_key=api_key,
-            http_options=http
-            or types.HttpOptions(
-                timeout=60_000,  # milliseconds
-                # Waits longer after each failure. Covers "too many requests" and server errors.
-                retry_options=types.HttpRetryOptions(attempts=4, initial_delay=2.0),
-            ),
+            http_options=http.model_copy(update={"retry_options": only_server_errors}),
         )
 
     def ask[T: BaseModel](self, system: str, prompt: str, schema: type[T]) -> Reply[T]:
@@ -81,17 +100,19 @@ class GeminiLLM:
             # No temperature: Gemini 3.5 ignores it, so equal prompts can get different replies.
             result = within(
                 self._deadline,
-                lambda: self._client.interactions.create(
-                    model=self._model,
-                    system_instruction=system,
-                    input=prompt,
-                    response_format={
-                        "type": "text",
-                        "mime_type": "application/json",
-                        "schema": schema.model_json_schema(),
-                    },
-                    generation_config={"max_output_tokens": MAX_OUTPUT_TOKENS},
-                    store=False,  # do not keep our prompts on Google's side for later calls
+                lambda: self._patiently(
+                    lambda: self._client.interactions.create(
+                        model=self._model,
+                        system_instruction=system,
+                        input=prompt,
+                        response_format={
+                            "type": "text",
+                            "mime_type": "application/json",
+                            "schema": schema.model_json_schema(),
+                        },
+                        generation_config={"max_output_tokens": MAX_OUTPUT_TOKENS},
+                        store=False,  # do not keep our prompts on Google's side for later calls
+                    )
                 ),
             )
         except APIError as e:
@@ -117,3 +138,24 @@ class GeminiLLM:
         except ValidationError as e:
             raise BadReplyError(f"Gemini's reply does not fit {schema.__name__}: {e}") from e
         return Reply(value, usage, cost, seconds)
+
+    def _patiently[T](self, call: Callable[[], T]) -> T:
+        """Try again after "too many requests" (429), unless the limit is one for the whole day.
+
+        The library would sleep for as long as Google asks, even for 20 hours, and our deadline
+        would then report a slow reply instead of the real reason (challenge C5.1).
+        """
+        for attempt in range(1, self._attempts + 1):
+            try:
+                return call()
+            except RateLimitError as e:
+                wait = _asked_to_wait(e)
+                if wait is not None and wait > MAX_WAIT:
+                    raise LLMError(
+                        f"the limit of {self._model} is used up; Google says to try again in "
+                        f"{_in_words(wait)}: {e}"
+                    ) from e
+                if attempt == self._attempts:
+                    raise
+                time.sleep(self._delay * 2 ** (attempt - 1) if wait is None else wait)
+        raise AssertionError("unreachable: attempts is at least 1")

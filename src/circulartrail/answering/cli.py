@@ -22,6 +22,7 @@ from circulartrail.llm.cli import make_llm
 from circulartrail.llm.client import LLMError
 from circulartrail.retrieval.cli import collection_name
 from circulartrail.retrieval.embed import FastEmbedder
+from circulartrail.retrieval.rerank import FastReranker
 from circulartrail.retrieval.search import Retriever
 from circulartrail.storage.db import make_engine, make_session_factory
 
@@ -30,6 +31,7 @@ SETUPS = {
     "no-date": Options(date_filter=False),
     "no-terms": Options(expand=False),
     "no-links": Options(follow_links=False),
+    "no-rerank": Options(rerank=False),
 }
 DATASETS = Path("evaluation/datasets")
 INTENT_EXAMPLES = DATASETS / "intent_dev_v1.csv"
@@ -41,7 +43,8 @@ EVAL_PAUSE = 6.5  # seconds between calls, to stay under a free tier's calls per
 def make_pipeline(settings: Settings, root: Path, options: Options, pause: float = 0.0) -> Pipeline:
     client = QdrantClient(url=settings.qdrant_url, timeout=60)
     embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
-    retriever = Retriever(client, collection_name(settings, True), embedder)
+    reranker = FastReranker(settings.rerank_model, settings.embedding_cache_dir)
+    retriever = Retriever(client, collection_name(settings, True), embedder, reranker)
     links = Links(
         trail.TrailReader(make_session_factory(make_engine(settings))),
         IntentClassifier(read_examples(root / INTENT_EXAMPLES)),

@@ -14,6 +14,7 @@ from qdrant_client import QdrantClient, models
 from circulartrail.retrieval.bm25 import query_vector
 from circulartrail.retrieval.embed import Embedder
 from circulartrail.retrieval.index import DENSE, OPEN_END, SPARSE
+from circulartrail.retrieval.rerank import Reranker
 
 Mode = Literal["bm25", "dense", "hybrid"]
 
@@ -21,6 +22,7 @@ RRF_K = 60  # from the original RRF paper (Cormack et al., 2009)
 CANDIDATES = 50  # how deep each list goes before fusion
 TIE_MARGIN = 20  # extra results fetched, so that a tie at the cut-off is broken by us
 LINK_SEEDS = 3  # follow the links of this many top hits
+RERANK_DEPTH = 20  # how many hits the reranker reads; its time grows with this number
 SAME_SCORE = 1e-4  # smaller gaps are float32 rounding noise, not a better match
 
 
@@ -104,10 +106,17 @@ def _to_hit(point: models.ScoredPoint | models.Record) -> Hit:
 
 
 class Retriever:
-    def __init__(self, client: QdrantClient, collection: str, embedder: Embedder) -> None:
+    def __init__(
+        self,
+        client: QdrantClient,
+        collection: str,
+        embedder: Embedder,
+        reranker: Reranker | None = None,
+    ) -> None:
         self._client = client
         self._collection = collection
         self._embedder = embedder
+        self._reranker = reranker
 
     def search(
         self,
@@ -116,11 +125,13 @@ class Retriever:
         mode: Mode = "hybrid",
         limit: int = 10,
         follow_links: bool = False,
+        rerank_for: str | None = None,
     ) -> list[Hit]:
         """Return the best hits. as_of=None searches every period: an evaluation baseline only.
 
         follow_links works in hybrid mode with a date, because a link leads to the wording of
-        one day.
+        one day. rerank_for is the question that the reranker compares the best hits with; it
+        can differ from `query`, which may hold extra search terms.
         """
         if mode == "bm25":
             return self._bm25(query, as_of, limit)
@@ -130,11 +141,23 @@ class Retriever:
         depth = max(limit, CANDIDATES)
         lists = [self._bm25(query, as_of, depth), self._dense(query, as_of, depth)]
         fused = _fuse(lists)
+        if rerank_for is not None:
+            fused = self._rerank(rerank_for, fused[: max(limit, RERANK_DEPTH)])
+            # Links are followed afterwards: they start from better hits, and the reranker
+            # cannot push a linked clause down for not looking like the question.
+            lists = [fused]
         if follow_links and as_of:
             linked = self._linked(fused[:LINK_SEEDS], as_of)
             if linked:
                 fused = _fuse([*lists, linked])
         return fused[:limit]
+
+    def _rerank(self, query: str, hits: Sequence[Hit]) -> list[Hit]:
+        if self._reranker is None:
+            raise ValueError("this retriever was made without a reranker")
+        scores = self._reranker.scores(query, [h.context for h in hits])
+        scored = [replace(h, score=s) for h, s in zip(hits, scores, strict=True)]
+        return sorted(scored, key=lambda h: (-h.score, h.id))
 
     def _linked(self, seeds: Sequence[Hit], as_of: date) -> list[Hit]:
         """The clauses that the seeds point to, in the wording of the day, best seed first."""

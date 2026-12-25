@@ -41,6 +41,7 @@ class Setup:
     date_filter: bool
     context: bool = True
     links: bool = False
+    rerank: bool = False
 
 
 SETUPS = (
@@ -51,6 +52,8 @@ SETUPS = (
     Setup("dense + date", "dense", date_filter=True),
     Setup("hybrid + date", "hybrid", date_filter=True),
     Setup("hybrid + date + links", "hybrid", date_filter=True, links=True),
+    Setup("hybrid + date + rerank", "hybrid", date_filter=True, rerank=True),
+    Setup("hybrid + date + rerank + links", "hybrid", date_filter=True, links=True, rerank=True),
     Setup("bm25 + date, no context", "bm25", date_filter=True, context=False),
     Setup("dense + date, no context", "dense", date_filter=True, context=False),
     Setup("hybrid + date, no context", "hybrid", date_filter=True, context=False),
@@ -62,6 +65,8 @@ COMPARISONS = (
     ("hybrid vs dense", "dense + date", "hybrid + date"),
     ("parents' context", "hybrid + date, no context", "hybrid + date"),
     ("links between clauses", "hybrid + date", "hybrid + date + links"),
+    ("reranker", "hybrid + date", "hybrid + date + rerank"),
+    ("reranker, with links", "hybrid + date + links", "hybrid + date + rerank + links"),
 )
 
 
@@ -142,7 +147,12 @@ def run_setups(
             score_hits(
                 q,
                 retrievers[s.context].search(
-                    q.question, q.as_of if s.date_filter else None, s.mode, K, s.links
+                    q.question,
+                    q.as_of if s.date_filter else None,
+                    s.mode,
+                    K,
+                    s.links,
+                    rerank_for=q.question if s.rerank else None,
                 ),
             )
             for q in questions

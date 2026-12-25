@@ -53,6 +53,7 @@ class Options:
     date_filter: bool = True  # off = an ordinary RAG system that ignores dates
     expand: bool = True
     follow_links: bool = True
+    rerank: bool = True
 
 
 @dataclass(frozen=True)
@@ -209,7 +210,12 @@ class Pipeline:
         day = s["as_of"] if self._options.date_filter else None
         limit = SOURCES if s["attempt"] == 1 else SOURCES_RETRY
         hits = self._retriever.search(
-            query, day, "hybrid", limit, follow_links=self._options.follow_links
+            query,
+            day,
+            "hybrid",
+            limit,
+            follow_links=self._options.follow_links,
+            rerank_for=s["question"] if self._options.rerank else None,
         )
         out: State = {"sources": hits, "steps": [Step("retrieve", time.perf_counter() - begin)]}
         if not hits:

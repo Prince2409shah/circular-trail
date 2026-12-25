@@ -1,6 +1,6 @@
 """Phase 3.4: every path through the graph, with a scripted model and an in-memory index."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -60,6 +60,17 @@ class FakeEmbedder:
         return [self.query(t) for t in texts]
 
 
+class KeepsTheOrder:
+    """A reranker that agrees with the search, and remembers what it was asked."""
+
+    def __init__(self) -> None:
+        self.asked: list[str] = []
+
+    def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+        self.asked.append(query)
+        return [-float(i) for i in range(len(texts))]
+
+
 @pytest.fixture(scope="module")
 def retriever() -> Retriever:
     units = [
@@ -72,7 +83,7 @@ def retriever() -> Retriever:
     ]
     client = QdrantClient(":memory:")
     build_index(client, "t", units, FakeEmbedder())
-    return Retriever(client, "t", FakeEmbedder())
+    return Retriever(client, "t", FakeEmbedder(), KeepsTheOrder())
 
 
 type Ask = Callable[..., Answer]
@@ -251,3 +262,21 @@ def test_a_comparison_without_two_dates_is_answered_as_before(
 ) -> None:
     a = Pipeline(ScriptedLLM(), retriever, links=links).ask("What changed until 2023?", TODAY)
     assert a.status == "need_date"
+
+
+def test_the_reranker_reads_the_question_without_the_search_terms(retriever: Retriever) -> None:
+    reranker = retriever._reranker
+    assert isinstance(reranker, KeepsTheOrder)
+    reranker.asked.clear()
+    llm = ScriptedLLM(Expansion(terms=["entitlement"], time_words=""), draft(GOOD))
+    Pipeline(llm, retriever).ask("Who controls it?", TODAY)
+    assert reranker.asked == ["Who controls it?"]
+
+
+def test_reranking_can_be_switched_off(retriever: Retriever) -> None:
+    reranker = retriever._reranker
+    assert isinstance(reranker, KeepsTheOrder)
+    reranker.asked.clear()
+    llm = ScriptedLLM(NO_TERMS, draft(GOOD))
+    Pipeline(llm, retriever, Options(rerank=False)).ask("Who controls it?", TODAY)
+    assert reranker.asked == []

@@ -10,6 +10,8 @@ DRAFT labels: do not quote these numbers until every question is checked.
 | dense + date | 0.487 | 0.580 | 0.427 | 0.0% | 0.0% |
 | hybrid + date | 0.546 | 0.703 | 0.505 | 0.0% | 0.0% |
 | hybrid + date + links | 0.658 | 0.753 | 0.611 | 0.0% | 0.0% |
+| hybrid + date + rerank | 0.529 | 0.721 | 0.485 | 0.0% | 0.0% |
+| hybrid + date + rerank + links | 0.850 | 0.740 | 0.751 | 0.0% | 0.0% |
 | bm25 + date, no context | 0.550 | 0.602 | 0.460 | 0.0% | 0.0% |
 | dense + date, no context | 0.550 | 0.472 | 0.406 | 0.0% | 0.0% |
 | hybrid + date, no context | 0.542 | 0.673 | 0.507 | 0.0% | 0.0% |
@@ -21,6 +23,8 @@ DRAFT labels: do not quote these numbers until every question is checked.
 | hybrid vs dense: dense + date → hybrid + date | +0.077 | +0.010 to +0.149 |
 | parents' context: hybrid + date, no context → hybrid + date | -0.003 (not clear) | -0.088 to +0.080 |
 | links between clauses: hybrid + date → hybrid + date + links | +0.106 | +0.052 to +0.162 |
+| reranker: hybrid + date → hybrid + date + rerank | -0.020 (not clear) | -0.106 to +0.054 |
+| reranker, with links: hybrid + date + links → hybrid + date + rerank + links | +0.141 (not clear) | -0.028 to +0.311 |
 
 | nDCG@10 by question type | current | historical | changed |
 |---|---|---|---|
@@ -31,6 +35,8 @@ DRAFT labels: do not quote these numbers until every question is checked.
 | dense + date | 0.423 | 0.443 | - |
 | hybrid + date | 0.492 | 0.554 | - |
 | hybrid + date + links | 0.590 | 0.694 | - |
+| hybrid + date + rerank | 0.437 | 0.675 | - |
+| hybrid + date + rerank + links | 0.692 | 0.989 | - |
 | bm25 + date, no context | 0.457 | 0.469 | - |
 | dense + date, no context | 0.443 | 0.257 | - |
 | hybrid + date, no context | 0.492 | 0.567 | - |
