@@ -21,3 +21,14 @@ Real problems only: symptom, root cause, fix, lesson.
 - **Symptom/risk:** project in `OneDrive\Desktop`; OneDrive would sync `.venv` (166 MB) and `.git`, risking file locks.
 - **Fix:** moved to `C:\dev\circular-trail`, `.venv` rebuilt with `uv sync --locked`.
 - **Lesson:** keep build artifacts out of sync folders.
+
+## 2026-12-25: Evaluation took over 26 minutes on Windows
+
+- **Symptom:** scoring 100 questions had not finished after 26 minutes on the laptop; the same code took 7 seconds on Linux.
+- **Cause:** `localhost` on Windows was tried over IPv6 first, where Docker does not listen. Measured: 2.05 s per connection, against 0.0006 s for `127.0.0.1`. The Qdrant client opens a new connection per request for local servers, and one evaluation makes 1,200.
+- **Fix:** `CT_QDRANT_URL=http://127.0.0.1:6333`. A full evaluation now takes about 2.5 minutes.
+
+## 2026-12-22: Scores differed between two identical evaluations
+
+- **Cause:** equal scores came back from Qdrant in a different order after each index rebuild.
+- **Fix:** `break_ties` in `retrieval/search.py`. Longer versions of both stories: C2.1 and C2.2 in `docs/learning/CHALLENGES_AND_SOLUTIONS.md`.

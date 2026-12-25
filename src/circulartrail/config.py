@@ -22,8 +22,14 @@ class Settings(BaseSettings):
     postgres_user: str = "circulartrail"
     postgres_password: SecretStr = SecretStr("circulartrail")
 
-    # Qdrant (vector store)
-    qdrant_url: str = "http://localhost:6333"
+    # Qdrant (vector store). Not "localhost": Windows tries IPv6 first, where Docker isn't
+    # listening, and the client opens a new connection (and waits again) for every request.
+    qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_collection_prefix: str = "ct_units"
+
+    # Local embedding model (ONNX, runs on CPU, downloaded once). See ADR-009.
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str = "models"  # git-ignored
 
     # LLM access and cost guards. Paid calls stay disabled until explicitly approved.
     gemini_api_key: SecretStr | None = None

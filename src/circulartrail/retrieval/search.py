@@ -1,0 +1,138 @@
+"""Search the index: BM25, dense or hybrid, with or without a date filter (Phase 2.5)."""
+
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from datetime import date
+from typing import Literal
+
+from qdrant_client import QdrantClient, models
+
+from circulartrail.retrieval.bm25 import query_vector
+from circulartrail.retrieval.embed import Embedder
+from circulartrail.retrieval.index import DENSE, OPEN_END, SPARSE
+
+Mode = Literal["bm25", "dense", "hybrid"]
+
+RRF_K = 60  # from the original RRF paper (Cormack et al., 2009)
+CANDIDATES = 50  # how deep each list goes before fusion
+TIE_MARGIN = 20  # extra results fetched, so that a tie at the cut-off is broken by us
+SAME_SCORE = 1e-4  # smaller gaps are float32 rounding noise, not a better match
+
+
+@dataclass(frozen=True)
+class Hit:
+    id: str
+    score: float  # comparable only within one mode
+    instrument_key: str
+    path: str
+    text: str
+    valid_from: date
+    valid_to: date | None
+
+    def in_force_on(self, day: date) -> bool:
+        return self.valid_from <= day and (self.valid_to is None or day < self.valid_to)
+
+
+def in_force_filter(as_of: date) -> models.Filter:
+    """valid_from <= as_of < valid_to, checked by Qdrant while it searches (a pre-filter)."""
+    day = as_of.toordinal()
+    return models.Filter(
+        must=[
+            models.FieldCondition(key="valid_from", range=models.Range(lte=day)),
+            models.FieldCondition(key="valid_to", range=models.Range(gt=day)),
+        ]
+    )
+
+
+def reciprocal_rank_fusion(rankings: Sequence[Sequence[str]], k: int = RRF_K) -> dict[str, float]:
+    """Score each id by the sum of 1 / (k + rank) over the lists it appears in.
+
+    Only ranks are used, because BM25 scores (0 to about 30) and cosine scores (-1 to 1) are
+    on different scales and cannot be added.
+    """
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
+    return scores
+
+
+def break_ties(points: Sequence[models.ScoredPoint]) -> list[models.ScoredPoint]:
+    """Put equal scores in id order. `points` must be sorted, best first.
+
+    A clause whose wording did not change scores the same in each of its periods, and Qdrant
+    orders such ties differently after each rebuild, so the metrics would change between runs.
+    """
+    groups: list[list[models.ScoredPoint]] = []
+    for p in points:
+        if groups and groups[-1][-1].score - p.score < SAME_SCORE:
+            groups[-1].append(p)
+        else:
+            groups.append([p])
+    return [p for group in groups for p in sorted(group, key=lambda p: str(p.id))]
+
+
+def _to_hit(point: models.ScoredPoint) -> Hit:
+    p = point.payload or {}
+    return Hit(
+        id=str(point.id),
+        score=point.score,
+        instrument_key=p["instrument_key"],
+        path=p["path"],
+        text=p["text"],
+        valid_from=date.fromordinal(p["valid_from"]),
+        valid_to=None if p["valid_to"] == OPEN_END else date.fromordinal(p["valid_to"]),
+    )
+
+
+class Retriever:
+    def __init__(self, client: QdrantClient, collection: str, embedder: Embedder) -> None:
+        self._client = client
+        self._collection = collection
+        self._embedder = embedder
+
+    def search(
+        self, query: str, as_of: date | None, mode: Mode = "hybrid", limit: int = 10
+    ) -> list[Hit]:
+        """Return the best hits. as_of=None searches every period: an evaluation baseline only."""
+        if mode == "bm25":
+            return self._bm25(query, as_of, limit)
+        if mode == "dense":
+            return self._dense(query, as_of, limit)
+
+        depth = max(limit, CANDIDATES)
+        lists = [self._bm25(query, as_of, depth), self._dense(query, as_of, depth)]
+        fused = reciprocal_rank_fusion([[h.id for h in hits] for hits in lists])
+        by_id = {h.id: h for hits in lists for h in hits}
+        # The id breaks ties, so equal scores give the same order on every run.
+        best = sorted(fused, key=lambda i: (-fused[i], i))[:limit]
+        return [replace(by_id[i], score=fused[i]) for i in best]
+
+    def _bm25(self, query: str, as_of: date | None, limit: int) -> list[Hit]:
+        q = query_vector(query)
+        if not q.indices:
+            return []
+        return self._query(
+            models.SparseVector(indices=q.indices, values=q.values), SPARSE, as_of, limit
+        )
+
+    def _dense(self, query: str, as_of: date | None, limit: int) -> list[Hit]:
+        return self._query(self._embedder.query(query), DENSE, as_of, limit)
+
+    def _query(
+        self,
+        vector: models.SparseVector | list[float],
+        using: str,
+        as_of: date | None,
+        limit: int,
+    ) -> list[Hit]:
+        response = self._client.query_points(
+            self._collection,
+            query=vector,
+            using=using,
+            query_filter=in_force_filter(as_of) if as_of else None,
+            limit=limit + TIE_MARGIN,
+            with_payload=True,
+        )
+        points = break_ties(response.points)
+        return [_to_hit(p) for p in points[:limit]]

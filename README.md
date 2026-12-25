@@ -19,3 +19,15 @@ uv run pytest -m integration  # needs the services running
 With the values from `.env.example`, Postgres listens on `127.0.0.1:5433` (not the usual 5432,
 so it does not clash with a PostgreSQL installed directly on Windows). Qdrant is on
 `127.0.0.1:6333`.
+
+## Search
+
+```powershell
+uv run python -m circulartrail.ingestion.cli ingest   # load the saved RBI pages into Postgres
+uv run python -m circulartrail.retrieval.cli index    # build the search index in Qdrant
+uv run python -m circulartrail.retrieval.cli search "How long are records kept?" --as-of 2024-06-01
+uv run python -m circulartrail.retrieval.cli eval     # rebuild the index and measure every setup
+```
+
+The first run downloads the embedding model (about 70 MB) into `models/`. It runs on the CPU and
+costs nothing.

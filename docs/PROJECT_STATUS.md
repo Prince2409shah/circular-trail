@@ -1,28 +1,33 @@
 # Project status
 
-Last updated: 2026-12-22.
+Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 2 (retrieval), on branch `phase2-retrieval`. Phases 0 and 1 are complete in code; two manual checks from Phase 1 are still open (see below).
+Phase 2 (retrieval), on branch `phase2-retrieval`. The code is complete and tested. **The phase gate is not closed yet:** a person still has to check the 100 evaluation questions. Two manual checks from Phase 1 are also open.
 
 ## Completed
 
 - Phase 0: uv project, typed config with cost guards, Docker Compose (Postgres 16 on 5433, Qdrant 1.20.1 on 6333), ruff, mypy strict, pytest, pre-commit, GitHub Actions CI.
 - Phase 1: schema (migrations 0001 to 0004), RBI HTML parser, amendment links from footnotes, clause versions over time, 2016 to 2025 clause mapping, one-command `ingest`.
-- Phase 2.1: `circulartrail.retrieval.context` builds the searchable text of a clause (ADR-007).
+- Phase 2: searchable text with parents' context, dated search units, BM25 and dense search in one Qdrant index, date filter, rank fusion, metrics, 100 draft questions, one `eval` command (ADR-007 to 009).
 
 ## Actually tested
 
-- Phase 1 gate on the Windows laptop (2026-12-21): ruff, mypy, 122 unit and 37 database tests passed; two `ingest` runs gave identical fingerprints. The dev database holds 1,230 clause versions, 165 amendment links and 398 clause links.
+- Phase 2 on the Windows laptop (2026-12-25): mypy, 169 unit and 39 integration tests passed. Two `eval` runs on fresh indexes gave byte-identical scores. Results: `docs/EXPERIMENT_LOG.md`, E001.
+- Phase 1 gate on the laptop (2026-12-21): two `ingest` runs gave identical fingerprints. The dev database holds 1,230 clause versions, 165 amendment links and 398 clause links.
 - CI has only run the Phase 0 skeleton (commit `ebb4194`). Later phases are not pushed.
 
 ## Not done / known gaps
 
+- **Phase 2 gate:** 0 of 100 questions checked by a person. Until then every retrieval number is a draft.
+- 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
+- Clauses without their own footnote are dated from 2016, even if their parent was inserted later (5A came in October 2023, 5A(a) is stored from February 2016).
+- 63(9)(iv) of the 2025 Direction has no wording between 28 November and 28 December 2025.
+- Annex IV (19,550 characters) is cut for dense search.
 - Phase 1 manual checks: the 100-footnote gold sheet is not labelled, so extraction precision and recall are not measured; the 20-paragraph spot check is not recorded as done.
 - 68 periods where no source gives a clause's wording; 106 NBFC clauses with no confident match to 2016.
-- Duplicate paths inside Annexes II and III (C1.9 in `docs/learning/CHALLENGES_AND_SOLUTIONS.md`).
-- Annex decimals such as "Annex II/3.1" are treated as children of the annex, not of "Annex II/3".
+- Duplicate paths inside Annexes II and III (C1.9 in `docs/learning/CHALLENGES_AND_SOLUTIONS.md`); annex decimals such as "Annex II/3.1" are treated as children of the annex.
 
 ## Budget
 
@@ -30,4 +35,4 @@ $0.00 spent of $10.00.
 
 ## Exact next task
 
-Phase 2.2: build dated search units from the database, one for each period in which both a clause's wording and its parents' wording stay the same. Then BM25, dense search, fusion, the evaluation set and metrics.
+Check the 100 questions in `evaluation/datasets/retrieval_dev_v1.csv` and set `status` to `verified`, then run `eval` again. Phase 3 (question rewriting, cited answers, abstention) starts only when Prince says so.

@@ -67,3 +67,24 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** parent words repeat in every child, so siblings look more alike; texts get longer. A clause's searchable text also changes when only its parent is amended, which the indexing step must handle.
 - **Upgrade path:** cap or drop far parents if evaluation shows that siblings crowd the results.
 - **Interview answer:** "I index small and cite small, but embed with context: each clause carries its parents' wording from the same date, because legal sub-clauses are often sentence fragments."
+
+## ADR-008: One index with both vectors, filtered by date before ranking
+
+- **Status:** accepted (2026-12-22).
+- **Context:** a question has a date, and a clause has several wordings over time. Keyword search is strong on exact terms, dense search on meaning.
+- **Decision:** one Qdrant point per search unit, holding a dense vector, a BM25 sparse vector and the validity period as two integers. Both searches run with the filter `valid_from <= as_of < valid_to`, and their lists are merged with Reciprocal Rank Fusion (k = 60) in our own code. A repealed direction's units end on the day its replacement was issued (`replaces` in `corpus/documents.csv`; paragraph 73 of the 2025 NBFC Direction states the repeal).
+- **Alternatives:** filter after searching (the top results can all be outdated, leaving few or none); put the date in the query text (embeddings do not do date arithmetic); a separate BM25 library (a second index to keep in sync, with its own filter); adding the raw scores with weights (BM25 and cosine are on different scales, and the weight needs tuning data); Qdrant's built-in fusion (fine, but ours is ten visible, tested lines).
+- **Trade-offs:** BM25's idf counts all periods together, so a word's rarity is slightly off for any one date. The repeal rule assumes the corpus serves NBFCs: for a bank, the 2016 Direction was not replaced by the NBFC one.
+- **Upgrade path:** a reranker over the top 50 (Phase 5); an entity-type filter if banks are added.
+- **Interview answer:** "The date is a hard constraint, not a relevance signal, so I filter on it before ranking. Similarity then only has to choose among clauses that were actually law on that day."
+
+## ADR-009: Local bge-small through fastembed; results as files, not MLflow
+
+- **Status:** accepted (2026-12-22).
+- **Original approach:** sentence-transformers with PyTorch, and MLflow for run tracking.
+- **Decision:** `BAAI/bge-small-en-v1.5` run by fastembed on ONNX Runtime. Each evaluation writes `report.md` and `scores.json` (with its settings and a hash of the question file) to `evaluation/results/`, versioned in git.
+- **Why:** no PyTorch install on a laptop with little free disk and RAM, and $0 cost. There are a handful of runs so far, and git already records which code produced which numbers.
+- **Alternatives:** API embeddings (cost, and the index would depend on a vendor); bge-base (larger and slower; worth a later comparison); MLflow now (a large dependency for a few runs).
+- **Trade-offs:** texts beyond 512 tokens are cut for dense search. BM25 still sees all of the text.
+- **Upgrade path:** Phase 5 fine-tunes on Kaggle/Colab, exports to ONNX and plugs in through the `Embedder` protocol. MLflow comes in then, when there are many training runs to compare.
+- **Interview answer:** "I picked the smallest thing that answers the question: a 384-dimension CPU model behind an interface, so a fine-tuned one can replace it and be measured on the same questions."

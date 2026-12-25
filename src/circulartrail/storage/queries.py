@@ -52,6 +52,23 @@ _CHAIN_SQL = text(
 )
 
 
+# Amendment circulars are left out: they are instructions ("insert after 63(9)..."), and their
+# effect is already part of the amended clause's own versions.
+_CLAUSE_HISTORY_SQL = text(
+    """
+    SELECT i.instrument_key, p.path, p.heading, v.text,
+           lower(v.valid_period) AS valid_from, upper(v.valid_period) AS valid_to
+    FROM provision_versions AS v
+    JOIN provisions  AS p ON p.id = v.provision_id
+    JOIN instruments AS i ON i.id = p.instrument_id
+    WHERE i.instrument_type IN ('master_direction', 'direction')
+    ORDER BY i.instrument_key, p.ordinal, p.path, lower(v.valid_period)
+    """
+)
+
+_ISSUED_ON_SQL = text("SELECT instrument_key, issued_on FROM instruments")
+
+
 @dataclass(frozen=True)
 class ProvisionAsOf:
     path: str
@@ -59,6 +76,18 @@ class ProvisionAsOf:
     valid_from: date
     valid_to: date | None  # None = still in force
     valid_from_basis: str
+
+
+@dataclass(frozen=True)
+class ClauseVersion:
+    """One dated wording of one clause, with everything retrieval needs."""
+
+    instrument_key: str
+    path: str
+    heading: str | None
+    text: str
+    valid_from: date
+    valid_to: date | None  # None = still in force
 
 
 @dataclass(frozen=True)
@@ -76,6 +105,15 @@ def provisions_as_of(session: Session, instrument_key: str, as_of: date) -> list
     """
     rows = session.execute(_AS_OF_SQL, {"instrument_key": instrument_key, "as_of": as_of})
     return [ProvisionAsOf(*row) for row in rows]
+
+
+def clause_history(session: Session) -> list[ClauseVersion]:
+    """Return every version of every clause of every direction, oldest first per clause."""
+    return [ClauseVersion(*row) for row in session.execute(_CLAUSE_HISTORY_SQL)]
+
+
+def issue_dates(session: Session) -> dict[str, date | None]:
+    return {key: issued_on for key, issued_on in session.execute(_ISSUED_ON_SQL)}
 
 
 def amendment_chain(session: Session, instrument_key: str) -> list[ChainLink]:
