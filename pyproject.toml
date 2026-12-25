@@ -14,6 +14,7 @@ dependencies = [
     "lxml>=5,<7",
     "fastembed>=0.10,<0.11",
     "py-rust-stemmers>=0.1,<0.2",
+    "google-genai>=3.12,<4",
 ]
 
 [dependency-groups]

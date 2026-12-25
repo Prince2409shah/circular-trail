@@ -31,3 +31,12 @@ uv run python -m circulartrail.retrieval.cli eval     # rebuild the index and me
 
 The first run downloads the embedding model (about 70 MB) into `models/`. It runs on the CPU and
 costs nothing.
+
+## Language model
+
+Put a free Gemini key into `.env` as `CT_GEMINI_API_KEY`, from a Google project **without billing**.
+Paid calls stay off unless `CT_ALLOW_PAID_LLM_CALLS=true`.
+
+```powershell
+uv run python -m circulartrail.llm.cli   # one tiny call, to check the key
+```

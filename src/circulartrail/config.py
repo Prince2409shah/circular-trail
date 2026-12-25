@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     allow_paid_llm_calls: bool = False
     max_usd_per_run: float = Field(default=0.0, ge=0.0)
+    max_llm_calls_per_run: int = Field(default=200, ge=0)  # also on the free tier
+    llm_model: str = "gemini-3.5-flash-lite"
+    llm_cache_dir: str = "data/llm_cache"  # git-ignored
 
     @property
     def database_url(self) -> str:

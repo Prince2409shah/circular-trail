@@ -4,13 +4,16 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 2 (retrieval), on branch `phase2-retrieval`. The code is complete and tested. **The phase gate is not closed yet:** a person still has to check the 100 evaluation questions. Two manual checks from Phase 1 are also open.
+Phase 3 (cited answers), on branch `phase3-answers`. Task 3.1 (model client) is written; no real Gemini call has been made yet.
+
+Phase 2 is complete in code, but **its gate is not closed:** a person still has to check the 100 evaluation questions. Two manual checks from Phase 1 are also open.
 
 ## Completed
 
 - Phase 0: uv project, typed config with cost guards, Docker Compose (Postgres 16 on 5433, Qdrant 1.20.1 on 6333), ruff, mypy strict, pytest, pre-commit, GitHub Actions CI.
 - Phase 1: schema (migrations 0001 to 0004), RBI HTML parser, amendment links from footnotes, clause versions over time, 2016 to 2025 clause mapping, one-command `ingest`.
 - Phase 2: searchable text with parents' context, dated search units, BM25 and dense search in one Qdrant index, date filter, rank fusion, metrics, 100 draft questions, one `eval` command (ADR-007 to 009).
+- Phase 3.1: `circulartrail.llm`, a Gemini client behind one interface, with a budget and saved replies (ADR-010).
 
 ## Actually tested
 
@@ -35,4 +38,4 @@ $0.00 spent of $10.00.
 
 ## Exact next task
 
-Check the 100 questions in `evaluation/datasets/retrieval_dev_v1.csv` and set `status` to `verified`, then run `eval` again. Phase 3 (question rewriting, cited answers, abstention) starts only when Prince says so.
+Phase 3.2: find the date in a question and rewrite everyday words into the regulator's terms. In parallel, Prince adds a free Gemini key to `.env` and checks the 100 questions in `evaluation/datasets/retrieval_dev_v1.csv`.

@@ -88,3 +88,14 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** texts beyond 512 tokens are cut for dense search. BM25 still sees all of the text.
 - **Upgrade path:** Phase 5 fine-tunes on Kaggle/Colab, exports to ONNX and plugs in through the `Embedder` protocol. MLflow comes in then, when there are many training runs to compare.
 - **Interview answer:** "I picked the smallest thing that answers the question: a 384-dimension CPU model behind an interface, so a fine-tuned one can replace it and be measured on the same questions."
+
+## ADR-010: The model sits behind one method, with a budget and saved replies
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** the pipeline knows only `LLM.ask(system, prompt, schema)`. `GeminiLLM` implements it with Google's Interactions API; `CachedLLM` wraps any model and saves replies on disk; `Budget` refuses a call before it is sent if its worst case could pass a limit.
+- **Why the Interactions API:** Google recommends it for new projects and calls the older `generateContent` legacy (checked 2026-12-25).
+- **Why save replies:** repeated evaluations cost nothing and give the same result. Gemini 3.5 ignores `temperature`, so repeatability cannot come from the model.
+- **Alternatives:** LangChain's model classes (more layers than one method needs); the provider's own caching (cheaper input, but answers still vary); checking the cost after each call (too late to prevent it).
+- **Trade-offs:** a saved reply hides a change on the provider's side until the folder `data/llm_cache` is cleared. The error class comes from a private module of the library; a test guards it. The code cannot see whether a key has billing, so "free" depends on using a key without it, and the number of calls is limited as well.
+- **Upgrade path:** another provider is one new class, compared on the same questions.
+- **Interview answer:** "I check the worst-case cost before the call, not the real cost after it, and I count failed replies too, because they are billed."
