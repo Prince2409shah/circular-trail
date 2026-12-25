@@ -56,6 +56,11 @@ RELATION_TYPES = ("AMENDS", "SUPERSEDES", "WITHDRAWS", "REFERS_TO", "EQUIVALENT_
 # an inserted clause had no earlier version; an amended one did; a deleted one stops.
 CHANGE_KINDS = ("amended", "inserted", "deleted")
 EXTRACTION_METHODS = ("footnote_regex", "text_regex", "text_similarity", "llm", "manual")
+NO_SELF_LINK = (
+    "source_instrument_id <> target_instrument_id OR (relation_type = 'REFERS_TO' "
+    "AND source_provision_id IS NOT NULL AND target_provision_id IS NOT NULL "
+    "AND source_provision_id <> target_provision_id)"
+)
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:
@@ -171,9 +176,10 @@ class Relation(Base):
         CheckConstraint(
             f"change_kind IS NULL OR {_in('change_kind', CHANGE_KINDS)}", name="change_kind"
         ),
-        # An instrument never amends itself; longer cycles are handled by the CYCLE clause in
-        # queries.amendment_chain, because a CHECK can only see one row.
-        CheckConstraint("source_instrument_id <> target_instrument_id", name="no_self_link"),
+        # An instrument never amends itself, but its clauses do refer to each other. Longer
+        # cycles are handled by the CYCLE clause in queries.amendment_chain, because a CHECK
+        # can only see one row.
+        CheckConstraint(NO_SELF_LINK, name="no_self_link"),
         # Re-running extraction must not duplicate edges. NULLS NOT DISTINCT makes two
         # document-level edges (target_provision_id NULL) count as duplicates too.
         UniqueConstraint(

@@ -2,18 +2,22 @@
 
 from collections.abc import Callable
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import pytest
 from pydantic import BaseModel
 from qdrant_client import QdrantClient
 
-from circulartrail.answering.pipeline import SOURCES, Answer, Options, Pipeline
+from circulartrail.answering.pipeline import SOURCES, TRACED, Answer, Links, Options, Pipeline
 from circulartrail.answering.prompts import Claim, Draft, Expansion
+from circulartrail.classify.intent import IntentClassifier, read_examples
+from circulartrail.graph.trail import ClauseTrail, TrailReader
 from circulartrail.llm.client import BadReplyError, LLMError, Reply, Usage
 from circulartrail.retrieval.index import build_index
 from circulartrail.retrieval.search import Retriever
 from circulartrail.retrieval.units import SearchUnit
+from circulartrail.storage.queries import ClauseChange, ClauseVersion
 
 START, CHANGE, TODAY = date(2016, 2, 25), date(2023, 4, 28), date(2026, 12, 25)
 OLD = "Owner means entitlement to more than 25 per cent of the shares"
@@ -190,3 +194,60 @@ def test_without_the_date_filter_an_old_clause_gets_through(ask: Ask) -> None:
     llm = ScriptedLLM(NOTHING, NOTHING)
     ask(llm, options=Options(date_filter=False, expand=False))
     assert OLD in llm.prompts[0] and NEW in llm.prompts[0]
+
+
+# ---- Phase 4.8: comparisons and trails ----
+
+
+class FakeTrails(TrailReader):
+    """Clause 3 changed on CHANGE; every other clause has no history."""
+
+    def __init__(self) -> None:
+        pass
+
+    def trail(self, key: str, path: str, as_of: date) -> ClauseTrail:
+        text, start = (NEW, CHANGE) if as_of >= CHANGE else (OLD, START)
+        version = ClauseVersion(key, path, None, text if path == "3" else "same", start, None)
+        change = ClauseChange("3", CHANGE, "amended", "circ", "REC.111", "inferred", "Footnote 7")
+        changes = (change,) if path == "3" else ()
+        return ClauseTrail(key, path, as_of, "in_force", version, changes, (), ())
+
+
+@pytest.fixture(scope="module")
+def links() -> Links:
+    file = Path(__file__).resolve().parents[2] / "evaluation/datasets/intent_dev_v1.csv"
+    return Links(FakeTrails(), IntentClassifier(read_examples(file)))
+
+
+def test_a_comparison_is_shown_without_calling_the_model(
+    retriever: Retriever, links: Links
+) -> None:
+    question = "What changed in the share of an owner between 2020 and 2024?"
+    a = Pipeline(ScriptedLLM(), retriever, links=links).ask(question, TODAY)
+    assert (a.status, a.as_of, a.claims) == ("compared", date(2024, 12, 31), [])
+    assert [c.after.path for c in a.comparisons if c.outcome == "changed"] == ["3"]
+    assert a.comparisons[0].outcome == "changed"  # changes come first
+    assert a.comparisons[0].because[0].source_key == "circ"
+
+
+def test_who_changed_a_rule_is_shown_without_calling_the_model(
+    retriever: Retriever, links: Links
+) -> None:
+    a = Pipeline(ScriptedLLM(), retriever, links=links).ask("Which circular amended it?", TODAY)
+    assert a.status == "traced" and len(a.trails) == TRACED and not a.claims
+
+
+def test_an_answer_comes_with_the_trail_of_what_it_cites(
+    retriever: Retriever, links: Links
+) -> None:
+    llm = ScriptedLLM(NO_TERMS, draft(GOOD))
+    a = Pipeline(llm, retriever, links=links).ask(QUESTION, TODAY)
+    assert a.status == "answered"
+    assert [(t.path, len(t.changes)) for t in a.trails] == [("3", 1)]
+
+
+def test_a_comparison_without_two_dates_is_answered_as_before(
+    retriever: Retriever, links: Links
+) -> None:
+    a = Pipeline(ScriptedLLM(), retriever, links=links).ask("What changed until 2023?", TODAY)
+    assert a.status == "need_date"

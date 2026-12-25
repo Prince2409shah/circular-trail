@@ -1,0 +1,190 @@
+id,question,intent,topic,status
+I001,How often must KYC be refreshed for a high risk customer?,rule,periodic update,draft
+I002,Do we need new documents when a customer only changed their address?,rule,periodic update,draft
+I003,When does the KYC of a low risk customer fall due again?,rule,periodic update,draft
+I004,Our customer moved to another city last month. What should we collect?,rule,periodic update,draft
+I005,Can we onboard a customer over a video call?,rule,video kyc,draft
+I006,Who is allowed to carry out the video verification?,rule,video kyc,draft
+I007,Does the video KYC recording have to stay in India?,rule,video kyc,draft
+I008,"In June 2022, was video KYC allowed for a proprietor?",rule,video kyc,draft
+I009,How long do we keep account files after the account is closed?,rule,records,draft
+I010,For how many years were transaction records kept in 2018?,rule,records,draft
+I011,What details must a transaction record contain?,rule,records,draft
+I012,What sender details go with a cross-border wire transfer?,rule,wire transfers,draft
+I013,"Is a domestic transfer of ₹30,000 covered by the wire rules?",rule,wire transfers,draft
+I014,What do we do when a wire transfer arrives without beneficiary details?,rule,wire transfers,draft
+I015,From what shareholding is a person a beneficial owner of a company?,rule,beneficial owner,draft
+I016,Who counts as the beneficial owner of a trust?,rule,beneficial owner,draft
+I017,What was the ownership threshold for a partnership firm in March 2024?,rule,beneficial owner,draft
+I018,By when must we upload records to the central KYC registry?,rule,ckyc,draft
+I019,What happens if the customer gives us a KYC Identifier?,rule,ckyc,draft
+I020,Should we tell the customer their KYC Identifier?,rule,ckyc,draft
+I021,Is Aadhaar compulsory for a loan customer?,rule,aadhaar,draft
+I022,Must we mask the Aadhaar number on a copy?,rule,aadhaar,draft
+I023,Was Aadhaar mandatory on 1 January 2018?,rule,aadhaar,draft
+I024,What is the balance limit of an account opened without documents?,rule,small accounts,draft
+I025,How long can a simplified account stay open?,rule,small accounts,draft
+I026,How often do we screen customers against the UN lists?,rule,sanctions,draft
+I027,Whom do we inform if a customer matches a terrorist list?,rule,sanctions,draft
+I028,When do we file a suspicious transaction report?,rule,str,draft
+I029,May staff tell a customer that a report was filed about them?,rule,str,draft
+I030,What counts as an unusual transaction?,rule,str,draft
+I031,Who approves opening an account for a politically exposed person?,rule,pep,draft
+I032,Do the PEP rules cover family members?,rule,pep,draft
+I033,What papers does a company give to open an account?,rule,company documents,draft
+I034,Which documents does a registered trust have to submit?,rule,company documents,draft
+I035,Which documents did a partnership firm have to submit in 2021?,rule,company documents,draft
+I036,What must our KYC policy contain?,rule,policy,draft
+I037,Does the board have to approve the KYC policy?,rule,policy,draft
+I038,Who can be the principal officer?,rule,policy,draft
+I039,Can we outsource KYC decisions?,rule,policy,draft
+I040,How many risk categories do we need?,rule,risk,draft
+I041,Is a money laundering risk assessment required every year?,rule,risk,draft
+I042,May we change a customer's risk category without telling them?,rule,risk,draft
+I043,When must a walk-in customer be identified?,rule,walk-in,draft
+I044,What is the cash limit before we ask a walk-in for ID?,rule,walk-in,draft
+I045,Under which conditions may we rely on KYC done by a third party?,rule,third party,draft
+I046,What checks are needed before we launch a new product?,rule,new technology,draft
+I047,What changed in periodic KYC updating between 2020 and 2024?,compare,periodic update,draft
+I048,Compare the address update rules of 2021 with today's.,compare,periodic update,draft
+I049,Is the KYC refresh cycle different now from what it was in 2019?,compare,periodic update,draft
+I050,How do the video KYC rules of 2020 differ from the rules of 2024?,compare,video kyc,draft
+I051,Has anything changed in video verification since April 2021?,compare,video kyc,draft
+I052,Show me the differences in V-CIP requirements before and after May 2021.,compare,video kyc,draft
+I053,How did the record keeping rules change from 2018 to 2025?,compare,records,draft
+I054,Are we keeping records for longer now than in 2017?,compare,records,draft
+I055,What is new in the wire transfer rules since 2022?,compare,wire transfers,draft
+I056,Compare wire transfer requirements on 1 January 2023 and 1 January 2024.,compare,wire transfers,draft
+I057,What was added to the cross-border transfer rules after 2023?,compare,wire transfers,draft
+I058,How has the beneficial owner threshold changed since 2022?,compare,beneficial owner,draft
+I059,Old versus new definition of beneficial owner of a trust?,compare,beneficial owner,draft
+I060,Beneficial ownership percentage in 2020 vs 2024,compare,beneficial owner,draft
+I061,What did the central registry rules look like in 2020 compared with now?,compare,ckyc,draft
+I062,Which parts of the CKYCR clause were changed between January 2024 and January 2025?,compare,ckyc,draft
+I063,How did the use of Aadhaar change from 2018 to 2020?,compare,aadhaar,draft
+I064,What is the difference between the Aadhaar rule of 2017 and the current one?,compare,aadhaar,draft
+I065,Did the limits for accounts without documents change over time?,compare,small accounts,draft
+I066,"Differences in simplified account conditions, 2019 and 2023",compare,small accounts,draft
+I067,What changed in the sanctions screening duties since February 2021?,compare,sanctions,draft
+I068,Compare the freezing procedure before and after 2021.,compare,sanctions,draft
+I069,How are suspicious transaction reports handled differently today than in 2016?,compare,str,draft
+I070,Has the confidentiality duty become stricter since 2020?,compare,str,draft
+I071,Is the definition of a PEP the same as in 2022?,compare,pep,draft
+I072,Tell me what is different for politically exposed persons since January 2024.,compare,pep,draft
+I073,Did the document list for companies grow between 2019 and 2023?,compare,company documents,draft
+I074,Which trust documents are asked for now that were not asked for in 2020?,compare,company documents,draft
+I075,Compare partnership firm documents in March 2020 and March 2024.,compare,company documents,draft
+I076,What has changed about the principal officer since 2018?,compare,policy,draft
+I077,How is the 2025 Direction different from the 2016 one on KYC policy?,compare,policy,draft
+I078,What is the change in risk categorisation between 2022 and 2024?,compare,risk,draft
+I079,Was the risk assessment duty different three years ago?,compare,risk,draft
+I080,How did the walk-in customer rule change from 2016 to 2025?,compare,walk-in,draft
+I081,Before and after the 2023 amendment: relying on third party due diligence,compare,third party,draft
+I082,What are the differences between the old and the new rule on third party KYC?,compare,third party,draft
+I083,Have the duties for new technologies changed since 2016?,compare,new technology,draft
+I084,Summarise what changed for NBFCs when the 2025 Direction replaced the 2016 one.,compare,general,draft
+I085,What is different in the KYC rules this year from last year?,compare,general,draft
+I086,Give me a before and after view of the October 2023 changes.,compare,general,draft
+I087,List the changes between June 2023 and June 2024.,compare,general,draft
+I088,What did we have to do in 2019 that we no longer have to do?,compare,general,draft
+I089,Which circular introduced the letter by ordinary post for KYC reminders?,history,periodic update,draft
+I090,When was the periodic update clause last amended?,history,periodic update,draft
+I091,"Who changed the rule on address declarations, and when?",history,periodic update,draft
+I092,When did the RBI first allow video based identification?,history,video kyc,draft
+I093,Which notification brought in V-CIP?,history,video kyc,draft
+I094,Give me the amendment history of the video KYC paragraph.,history,video kyc,draft
+I095,Which amendment touched the record keeping clause?,history,records,draft
+I096,On what date did the current record keeping text come into force?,history,records,draft
+I097,Which circular added the wire transfer section?,history,wire transfers,draft
+I098,When were the wire transfer instructions last revised?,history,wire transfers,draft
+I099,Which circular lowered the beneficial owner threshold to 10%?,history,beneficial owner,draft
+I100,When did the 10 per cent limit start to apply?,history,beneficial owner,draft
+I101,What is the reference number of the circular that amended the trust threshold?,history,beneficial owner,draft
+I102,Which circular of November 2024 amended the registry rules?,history,ckyc,draft
+I103,When was the KYC Identifier rule inserted?,history,ckyc,draft
+I104,Trace all amendments to the CKYCR paragraph.,history,ckyc,draft
+I105,Which gazette notification changed the Aadhaar rule?,history,aadhaar,draft
+I106,Since when is Aadhaar voluntary?,history,aadhaar,draft
+I107,By which amendment was mandatory Aadhaar removed?,history,aadhaar,draft
+I108,Which amendments were made to the paragraph on accounts without documents?,history,small accounts,draft
+I109,When was the simplified procedure paragraph last changed?,history,small accounts,draft
+I110,Which circular replaced the 2009 UAPA order?,history,sanctions,draft
+I111,When was the WMD Act section inserted?,history,sanctions,draft
+I112,Which amendment introduced the tipping-off ban?,history,str,draft
+I113,"Has the reporting clause ever been amended, and by what?",history,str,draft
+I114,Which circular rewrote the PEP definition?,history,pep,draft
+I115,When did the RBI update the PEP definition?,history,pep,draft
+I116,Which notification added senior management names to the company documents?,history,company documents,draft
+I117,Who amended the list of trust documents and on which date?,history,company documents,draft
+I118,When was the clause on partnership documents deleted or replaced?,history,company documents,draft
+I119,List every circular that amended the policy chapter.,history,policy,draft
+I120,What is the source of the current designated director rule?,history,policy,draft
+I121,Which circular introduced the risk assessment duty?,history,risk,draft
+I122,When was the paragraph on risk categorisation inserted?,history,risk,draft
+I123,Which circular last touched the walk-in customer clause?,history,walk-in,draft
+I124,"When was the third party clause deleted, if ever?",history,third party,draft
+I125,What is the legal origin of the third party reliance paragraph?,history,third party,draft
+I126,Which amendment added the paragraph on new technologies?,history,new technology,draft
+I127,Which circulars have amended the KYC Direction since 2016?,history,general,draft
+I128,When was the 2016 Direction repealed and by what?,history,general,draft
+I129,Show the chain of amendments behind paragraph 38.,history,general,draft
+I130,What was the last amendment to the NBFC KYC Directions?,history,general,draft
+I131,"Hello, can you help me?",other,greeting,draft
+I132,"Thanks, that was useful.",other,greeting,draft
+I133,What can you do?,other,greeting,draft
+I134,Who built you?,other,greeting,draft
+I135,What interest rate should we charge on a gold loan?,other,loans,draft
+I136,How do I calculate an EMI?,other,loans,draft
+I137,What is the maximum loan to value ratio for gold?,other,loans,draft
+I138,How is a non-performing asset classified?,other,loans,draft
+I139,What is the penalty for prepaying a home loan?,other,loans,draft
+I140,How much capital does a new NBFC need?,other,licence,draft
+I141,How do I apply for an NBFC licence?,other,licence,draft
+I142,What is the capital adequacy ratio for a middle layer NBFC?,other,licence,draft
+I143,What are the liquidity rules for an upper layer NBFC?,other,licence,draft
+I144,What are the disclosure rules for a listed company under SEBI?,other,sebi,draft
+I145,How does a mutual fund register with SEBI?,other,sebi,draft
+I146,What is the lot size for an IPO?,other,sebi,draft
+I147,Which licence does an insurance broker need from IRDAI?,other,insurance,draft
+I148,How long is the free-look period of a life policy?,other,insurance,draft
+I149,What is the GST rate on processing fees?,other,tax,draft
+I150,When is the income tax return due?,other,tax,draft
+I151,How much TDS applies to interest income?,other,tax,draft
+I152,How do I file a TDS return?,other,tax,draft
+I153,How many days of paid leave do employees get?,other,hr,draft
+I154,What salary should a compliance officer earn?,other,hr,draft
+I155,Write a job advertisement for a branch manager.,other,hr,draft
+I156,Which cloud provider is the cheapest?,other,it,draft
+I157,Fix this Python error for me.,other,it,draft
+I158,How do I reset my password?,other,it,draft
+I159,Recommend a CRM system.,other,it,draft
+I160,What fine does the data protection law impose for a breach?,other,privacy,draft
+I161,How soon must a data breach be reported to CERT-In?,other,privacy,draft
+I162,What are the customer due diligence rules of FinCEN in the USA?,other,other country,draft
+I163,What does the EU's anti-money laundering regulation say?,other,other country,draft
+I164,What is the daily UPI limit?,other,payments,draft
+I165,How long does an RTGS transfer take?,other,payments,draft
+I166,What charges apply to a credit card cash withdrawal?,other,payments,draft
+I167,Is Bitcoin legal in India?,other,crypto,draft
+I168,Which coin should I buy?,other,crypto,draft
+I169,At what hours may recovery agents call a borrower?,other,collections,draft
+I170,What does the fair practices code say about recovery?,other,collections,draft
+I171,Will it rain in Pune this evening?,other,general,draft
+I172,Who is the governor of the RBI?,other,general,draft
+I173,Translate this sentence into Hindi.,other,general,draft
+I174,Tell me a joke.,other,general,draft
+I175,What is the repo rate today?,other,general,draft
+I176,How often did a medium risk customer have to update KYC in 2021?,rule,periodic update,draft
+I177,Could a bank employee outside India do the video call in 2023?,rule,video kyc,draft
+I178,Which wire transfers were exempt in February 2024?,rule,wire transfers,draft
+I179,"In 2019, who was the beneficial owner of an unlisted company?",rule,beneficial owner,draft
+I180,Was uploading to the central registry required for companies in 2020?,rule,ckyc,draft
+I181,Which order on frozen assets did we have to follow in 2022?,rule,sanctions,draft
+I182,Which countries could a trust's settlor not come from in 2024?,rule,company documents,draft
+I183,What approval did a PEP account need on 1 March 2023?,rule,pep,draft
+I184,"Were walk-in customers identified for transfers of ₹50,000 in 2017?",rule,walk-in,draft
+I185,Must an NBFC send reminders before a KYC refresh is due?,rule,periodic update,draft
+I186,Which records does an NBFC have to preserve?,rule,records,draft
+I187,How should an NBFC sort its customers by risk?,rule,risk,draft
+I188,Does an NBFC need a designated director?,rule,policy,draft
+I189,May an NBFC use an agent for the video call?,rule,video kyc,draft

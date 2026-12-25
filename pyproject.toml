@@ -16,6 +16,7 @@ dependencies = [
     "py-rust-stemmers>=0.1,<0.2",
     "google-genai>=3.12,<4",
     "langgraph>=1.3,<2",
+    "scikit-learn>=1.10,<2",
 ]
 
 [dependency-groups]
@@ -50,7 +51,7 @@ strict = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = "py_rust_stemmers" # ships without type information
+module = ["py_rust_stemmers", "sklearn.*"] # ship without type information
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

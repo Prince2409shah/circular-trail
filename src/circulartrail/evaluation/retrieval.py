@@ -40,6 +40,7 @@ class Setup:
     mode: Mode
     date_filter: bool
     context: bool = True
+    links: bool = False
 
 
 SETUPS = (
@@ -49,6 +50,7 @@ SETUPS = (
     Setup("bm25 + date", "bm25", date_filter=True),
     Setup("dense + date", "dense", date_filter=True),
     Setup("hybrid + date", "hybrid", date_filter=True),
+    Setup("hybrid + date + links", "hybrid", date_filter=True, links=True),
     Setup("bm25 + date, no context", "bm25", date_filter=True, context=False),
     Setup("dense + date, no context", "dense", date_filter=True, context=False),
     Setup("hybrid + date, no context", "hybrid", date_filter=True, context=False),
@@ -59,6 +61,7 @@ COMPARISONS = (
     ("hybrid vs BM25", "bm25 + date", "hybrid + date"),
     ("hybrid vs dense", "dense + date", "hybrid + date"),
     ("parents' context", "hybrid + date, no context", "hybrid + date"),
+    ("links between clauses", "hybrid + date", "hybrid + date + links"),
 )
 
 
@@ -139,7 +142,7 @@ def run_setups(
             score_hits(
                 q,
                 retrievers[s.context].search(
-                    q.question, q.as_of if s.date_filter else None, s.mode, K
+                    q.question, q.as_of if s.date_filter else None, s.mode, K, s.links
                 ),
             )
             for q in questions

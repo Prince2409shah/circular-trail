@@ -1,4 +1,8 @@
-"""Search the index: BM25, dense or hybrid, with or without a date filter (Phase 2.5)."""
+"""Search the index: BM25, dense or hybrid, with or without a date filter (Phase 2.5).
+
+Hybrid search can also follow links (Phase 4.2): when a good hit says "as per paragraph 23",
+paragraph 23 joins the candidates even if it shares no word with the question.
+"""
 
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
@@ -16,6 +20,7 @@ Mode = Literal["bm25", "dense", "hybrid"]
 RRF_K = 60  # from the original RRF paper (Cormack et al., 2009)
 CANDIDATES = 50  # how deep each list goes before fusion
 TIE_MARGIN = 20  # extra results fetched, so that a tie at the cut-off is broken by us
+LINK_SEEDS = 3  # follow the links of this many top hits
 SAME_SCORE = 1e-4  # smaller gaps are float32 rounding noise, not a better match
 
 
@@ -29,6 +34,7 @@ class Hit:
     context: str  # parents' words + own words
     valid_from: date
     valid_to: date | None
+    links: tuple[str, ...] = ()  # clauses of the same instrument that this one points to
 
     def in_force_on(self, day: date) -> bool:
         return self.valid_from <= day and (self.valid_to is None or day < self.valid_to)
@@ -73,15 +79,25 @@ def break_ties(points: Sequence[models.ScoredPoint]) -> list[models.ScoredPoint]
     return [p for group in groups for p in sorted(group, key=lambda p: str(p.id))]
 
 
-def _to_hit(point: models.ScoredPoint) -> Hit:
+def _fuse(lists: Sequence[Sequence[Hit]]) -> list[Hit]:
+    """All hits of the lists, best first, with their fused score."""
+    fused = reciprocal_rank_fusion([[h.id for h in hits] for hits in lists])
+    by_id = {h.id: h for hits in lists for h in hits}
+    # The id breaks ties, so equal scores give the same order on every run.
+    best = sorted(fused, key=lambda i: (-fused[i], i))
+    return [replace(by_id[i], score=fused[i]) for i in best]
+
+
+def _to_hit(point: models.ScoredPoint | models.Record) -> Hit:
     p = point.payload or {}
     return Hit(
         id=str(point.id),
-        score=point.score,
+        score=point.score if isinstance(point, models.ScoredPoint) else 0.0,
         instrument_key=p["instrument_key"],
         path=p["path"],
         text=p["text"],
         context=p["context"],
+        links=tuple(p.get("links", ())),
         valid_from=date.fromordinal(p["valid_from"]),
         valid_to=None if p["valid_to"] == OPEN_END else date.fromordinal(p["valid_to"]),
     )
@@ -94,9 +110,18 @@ class Retriever:
         self._embedder = embedder
 
     def search(
-        self, query: str, as_of: date | None, mode: Mode = "hybrid", limit: int = 10
+        self,
+        query: str,
+        as_of: date | None,
+        mode: Mode = "hybrid",
+        limit: int = 10,
+        follow_links: bool = False,
     ) -> list[Hit]:
-        """Return the best hits. as_of=None searches every period: an evaluation baseline only."""
+        """Return the best hits. as_of=None searches every period: an evaluation baseline only.
+
+        follow_links works in hybrid mode with a date, because a link leads to the wording of
+        one day.
+        """
         if mode == "bm25":
             return self._bm25(query, as_of, limit)
         if mode == "dense":
@@ -104,11 +129,35 @@ class Retriever:
 
         depth = max(limit, CANDIDATES)
         lists = [self._bm25(query, as_of, depth), self._dense(query, as_of, depth)]
-        fused = reciprocal_rank_fusion([[h.id for h in hits] for hits in lists])
-        by_id = {h.id: h for hits in lists for h in hits}
-        # The id breaks ties, so equal scores give the same order on every run.
-        best = sorted(fused, key=lambda i: (-fused[i], i))[:limit]
-        return [replace(by_id[i], score=fused[i]) for i in best]
+        fused = _fuse(lists)
+        if follow_links and as_of:
+            linked = self._linked(fused[:LINK_SEEDS], as_of)
+            if linked:
+                fused = _fuse([*lists, linked])
+        return fused[:limit]
+
+    def _linked(self, seeds: Sequence[Hit], as_of: date) -> list[Hit]:
+        """The clauses that the seeds point to, in the wording of the day, best seed first."""
+        wanted = list(dict.fromkeys((h.instrument_key, path) for h in seeds for path in h.links))
+        if not wanted:
+            return []
+        in_force = in_force_filter(as_of).must
+        assert isinstance(in_force, list)
+        points, _ = self._client.scroll(
+            self._collection,
+            scroll_filter=models.Filter(
+                must=[
+                    *in_force,
+                    models.FieldCondition(
+                        key="path", match=models.MatchAny(any=sorted({p for _, p in wanted}))
+                    ),
+                ]
+            ),
+            limit=len(wanted) * 4,  # another direction can use the same paragraph numbers
+            with_payload=True,
+        )
+        found = {(h.instrument_key, h.path): h for h in map(_to_hit, points)}
+        return [found[w] for w in wanted if w in found]
 
     def _bm25(self, query: str, as_of: date | None, limit: int) -> list[Hit]:
         q = query_vector(query)

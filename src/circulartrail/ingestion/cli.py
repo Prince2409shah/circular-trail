@@ -7,8 +7,8 @@
     uv run python -m circulartrail.ingestion.cli ingest
 
 ingest is the one command for Phase 1: migrate the database to head, parse and load every
-document (pages, footnote relations, versions, clause mapping) in one transaction, then print
-a fingerprint of every table. Running it twice must print the same fingerprint.
+document (pages, footnote relations, versions, clause mapping, references) in one transaction,
+then print a fingerprint of every table. Running it twice must print the same fingerprint.
 
 With no DOC_KEY, every document in corpus/documents.csv is processed.
 parse writes data/interim/<doc_key>.json; relations prints the footnote edges it would write
@@ -24,7 +24,9 @@ from circulartrail.ingestion.corpus import CorpusEntry, read_corpus, verify_file
 from circulartrail.ingestion.load import (
     load_document,
     load_equivalences,
+    load_references,
     load_relations,
+    load_supersession,
     load_versions,
     write_json,
 )
@@ -203,6 +205,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(
                     f"   mapping {entry.doc_key} -> {entry.replaces}: mapped={mr.mapped} "
                     f"unmapped={mr.unmapped} removed_stale={mr.removed_stale}"
+                )
+                load_supersession(session, doc, instrument_id, old_id)
+            for key, (entry, _doc, instrument_id) in current.items():
+                # An amendment's "paragraph 63" is a paragraph of the document it amends.
+                if entry.instrument_type == "amendment":
+                    continue
+                refs = load_references(session, instrument_id)
+                print(
+                    f"   references {key}: written={refs.written} unsure={refs.unsure} "
+                    f"unresolved={refs.unresolved}"
                 )
             session.flush()
             print("== fingerprint (table: rows md5)")

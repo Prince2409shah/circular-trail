@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from circulartrail.answering.dates import read_date
+from circulartrail.answering.dates import read_date, read_two_dates
 
 TODAY = date(2026, 12, 25)
 
@@ -66,3 +66,34 @@ def test_years_in_names_are_not_dates(question: str) -> None:
 )
 def test_unclear_dates_are_not_guessed(question: str) -> None:
     assert read_date(question, TODAY).as_of is None
+
+
+@pytest.mark.parametrize(
+    ("question", "start", "end"),
+    [
+        ("What changed between 2020 and 2024?", date(2020, 12, 31), date(2024, 12, 31)),
+        ("KYC refresh in 2020 vs 2024", date(2020, 12, 31), date(2024, 12, 31)),
+        ("from March 2021 to June 2023", date(2021, 3, 31), date(2023, 6, 30)),
+        ("What changed since May 2021?", date(2021, 4, 30), TODAY),
+        ("What was added after 2023?", date(2023, 12, 31), TODAY),
+        ("the rules before and after May 2021", date(2021, 4, 30), date(2021, 5, 31)),
+        ("Is it different now from 1 January 2019?", date(2019, 1, 1), TODAY),
+        ("on 1 June 2024 and on 1 June 2023", date(2023, 6, 1), date(2024, 6, 1)),
+    ],
+)
+def test_two_dates(question: str, start: date, end: date) -> None:
+    assert read_two_dates(question, TODAY) == (start, end)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What changed?",
+        "How did it look in 2020?",
+        "Compare 1 May 2020, 1 May 2021 and 1 May 2022",
+        "between 31/02/2023 and 2024",
+        "How is the 2025 Direction different from the 2016 Direction?",
+    ],
+)
+def test_unclear_comparisons(question: str) -> None:
+    assert read_two_dates(question, TODAY) is None

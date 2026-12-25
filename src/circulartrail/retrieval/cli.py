@@ -25,13 +25,16 @@ from circulartrail.ingestion.corpus import CorpusEntry, read_corpus
 from circulartrail.retrieval.bm25 import K1, B
 from circulartrail.retrieval.embed import FastEmbedder
 from circulartrail.retrieval.index import build_index
-from circulartrail.retrieval.search import CANDIDATES, RRF_K, Retriever
+from circulartrail.retrieval.search import CANDIDATES, LINK_SEEDS, RRF_K, Retriever
 from circulartrail.retrieval.units import SearchUnit, build_units
 from circulartrail.storage.db import make_engine, make_session_factory
-from circulartrail.storage.queries import clause_history, issue_dates
+from circulartrail.storage.queries import clause_history, issue_dates, references
 
-QUESTIONS = Path("evaluation/datasets/retrieval_dev_v1.csv")
-RESULTS = Path("evaluation/results/retrieval_dev_v1")
+DATASETS = Path("evaluation/datasets")
+RESULTS = Path("evaluation/results")
+# links_dev: only questions whose answer needs a clause that another clause points to. It was
+# written to test link following, so it shows what links can do, not how often they matter.
+QUESTION_SETS = ("retrieval_dev_v1", "links_dev_v1")
 
 
 def repeal_dates(
@@ -52,9 +55,10 @@ def load_units(settings: Settings, root: Path, with_context: bool) -> list[Searc
         with make_session_factory(engine)() as session:
             versions = clause_history(session)
             repealed = repeal_dates(read_corpus(root), issue_dates(session))
+            links = references(session)
     finally:
         engine.dispose()
-    return build_units(versions, repealed, with_context)
+    return build_units(versions, repealed, with_context, links)
 
 
 def collection_name(settings: Settings, with_context: bool) -> str:
@@ -73,14 +77,16 @@ def _index(settings: Settings, root: Path, client: QdrantClient) -> None:
 def _search(settings: Settings, client: QdrantClient, args: argparse.Namespace) -> None:
     embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
     retriever = Retriever(client, collection_name(settings, True), embedder)
-    for i, h in enumerate(retriever.search(args.query, args.as_of, args.mode, args.limit), 1):
+    hits = retriever.search(args.query, args.as_of, args.mode, args.limit, args.links)
+    for i, h in enumerate(hits, 1):
         until = h.valid_to or "today"
         print(f"{i:2}. {h.instrument_key} {h.path}  [{h.valid_from} to {until}]  {h.score:.4f}")
         print(f"    {' '.join(h.text.split())[:160]}")
 
 
-def _eval(settings: Settings, root: Path, client: QdrantClient) -> int:
-    questions = read_questions(root / QUESTIONS)
+def _eval(settings: Settings, root: Path, client: QdrantClient, name: str) -> int:
+    file = root / DATASETS / f"{name}.csv"
+    questions = read_questions(file)
     problems = unanswerable(questions, load_units(settings, root, with_context=True))
     if problems:
         print("The question file has labels that can never be found:", *problems, sep="\n  ")
@@ -92,22 +98,23 @@ def _eval(settings: Settings, root: Path, client: QdrantClient) -> int:
     results = run_setups(questions, retrievers)
     text = report(questions, results)
     write_results(
-        root / RESULTS,
+        root / RESULTS / name,
         text,
         results,
         {
             "questions_sha256": hashlib.sha256(
-                (root / QUESTIONS).read_text(encoding="utf-8").encode()
+                file.read_text(encoding="utf-8").encode()
             ).hexdigest(),
             "embedding_model": settings.embedding_model,
             "bm25_k1": K1,
             "bm25_b": B,
             "rrf_k": RRF_K,
             "candidates": CANDIDATES,
+            "link_seeds": LINK_SEEDS,
         },
     )
     print(text)
-    print(f"\nwritten to {RESULTS.as_posix()}/")
+    print(f"\nwritten to {(RESULTS / name).as_posix()}/")
     return 0
 
 
@@ -122,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--as-of", type=date.fromisoformat, default=date.today())
     s.add_argument("--mode", choices=["bm25", "dense", "hybrid"], default="hybrid")
     s.add_argument("--limit", type=int, default=5)
+    s.add_argument("--links", action="store_true", help="follow links between clauses")
     args = ap.parse_args(argv)
 
     settings = get_settings()
@@ -130,7 +138,9 @@ def main(argv: list[str] | None = None) -> int:
         _search(settings, client, args)
         return 0
     _index(settings, args.root, client)
-    return _eval(settings, args.root, client) if args.command == "eval" else 0
+    if args.command == "eval":
+        return max(_eval(settings, args.root, client, name) for name in QUESTION_SETS)
+    return 0
 
 
 if __name__ == "__main__":

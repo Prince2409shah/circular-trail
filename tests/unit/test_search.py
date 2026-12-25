@@ -5,6 +5,7 @@ predictable and no model is downloaded.
 """
 
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import date, timedelta
 
 import pytest
@@ -38,6 +39,38 @@ UNITS = [
     unit("7", "Report money laundering", date(2016, 2, 25)),
     unit("9", "Video recordings are stored in India", date(2021, 5, 10)),
 ]
+
+
+LINKED = [
+    replace(unit("28", "Simplified account", date(2016, 2, 25)), links=("16", "18")),
+    unit("16", "Passport or licence", date(2016, 2, 25)),
+    unit("18", "Video call", date(2021, 5, 10)),
+    unit("40", "Gold", date(2016, 2, 25)),
+    replace(unit("16", "Another direction", date(2016, 2, 25)), instrument_key="other"),
+]
+
+
+def linked_paths(day: date | None, follow: bool = True) -> list[tuple[str, str]]:
+    client = QdrantClient(":memory:")
+    build_index(client, "t", LINKED, FakeEmbedder())
+    search = Retriever(client, "t", FakeEmbedder())
+    hits = search.search("simplified account", day, "hybrid", follow_links=follow)
+    return [(h.instrument_key, h.path) for h in hits]
+
+
+def test_a_link_lifts_the_clause_it_points_to() -> None:
+    """With so few units the plain search returns all of them; what counts is the order."""
+    day = date(2024, 1, 1)
+    assert set(linked_paths(day)[:3]) == {("md", "28"), ("md", "16"), ("md", "18")}
+    assert set(linked_paths(day, follow=False)[:3]) != set(linked_paths(day)[:3])
+
+
+def test_a_link_does_not_lead_to_a_clause_that_is_not_in_force() -> None:
+    assert ("md", "18") not in linked_paths(date(2020, 1, 1))
+
+
+def test_links_need_a_date() -> None:
+    assert linked_paths(None) == linked_paths(None, follow=False)
 
 
 @pytest.fixture

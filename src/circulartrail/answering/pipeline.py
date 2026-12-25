@@ -1,8 +1,10 @@
-"""The question-answering pipeline as a LangGraph graph (Phase 3.4).
+"""The question-answering pipeline as a LangGraph graph (Phase 3.4, extended in Phase 4.8).
 
     understand --> retrieve --> write --> check --> finish
         |             ^                     |
         |             +---- broaden <-------+   no claim survived, first attempt
+        +--> compare --> finish   what changed between two days (no language model)
+        +--> trace -----> finish   which document changed a rule (no language model)
         +--> finish (which date do you mean?)
 
 Each node reads the shared state and returns only the fields it changes.
@@ -10,14 +12,14 @@ Each node reads the shared state and returns only the fields it changes.
 
 import operator
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Annotated, Any, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
 from circulartrail.answering.checks import find_source, problem
-from circulartrail.answering.dates import read_date
+from circulartrail.answering.dates import read_date, read_two_dates
 from circulartrail.answering.prompts import (
     ANSWER_SYSTEM,
     EXPAND_SYSTEM,
@@ -27,14 +29,21 @@ from circulartrail.answering.prompts import (
     answer_prompt,
     expand_prompt,
 )
+from circulartrail.classify.intent import IntentClassifier
+from circulartrail.graph.compare import Comparison, compare
+from circulartrail.graph.trail import ClauseTrail, TrailReader
 from circulartrail.llm.client import LLM, BadReplyError, Reply
 from circulartrail.retrieval.search import Hit, Retriever
 
 SOURCES = 16  # with 8, lists such as "documents of a trust" came back incomplete
 SOURCES_RETRY = 32
 MAX_ATTEMPTS = 2
+COMPARED = 3  # clauses taken from the search on each of the two days
+TRACED = 3
+_OUTCOME_ORDER = {"changed": 0, "added": 0, "removed": 0, "same": 1, "unknown": 2}
+SURE_OF_HISTORY = 0.5  # below this, a "history" question is answered like any other
 
-Status = Literal["answered", "partial", "refused", "need_date"]
+Status = Literal["answered", "partial", "refused", "need_date", "compared", "traced"]
 
 
 @dataclass(frozen=True)
@@ -43,6 +52,15 @@ class Options:
 
     date_filter: bool = True  # off = an ordinary RAG system that ignores dates
     expand: bool = True
+    follow_links: bool = True
+
+
+@dataclass(frozen=True)
+class Links:
+    """What the pipeline needs to use the links between documents and clauses."""
+
+    reader: TrailReader
+    classifier: IntentClassifier
 
 
 @dataclass(frozen=True)
@@ -78,6 +96,8 @@ class Answer:
     dropped: list[str] = field(default_factory=list)  # claims removed by the checks, with reason
     sources: list[Hit] = field(default_factory=list)  # what the model was shown last
     steps: list[Step] = field(default_factory=list)
+    comparisons: list[Comparison] = field(default_factory=list)  # status "compared"
+    trails: list[ClauseTrail] = field(default_factory=list)  # who changed the clauses shown
 
 
 class State(TypedDict, total=False):
@@ -93,20 +113,37 @@ class State(TypedDict, total=False):
     dropped: list[str]  # over all attempts
     incomplete: bool  # the last attempt lost a claim
     failure: str
+    between: tuple[date, date]
+    route: Literal["answer", "compare", "trace"]
+    comparisons: list[Comparison]
+    trails: list[ClauseTrail]
     steps: Annotated[list[Step], operator.add]  # each node's steps are added, not replaced
 
 
 class Pipeline:
-    def __init__(self, llm: LLM, retriever: Retriever, options: Options | None = None) -> None:
+    def __init__(
+        self,
+        llm: LLM,
+        retriever: Retriever,
+        options: Options | None = None,
+        links: Links | None = None,
+    ) -> None:
+        """links=None answers every question from the text alone, without trails."""
         self._llm = llm
         self._retriever = retriever
         self._options = options or Options()
+        self._links = links
         self._graph = self._build()
 
     def ask(self, question: str, today: date, as_of: date | None = None) -> Answer:
         """as_of=None reads the date from the question. LLMError means the model is unusable."""
         start: State = {"question": question, "today": today, "as_of": as_of, "attempt": 1}
-        return _to_answer(self._graph.invoke(start))
+        answer = _to_answer(self._graph.invoke(start))
+        if self._links is None or answer.as_of is None or not answer.claims:
+            return answer
+        cited = dict.fromkeys((c.instrument_key, c.path) for c in answer.claims)
+        reader, day = self._links.reader, answer.as_of
+        return replace(answer, trails=[reader.trail(key, path, day) for key, path in cited])
 
     def _build(self) -> Any:
         g = StateGraph(State)
@@ -116,21 +153,31 @@ class Pipeline:
             "write": self._write,
             "check": self._check,
             "broaden": self._broaden,
+            "compare": self._compare,
+            "trace": self._trace,
         }.items():
             g.add_node(name, node)  # type: ignore[call-overload]
         g.add_edge(START, "understand")
-        g.add_conditional_edges("understand", _after_understand, ["retrieve", END])
+        g.add_conditional_edges(
+            "understand", _after_understand, ["retrieve", "compare", "trace", END]
+        )
         g.add_conditional_edges("retrieve", _after_retrieve, ["write", END])
         g.add_edge("write", "check")
         g.add_conditional_edges("check", _after_check, ["broaden", END])
         g.add_edge("broaden", "retrieve")
+        g.add_edge("compare", END)
+        g.add_edge("trace", END)
         return g.compile()
 
     # ---- nodes ----
 
     def _understand(self, s: State) -> State:
-        out: State = {"terms": [], "dropped": []}
+        out: State = {"terms": [], "dropped": [], "route": "answer"}
         as_of = s.get("as_of")
+        if self._links and as_of is None:
+            other = _other_route(self._links.classifier, s["question"], s["today"])
+            if other:
+                return {**out, **other}
         time_words_matter = False
         if as_of is not None:
             out["date_note"] = f"date given: {as_of}"
@@ -161,11 +208,34 @@ class Pipeline:
         query = " ".join([s["question"], *s["terms"]])
         day = s["as_of"] if self._options.date_filter else None
         limit = SOURCES if s["attempt"] == 1 else SOURCES_RETRY
-        hits = self._retriever.search(query, day, "hybrid", limit)
+        hits = self._retriever.search(
+            query, day, "hybrid", limit, follow_links=self._options.follow_links
+        )
         out: State = {"sources": hits, "steps": [Step("retrieve", time.perf_counter() - begin)]}
         if not hits:
             out["failure"] = f"no rule in the collection was in force on {s['as_of']}"
         return out
+
+    def _compare(self, s: State) -> State:
+        assert self._links is not None
+        begin = time.perf_counter()
+        start, end = s["between"]
+        found: dict[tuple[str, str], Comparison] = {}
+        # Search both days: a deleted clause is only found on the first one.
+        for day in (end, start):
+            for h in self._retriever.search(s["question"], day, "hybrid", COMPARED):
+                c = compare(self._links.reader, h.instrument_key, h.path, start, end)
+                found.setdefault((c.after.instrument_key, c.after.path), c)
+        # Changed clauses first; the search order decides among equals.
+        shown = sorted(found.values(), key=lambda c: _OUTCOME_ORDER[c.outcome])
+        return {"comparisons": shown, "steps": [Step("compare", time.perf_counter() - begin)]}
+
+    def _trace(self, s: State) -> State:
+        assert self._links is not None and s["as_of"] is not None
+        begin = time.perf_counter()
+        hits = self._retriever.search(s["question"], s["as_of"], "hybrid", TRACED)
+        trails = [self._links.reader.trail(h.instrument_key, h.path, s["as_of"]) for h in hits]
+        return {"trails": trails, "steps": [Step("trace", time.perf_counter() - begin)]}
 
     def _write(self, s: State) -> State:
         prompt = answer_prompt(s["question"], str(s["as_of"]), s["sources"])
@@ -209,6 +279,8 @@ class Pipeline:
 
 
 def _after_understand(s: State) -> str:
+    if s["route"] != "answer":
+        return s["route"]
     return END if s["as_of"] is None else "retrieve"
 
 
@@ -221,6 +293,21 @@ def _after_check(s: State) -> str:
 
 
 # ---- helpers ----
+
+
+def _other_route(classifier: IntentClassifier, question: str, today: date) -> State | None:
+    """The state for a comparison or a trail, or None for an ordinary question.
+
+    Being wrong here hides an answer, so both routes need more than the classifier's word:
+    a comparison needs two dates, a trail needs a clear majority.
+    """
+    kind, chance = classifier.predict(question)
+    if kind == "compare" and (days := read_two_dates(question, today)):
+        note = f"comparing {days[0]} with {days[1]}"
+        return {"route": "compare", "between": days, "as_of": days[1], "date_note": note}
+    if kind == "history" and chance >= SURE_OF_HISTORY:
+        return {"route": "trace", "as_of": today, "date_note": f"amendments up to {today}"}
+    return None
 
 
 def _llm_step(name: str, reply: Reply[Any]) -> Step:
@@ -239,7 +326,13 @@ def _to_answer(s: State) -> Answer:
     dropped = s.get("dropped", [])
     missing = s["draft"].missing.strip() if "draft" in s else ""
     status: Status
-    if s["as_of"] is None:
+    if s["route"] != "answer":
+        shown = s.get("comparisons") or s.get("trails")
+        status = "compared" if s["route"] == "compare" else "traced"
+        note = "These clauses match the question best. Check that they are the ones you mean."
+        if not shown:
+            status, note = "refused", "No clause matches the question."
+    elif s["as_of"] is None:
         status, note = "need_date", "Please name one date, for example 2024-03-31."
     elif not claims:
         status = "refused"
@@ -259,4 +352,6 @@ def _to_answer(s: State) -> Answer:
         dropped=dropped,
         sources=s.get("sources", []),
         steps=s.get("steps", []),
+        comparisons=s.get("comparisons", []),
+        trails=s.get("trails", []),
     )

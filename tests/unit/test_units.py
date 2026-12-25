@@ -80,3 +80,12 @@ def test_never_two_units_of_one_clause_on_one_day() -> None:
     for day in (D2016, D2020 - timedelta(days=1), D2020, D2023):
         live = [(u.instrument_key, u.path) for u in units if u.in_force_on(day)]
         assert len(live) == len(set(live))
+
+
+def test_links_belong_to_one_wording() -> None:
+    first = PARENT_OLD.valid_from
+    links = {("md", "31", first): ("16",)}
+    old, new = [
+        u for u in build_units([PARENT_OLD, PARENT_NEW], references=links) if u.path == "31"
+    ]
+    assert (old.links, new.links) == (("16",), ())

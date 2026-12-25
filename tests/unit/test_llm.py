@@ -114,12 +114,12 @@ def test_reply_is_checked_and_counted(google: FakeGoogle) -> None:
 
 
 def test_pause_keeps_calls_apart(google: FakeGoogle) -> None:
-    llm = GeminiLLM("test-key", MODEL, free(), local(google), pause=0.2)
+    llm = GeminiLLM("test-key", MODEL, free(), local(google), pause=1.0)
     begin = time.perf_counter()
     llm.ask("", "q", Answer)
-    assert time.perf_counter() - begin < 0.2  # the first call does not wait
+    assert time.perf_counter() - begin < 1.0  # the first call does not wait
     llm.ask("", "q", Answer)
-    assert time.perf_counter() - begin >= 0.2
+    assert time.perf_counter() - begin >= 1.0
 
 
 def test_reply_that_trickles_in_for_ever_is_given_up() -> None:

@@ -86,6 +86,49 @@ def read_date(question: str, today: date) -> DateReading:
     return DateReading(days[0], f"the question was read as asking about {days[0]}")
 
 
+_SINCE = re.compile(r"\bsince\s+$", re.IGNORECASE)
+_FROM_THEN_ON = re.compile(r"(?:\bsince|\bfrom|(?<!before and )\bafter)\s+$", re.IGNORECASE)
+_BEFORE_AND_AFTER = re.compile(r"\bbefore and after\s+$", re.IGNORECASE)
+_JOINED_YEAR = re.compile(rf"\b(?:and|to|with|vs\.?|versus)\s+(?={_BARE_YEAR})", re.IGNORECASE)
+
+
+def read_two_dates(question: str, today: date) -> tuple[date, date] | None:
+    """The two days a comparison is about, earlier first, or None if they are not clear.
+
+    "between 2020 and 2024"      the last days of both years, as in read_date
+    "since May 2021"             30 April 2021 and today, so a change in May 2021 is included
+    "before and after May 2021"  30 April and 31 May 2021
+    """
+    # The bare-year pattern wants a word such as "in" before the year; "and 2024" has none.
+    rest = _JOINED_YEAR.sub(lambda m: f"{m.group()}in ", question)
+    days: set[date] = set()
+    until_today = _TODAY.search(rest) is not None
+    for pattern in _PATTERNS:
+        for m in pattern.finditer(rest):
+            before = rest[: m.start()]
+            bare = pattern.pattern == _BARE_YEAR
+            if _NAME.search(before) or (bare and not _YEAR_FOLLOWS.search(before)):
+                continue
+            period = _period(m)
+            if period is None:
+                return None
+            start, end = period
+            last = min(end, today) if start <= today else end
+            if _BEFORE_AND_AFTER.search(before):
+                days |= {start - timedelta(days=1), last}
+            elif _SINCE.search(before) or _BEFORE.search(before):
+                days.add(start - timedelta(days=1))
+            else:
+                days.add(last)
+            until_today = until_today or _FROM_THEN_ON.search(before) is not None
+        rest = pattern.sub(lambda m: " " * len(m.group()), rest)
+    if _LAST_YEAR.search(rest):
+        days.add(date(today.year - 1, 12, 31))
+    if until_today and len(days) == 1:
+        days.add(today)
+    return (min(days), max(days)) if len(days) == 2 else None
+
+
 def _period(m: re.Match[str]) -> tuple[date, date] | None:
     """First and last day of what was matched, or None for something like 31/02/2024."""
     g = m.groupdict()

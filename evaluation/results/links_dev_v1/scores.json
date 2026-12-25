@@ -1,0 +1,1833 @@
+{
+ "settings": {
+  "questions_sha256": "dd63f3d880500ec158a53d4d73ba0e4a717cfd8bc3ed86e2a131eb26eab954eb",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "bm25_k1": 1.2,
+  "bm25_b": 0.75,
+  "rrf_k": 60,
+  "candidates": 50,
+  "link_seeds": 3
+ },
+ "scores": {
+  "bm25": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.125,
+    "ndcg": 0.1480409554829326,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8503449055347546,
+    "stale_rate": 0.5,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0.8,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9060254355346823,
+    "stale_rate": 0.5,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0.5,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.16666666666666666,
+    "ndcg": 0.21840743681816419,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.2,
+    "ndcg": 0.15101961822780524,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0.5,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6509209298071326,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   }
+  ],
+  "dense": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.9,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.1111111111111111,
+    "ndcg": 0.18457569677956817,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.25,
+    "ndcg": 0.2640681225725909,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9325210919548239,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.6,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.16666666666666666,
+    "ndcg": 0.16716045496620227,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0.5,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.6,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.23463936301137822,
+    "stale_rate": 0.3,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 0.25,
+    "ndcg": 0.16812753627111746,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   }
+  ],
+  "hybrid": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0.5,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.125,
+    "ndcg": 0.123151194370365,
+    "stale_rate": 0.8,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.125,
+    "ndcg": 0.1480409554829326,
+    "stale_rate": 0.4,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "stale_rate": 0.6,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0.7,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0.5,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.9,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0.6,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.8,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.9,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0.7,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0.6,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0.5,
+    "stale_top1": 1.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.7977228895450266,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.2,
+    "ndcg": 0.430624116386567,
+    "stale_rate": 0.5,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 1.0,
+    "ndcg": 0.46927872602275644,
+    "stale_rate": 0.6,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0.4,
+    "stale_top1": 0.0
+   }
+  ],
+  "bm25 + date": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.25,
+    "ndcg": 0.16812753627111746,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.23463936301137822,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.125,
+    "ndcg": 0.37800210039683896,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9060254355346823,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.16666666666666666,
+    "ndcg": 0.16716045496620227,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 0.125,
+    "ndcg": 0.1480409554829326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "dense + date": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.25,
+    "ndcg": 0.2640681225725909,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.5912352048230277,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9325210919548239,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8772153153380493,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.14285714285714285,
+    "ndcg": 0.20438239758848611,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.6666666666666666,
+    "mrr": 1.0,
+    "ndcg": 0.6713860725233041,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.125,
+    "ndcg": 0.3706656904013186,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.23463936301137822,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 0.25,
+    "ndcg": 0.16812753627111746,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "hybrid + date": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.2,
+    "ndcg": 0.18154179253735267,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.2,
+    "ndcg": 0.23719771276929622,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9674679834891693,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.7903864795495061,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6871475159848289,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8503449055347546,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6509209298071326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 1.0,
+    "ndcg": 0.46927872602275644,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "hybrid + date + links": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.2,
+    "ndcg": 0.18154179253735267,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.2,
+    "ndcg": 0.23719771276929622,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8503449055347546,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9674679834891693,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.7977228895450266,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6509209298071326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9674679834891693,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.3333333333333333,
+    "mrr": 1.0,
+    "ndcg": 0.46927872602275644,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.3853585682515056,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "bm25 + date, no context": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.5,
+    "ndcg": 0.24630238874073,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.5,
+    "ndcg": 0.2960819109658652,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6934264036172708,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.7920874914199381,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8175295903539445,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.16666666666666666,
+    "ndcg": 0.4227898344066503,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 0.6666666666666666,
+    "mrr": 0.2,
+    "ndcg": 0.3171937659698004,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.48381288316677695,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "dense + date, no context": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.19519002499605084,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6240505200038379,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6509209298071326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8065735963827293,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.5802792108518124,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.16666666666666666,
+    "ndcg": 0.21840743681816419,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9217868789962071,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.2,
+    "ndcg": 0.45560514958746035,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 0.2,
+    "ndcg": 0.42177340954886444,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 0.2,
+    "ndcg": 0.15101961822780524,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ],
+  "hybrid + date, no context": [
+   {
+    "question_id": "L001",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L002",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L003",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L004",
+    "category": "current",
+    "recall": 0.3333333333333333,
+    "mrr": 0.125,
+    "ndcg": 0.1480409554829326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L005",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6934264036172708,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L006",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L007",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.5,
+    "ndcg": 0.38685280723454163,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L008",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9674679834891693,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L009",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L010",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6509209298071326,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L011",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L012",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.3065735963827292,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L013",
+    "category": "current",
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.7122630665145961,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L014",
+    "category": "current",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L015",
+    "category": "current",
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L016",
+    "category": "current",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L017",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8772153153380493,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L018",
+    "category": "historical",
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L019",
+    "category": "historical",
+    "recall": 0.0,
+    "mrr": 0.0,
+    "ndcg": 0.0,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   },
+   {
+    "question_id": "L020",
+    "category": "historical",
+    "recall": 0.25,
+    "mrr": 1.0,
+    "ndcg": 0.3903800499921017,
+    "stale_rate": 0,
+    "stale_top1": 0.0
+   }
+  ]
+ }
+}

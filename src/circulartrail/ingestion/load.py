@@ -7,6 +7,7 @@ Idempotent by design: running it twice on the same file leaves the same rows.
 - relations (Phase 1.3): upsert on the uq_relations_edge constraint, only for current pages
 - provision_versions (Phase 1.4): rebuilt per provision only when the planned set differs
 - EQUIVALENT_TO (Phase 1.4): clause mapping to the replaced instrument, rebuilt the same way
+- SUPERSEDES and REFERS_TO (Phase 4.1): deleted and written again on every run
 """
 
 import hashlib
@@ -18,6 +19,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import Range, insert
 from sqlalchemy.orm import Session
 
+from circulartrail.graph.references import find_references
 from circulartrail.ingestion.corpus import CorpusEntry, CorpusError
 from circulartrail.ingestion.footnotes import SourceRef
 from circulartrail.ingestion.mapping import map_clauses
@@ -452,4 +454,105 @@ def load_equivalences(
             set_={k: stmt.excluded[k] for k in ("evidence_text", "confidence", "effective_basis")},
         )
         session.execute(stmt)
+    return result
+
+
+# --- Phase 4.1: links between documents and between clauses --------------------------------
+
+# A replaced wording uses the paragraph numbers of its own time, but our paths come from the
+# last page. "Paragraph 3(a)(vi)" meant officially valid documents in 2016 and means the KYC
+# registry today. Such links are kept for people to see and never used in search.
+CURRENT_WORDING = 1.0
+REPLACED_WORDING = 0.5
+_REPEAL = re.compile(r"\b(?:stands?|are)\s+repealed\b", re.IGNORECASE)
+
+
+@dataclass
+class ReferenceLoadResult:
+    written: int = 0
+    unsure: int = 0
+    unresolved: list[str] = field(default_factory=list)
+
+
+def load_supersession(
+    session: Session, new: ParsedDocument, new_instrument_id: int, old_instrument_id: int
+) -> None:
+    """One document-level SUPERSEDES link, from the `replaces` column of documents.csv.
+
+    A person filled in that column; the repeal clause of the new document is the evidence.
+    """
+    session.execute(
+        delete(Relation).where(
+            Relation.source_instrument_id == new_instrument_id,
+            Relation.relation_type == "SUPERSEDES",
+        )
+    )
+    repeal = next((p for p in new.provisions if _REPEAL.search(p.text)), None)
+    session.add(
+        Relation(
+            relation_type="SUPERSEDES",
+            source_instrument_id=new_instrument_id,
+            target_instrument_id=old_instrument_id,
+            effective_on=new.issued_on,
+            effective_basis="inferred" if new.issued_on else None,
+            evidence_text=f"{repeal.path}: {repeal.text}" if repeal else "corpus/documents.csv",
+            evidence_source_file_id=_file_ids(session, [new.doc_key]).get(new.doc_key),
+            extraction_method="manual",
+        )
+    )
+    session.flush()
+
+
+def load_references(session: Session, instrument_id: int) -> ReferenceLoadResult:
+    """REFERS_TO links from the stored wordings of one instrument. Call after load_versions.
+
+    effective_on is the first day of the wording that makes the reference, so a link lives
+    exactly as long as that wording.
+    """
+    session.execute(
+        delete(Relation).where(
+            Relation.source_instrument_id == instrument_id,
+            Relation.relation_type == "REFERS_TO",
+        )
+    )
+    ids = {
+        path: pid
+        for path, pid in session.execute(
+            select(Provision.path, Provision.id)
+            .where(Provision.instrument_id == instrument_id)
+            .order_by(Provision.ordinal, Provision.path)
+        )
+    }
+    result = ReferenceLoadResult()
+    rows = []
+    for path, version in session.execute(
+        select(Provision.path, ProvisionVersion)
+        .join(ProvisionVersion, ProvisionVersion.provision_id == Provision.id)
+        .where(Provision.instrument_id == instrument_id)
+        .order_by(Provision.ordinal, Provision.path, ProvisionVersion.id)
+    ):
+        period = version.valid_period
+        current = period.upper is None
+        scan = find_references(path, version.text, list(ids))
+        result.unresolved += [f"{path}: {words}" for words in scan.unresolved]
+        for ref in scan.found:
+            result.unsure += not current
+            rows.append(
+                {
+                    "relation_type": "REFERS_TO",
+                    "source_instrument_id": instrument_id,
+                    "source_provision_id": ids[path],
+                    "target_instrument_id": instrument_id,
+                    "target_provision_id": ids[ref.target_path],
+                    "effective_on": period.lower,
+                    "effective_basis": version.valid_from_basis,
+                    "evidence_text": ref.evidence,
+                    "evidence_source_file_id": version.source_file_id,
+                    "extraction_method": "text_regex",
+                    "confidence": CURRENT_WORDING if current else REPLACED_WORDING,
+                }
+            )
+    if rows:
+        session.execute(insert(Relation).values(rows))
+    result.written = len(rows)
     return result

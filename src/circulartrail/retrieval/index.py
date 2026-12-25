@@ -27,6 +27,7 @@ def _payload(u: SearchUnit) -> dict[str, object]:
         "path": u.path,
         "text": u.text,
         "context": u.search_text,  # with the parents' words: what the language model reads
+        "links": list(u.links),
         "valid_from": u.valid_from.toordinal(),
         "valid_to": u.valid_to.toordinal() if u.valid_to else OPEN_END,
     }
@@ -58,7 +59,8 @@ def build_index(
     # Payload indexes before the data: Qdrant then builds its search graph with filters in mind.
     for name in ("valid_from", "valid_to"):
         client.create_payload_index(collection, name, models.PayloadSchemaType.INTEGER)
-    client.create_payload_index(collection, "instrument_key", models.PayloadSchemaType.KEYWORD)
+    for name in ("instrument_key", "path"):
+        client.create_payload_index(collection, name, models.PayloadSchemaType.KEYWORD)
 
     points = []
     for unit, vector in zip(units, dense, strict=True):

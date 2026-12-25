@@ -13,31 +13,40 @@ from pathlib import Path
 
 from qdrant_client import QdrantClient
 
-from circulartrail.answering.pipeline import Answer, Options, Pipeline
+from circulartrail.answering.pipeline import Answer, Links, Options, Pipeline
+from circulartrail.classify.intent import IntentClassifier, read_examples
 from circulartrail.config import Settings, get_settings
 from circulartrail.evaluation.answers import load_set, report, run, save, unchecked
+from circulartrail.graph import compare, trail
 from circulartrail.llm.cli import make_llm
 from circulartrail.llm.client import LLMError
 from circulartrail.retrieval.cli import collection_name
 from circulartrail.retrieval.embed import FastEmbedder
 from circulartrail.retrieval.search import Retriever
+from circulartrail.storage.db import make_engine, make_session_factory
 
 SETUPS = {
     "full": Options(),
     "no-date": Options(date_filter=False),
     "no-terms": Options(expand=False),
+    "no-links": Options(follow_links=False),
 }
 DATASETS = Path("evaluation/datasets")
+INTENT_EXAMPLES = DATASETS / "intent_dev_v1.csv"
 RESULTS = Path("evaluation/results")
 LOG = Path("data/query_log.jsonl")  # git-ignored: questions can be private
 EVAL_PAUSE = 6.5  # seconds between calls, to stay under a free tier's calls per minute
 
 
-def make_pipeline(settings: Settings, options: Options, pause: float = 0.0) -> Pipeline:
+def make_pipeline(settings: Settings, root: Path, options: Options, pause: float = 0.0) -> Pipeline:
     client = QdrantClient(url=settings.qdrant_url, timeout=60)
     embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
     retriever = Retriever(client, collection_name(settings, True), embedder)
-    return Pipeline(make_llm(settings, pause), retriever, options)
+    links = Links(
+        trail.TrailReader(make_session_factory(make_engine(settings))),
+        IntentClassifier(read_examples(root / INTENT_EXAMPLES)),
+    )
+    return Pipeline(make_llm(settings, pause), retriever, options, links)
 
 
 def show(a: Answer) -> str:
@@ -49,6 +58,14 @@ def show(a: Answer) -> str:
             f"    {c.instrument_key} {c.path}, in force {c.valid_from} to {until}",
             f'    "{c.quote}"',
         ]
+        lines += [
+            f"    {_changes(t)}"
+            for t in a.trails
+            if (t.instrument_key, t.path) == (c.instrument_key, c.path) and t.changes
+        ]
+    lines += [compare.describe(c) for c in a.comparisons]
+    if a.status == "traced":
+        lines += [trail.describe(t) for t in a.trails]
     if a.note:
         lines.append(f"Note: {a.note}")
     lines += [f"Removed by the checks: {d}" for d in a.dropped]
@@ -58,6 +75,14 @@ def show(a: Answer) -> str:
         f"${sum(s.cost_usd for s in a.steps):.4f})"
     )
     return "\n".join(lines)
+
+
+def _changes(t: trail.ClauseTrail) -> str:
+    last, later = t.last_change, t.later_changes
+    said = [f"last {last.kind} {last.effective_on} by {last.source_title}"] if last else []
+    if later:
+        said.append(f"changed again {later[0].effective_on} by {later[0].source_title}")
+    return "; ".join(said)
 
 
 def log(a: Answer, path: Path) -> None:
@@ -75,7 +100,9 @@ def log(a: Answer, path: Path) -> None:
 
 
 def _ask(settings: Settings, args: argparse.Namespace) -> int:
-    answer = make_pipeline(settings, Options()).ask(args.question, date.today(), args.as_of)
+    answer = make_pipeline(settings, args.root, Options()).ask(
+        args.question, date.today(), args.as_of
+    )
     log(answer, args.root / LOG)
     print(show(answer))
     return 0
@@ -91,7 +118,7 @@ def _eval(settings: Settings, args: argparse.Namespace) -> int:
         return 1
     if args.limit:
         questions = questions[: args.limit]
-    pipeline = make_pipeline(settings, SETUPS[args.setup], EVAL_PAUSE)
+    pipeline = make_pipeline(settings, args.root, SETUPS[args.setup], EVAL_PAUSE)
     results, stopped = run(pipeline, questions, progress=print)
     if stopped:
         print(f"\nStopped after {len(results)} of {len(questions)} questions: {stopped}")

@@ -12,7 +12,7 @@ parent is amended. Each clause version is therefore cut at every date a parent c
 import uuid
 from bisect import bisect_right
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 
 from circulartrail.retrieval.context import Clause, ancestor_paths, contextual_text, own_text
@@ -29,6 +29,7 @@ class SearchUnit:
     search_text: str  # what is indexed: parents' words + own words (or own words only)
     valid_from: date
     valid_to: date | None  # exclusive; None = still in force
+    links: tuple[str, ...] = ()  # clauses of the same instrument that this wording points to
 
     @property
     def id(self) -> str:
@@ -61,14 +62,17 @@ def build_units(
     versions: Iterable[ClauseVersion],
     repealed_on: Mapping[str, date] | None = None,
     with_context: bool = True,
+    references: Mapping[tuple[str, str, date], tuple[str, ...]] | None = None,
 ) -> list[SearchUnit]:
     """Turn clause versions into search units.
 
     repealed_on   instrument_key -> the day another instrument replaced it. The page of a
                   repealed direction still shows its clauses, so their versions look open-ended.
     with_context  False indexes the clause's own words only; used to measure what context adds.
+    references    (instrument_key, path, valid_from) -> the clauses that wording points to.
     """
     repealed_on = repealed_on or {}
+    references = references or {}
     history: dict[tuple[str, str], list[ClauseVersion]] = {}
     for v in versions:
         history.setdefault((v.instrument_key, v.path), []).append(v)
@@ -83,7 +87,11 @@ def build_units(
             end = _earlier(v.valid_to, repealed_on.get(key))
             if not own or (end is not None and end <= v.valid_from):
                 continue
-            units.extend(_split(key, path, v, own, end, parents if with_context else []))
+            links = references.get((key, path, v.valid_from), ())
+            units.extend(
+                replace(u, links=links)
+                for u in _split(key, path, v, own, end, parents if with_context else [])
+            )
     return units
 
 
