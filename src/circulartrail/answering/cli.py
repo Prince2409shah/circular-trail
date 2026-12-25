@@ -30,7 +30,7 @@ SETUPS = {
 DATASETS = Path("evaluation/datasets")
 RESULTS = Path("evaluation/results")
 LOG = Path("data/query_log.jsonl")  # git-ignored: questions can be private
-EVAL_PAUSE = 4.5  # seconds between calls, to stay under a free tier's calls per minute
+EVAL_PAUSE = 6.5  # seconds between calls, to stay under a free tier's calls per minute
 
 
 def make_pipeline(settings: Settings, options: Options, pause: float = 0.0) -> Pipeline:

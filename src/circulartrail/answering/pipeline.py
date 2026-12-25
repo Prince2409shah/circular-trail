@@ -30,8 +30,8 @@ from circulartrail.answering.prompts import (
 from circulartrail.llm.client import LLM, BadReplyError, Reply
 from circulartrail.retrieval.search import Hit, Retriever
 
-SOURCES = 8
-SOURCES_RETRY = 16
+SOURCES = 16  # with 8, lists such as "documents of a trust" came back incomplete
+SOURCES_RETRY = 32
 MAX_ATTEMPTS = 2
 
 Status = Literal["answered", "partial", "refused", "need_date"]
