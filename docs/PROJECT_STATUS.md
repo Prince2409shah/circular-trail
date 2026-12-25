@@ -4,7 +4,9 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 3 (cited answers) is complete in code, on branch `phase3-answers`. It has been measured with the real model (E002 in `docs/EXPERIMENT_LOG.md`). **Its gate is not closed:** the labels are unchecked drafts.
+Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
+
+Phase 3 (cited answers) is complete in code and measured (E002). **Its gate is not closed:** the labels are unchecked drafts.
 
 The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) are also open.
 
@@ -14,11 +16,13 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 - Phase 1: schema (migrations 0001 to 0004), RBI HTML parser, amendment links from footnotes, clause versions over time, 2016 to 2025 clause mapping, one-command `ingest`.
 - Phase 2: searchable text with parents' context, dated search units, BM25 and dense search in one Qdrant index, date filter, rank fusion, metrics, 100 draft questions, one `eval` command (ADR-007 to 009).
 - Phase 3: a Gemini client behind one interface, with a budget and saved replies (ADR-010); dates read by rules and search terms added by the model (ADR-011); claims with exact quotes, checked by code (ADR-012); the LangGraph pipeline (ADR-013); answer metrics, 125 dev and 150 test questions, all drafts (ADR-014).
+- Phase 4: references between clauses (ADR-015), search that follows them (ADR-016), PostgreSQL kept after a test against Neo4j (ADR-017), trails and comparisons without a model (ADR-018), a question-type classifier (ADR-019).
 
 ## Actually tested
 
+- Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).
 - Phase 3: on the Windows laptop (2026-12-25), mypy, 259 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model.
-- Phase 3 with Gemini 3.5 Flash-Lite on the laptop (2026-12-25): three evaluations of 125 dev questions.
+- Phase 3 with Gemini 3.5 Flash-Lite on the laptop (2026-12-25): three evaluations of 125 dev questions; a fourth one with links after Phase 4 (E007).
 - Phase 2 on the Windows laptop (2026-12-25): mypy, 169 unit and 39 integration tests passed. Two `eval` runs on fresh indexes gave byte-identical scores. Results: `docs/EXPERIMENT_LOG.md`, E001.
 - Phase 1 gate on the laptop (2026-12-21): two `ingest` runs gave identical fingerprints. The dev database holds 1,230 clause versions, 165 amendment links and 398 clause links.
 - CI has only run the Phase 0 skeleton (commit `ebb4194`). Later phases are not pushed.
@@ -28,7 +32,10 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 - **Phase 3 gate:** 0 of 275 answer labels checked by a person.
 - The checks cannot tell whether a true quote supports its claim (Phase 6).
 - The search terms added by the model are not measured on their own (setup `no-terms`).
-- Questions that compare two dates are sent back to the user.
+- Following links did not change the answers on the 125 dev questions (80 of 100 right before and after, E007). The 20 link questions have not been answered by the model, so we do not know if links improve answers there.
+- The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.
+- The compare and history routes have no evaluation set. The history route cannot find clauses that were deleted.
+- What the reference patterns miss is not measured.
 - **Phase 2 gate:** 0 of 100 questions checked by a person. Until then every retrieval number is a draft.
 - 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
 - Clauses without their own footnote are dated from 2016, even if their parent was inserted later (5A came in October 2023, 5A(a) is stored from February 2016).
@@ -40,8 +47,8 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 ## Budget
 
-$0.00 recorded of $10.00. The program cannot see whether the key's Google project has billing. If it does, the runs of 25 Dec cost $0.69 or less in total.
+$0.00 recorded of $10.00. The program cannot see whether the key's Google project has billing. If it does, the runs of 25 Dec cost about $0.75 or less in total.
 
 ## Exact next task
 
-Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). Phase 4 starts only when Prince says so.
+Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). Phase 5 starts only when Prince says so.

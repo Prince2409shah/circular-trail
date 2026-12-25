@@ -4,7 +4,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-001: PostgreSQL as system of record; Neo4j and Redis deferred
 
-- **Status:** accepted (2026-12-19). Neo4j revisited by experiment in Phase 4.
+- **Status:** accepted (2026-12-19). Neo4j was tested in Phase 4 and not adopted (ADR-017).
 - **Original approach:** Neo4j + Qdrant + PostgreSQL + Redis from the start.
 - **Decision:** PostgreSQL holds documents, clause versions, validity intervals, relation edges and logs. Qdrant holds vectors. Amendment chains are recursive CTEs over an edges table. Redis only if a measured latency or cost need appears.
 - **Why:** the corpus is a few thousand clause versions and edges; four stores mean dual writes that can disagree and ~1.5 GB extra RAM on a 16 GB laptop that already runs low.
@@ -134,3 +134,48 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** facts are matched as words, so a sentence that denies the fact still counts.
 - **Upgrade path:** a judge model in Phase 6, compared with human labels.
 - **Interview answer:** "For regulation, one wrong number makes the answer wrong, so I score the numbers, not the style."
+
+## ADR-015: References between clauses come from fixed patterns, and carry dates
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** `find_references` turns "clauses (5) and (6)" or "sub-clause (x) of clause (1) of paragraph 5" into clause paths. Each link is a `REFERS_TO` row whose `effective_on` is the first day of the wording that makes it. Links from replaced wordings get confidence 0.5 and are not used in search. Labels that match no clause are printed, not guessed.
+- **Alternatives:** a language model reads the references (copes with odd wordings, but costs calls and its mistakes are hard to see); links without dates (would connect a 2018 clause through a 2024 wording).
+- **Trade-offs:** "Section 46" in old wordings is skipped, because "Section" nearly always means an Act. What the patterns miss has not been measured.
+- **Upgrade path:** a labelled sample to measure recall; a model for the unresolved labels only.
+- **Interview answer:** "Legal text is regular, so patterns are enough, and every link can be traced to the words that made it."
+
+## ADR-016: Linked clauses join the search as a third ranked list
+
+- **Status:** accepted (2026-12-25), on draft labels (E003).
+- **Decision:** the clauses that the 3 best hits point to are fused with the BM25 and dense lists by RRF. The number of results does not change. Links are copied into the Qdrant points, so search needs no database query.
+- **Alternatives:** add linked clauses on top of the results (more text for the model on every question); add children or whole clause families (worse on the dev questions); a reranker (Phase 5).
+- **Trade-offs:** no measurable change on general questions; it helps questions that need two linked clauses. Changing links means rebuilding the index.
+- **Interview answer:** "It costs nothing when it isn't needed and helps when it is. I report both numbers."
+
+## ADR-017: PostgreSQL stays the graph store
+
+- **Status:** accepted (2026-12-25). Answers the open question of ADR-001.
+- **Decision:** no Neo4j. Recursive SQL follows the links.
+- **Evidence (E004):** equal answers for all 4,762 inputs of three question types. PostgreSQL was faster on each (medians 1.0 to 1.6 ms against 1.5 to 13.7 ms) and needs no second service (Neo4j used about 620 MB).
+- **Alternatives:** Neo4j as a read copy (shorter queries, a viewer for exploring, but a second store to keep in step); NetworkX in memory (simple, but reloads everything and has no dates).
+- **Trade-offs:** a recursive query is about 20 lines where Cypher needs a few.
+- **Upgrade path:** Neo4j as a rebuildable read copy, if paths become long or the links grow to millions. This test does not show who is faster then.
+- **Interview answer:** "The graph is in the data, not in the product name. I measured both on my own questions."
+
+## ADR-018: Comparisons and trails are computed, not generated
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** "What changed?" is answered with a word-by-word difference of two stored wordings, and "who changed it?" with the stored amendment links. No language model is called. If a counterpart across the 2025 replacement is not known, the result says `unknown`; it never says "added".
+- **Alternatives:** give both texts to the model and ask for a summary (easier to read, but it can leave out a change).
+- **Trade-offs:** small edits such as "RE" to "NBFC" are shown too, so the output is longer than a summary.
+- **Upgrade path:** a model summary shown next to the computed difference, checked like any other claim.
+- **Interview answer:** "If a fact can be computed, I don't generate it."
+
+## ADR-019: A small classifier chooses the route; no classifier refuses
+
+- **Status:** accepted (2026-12-25), on draft labels (E005, E006).
+- **Decision:** TF-IDF + logistic regression sorts questions into rule, compare, history and other. It is trained at start-up from `intent_dev_v1.csv`; no model file is saved. A comparison also needs two dates, a trail needs a probability of 50%. The answerability classifier is measured but not used.
+- **Alternatives:** keywords only (as good for "compare", blind to "other"); the language model (more accurate in E005, 0.984 against 0.788 macro F1, but about 1.4 seconds and one more call per question); a saved model file (tied to one library version, and loading it runs code).
+- **Trade-offs:** we accept a less accurate classifier. A missed comparison takes the normal route and gets a normal answer, not a comparison. The 189 examples were written by the assistant, not by users.
+- **Upgrade path:** let the existing search-terms call name the kind as well (proposed, not built); label real questions from the query log.
+- **Interview answer:** "A wrong route must do little harm, so the classifier proposes and simple conditions decide."

@@ -52,3 +52,106 @@ One entry per measured run. Numbers are copied from the run's own output.
 - **Date filter:** without the date filter, 68 answers are right instead of 80, 4 contain an outdated fact and 65.6% cite a clause that was not in force. For "What share makes someone a controlling owner?" in 2024, ordinary RAG gives both 10% and 25%. Read the 65.6% with care: many of those citations are 2016 clauses with almost the same words as the 2025 ones, so the fact can still be right. The filter is not better everywhere: 5 questions were right only without it (D001, D034, D043, D087, D088). Part of the gap may come from labels written in the words of the 2025 text (D035).
 - **Conclusion:** keep 16 sources and the date filter.
 - **Next:** check the labels and score again; measure `no-terms`.
+
+## E003: Following links between clauses in search (2026-12-25)
+
+- **Question:** does adding the clauses that good hits point to improve search?
+- **Data:** `retrieval_dev_v1.csv` (100 questions) and `links_dev_v1.csv` (20 questions). **All labels are drafts.** The 20 were written from the links themselves, so they show what links can do, not how often they matter.
+- **Where:** Prince's laptop, CPU. Cost $0. The settings (3 hits, weight 1) were chosen on these questions with a smaller embedding model in the cloud workspace.
+- **Command:** `uv run python -m circulartrail.retrieval.cli eval`
+
+| Question set | Setup | Recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|---|
+| 100 general questions | hybrid + date | 0.838 | 0.665 | 0.696 |
+| 100 general questions | hybrid + date + links | 0.838 | 0.674 | 0.700 |
+| 20 questions written from links | hybrid + date | 0.546 | 0.703 | 0.505 |
+| 20 questions written from links | hybrid + date + links | 0.658 | 0.753 | 0.611 |
+
+| Question set | Change in nDCG@10 | 95% interval |
+|---|---|---|
+| 100 general questions | +0.005 (not clear) | -0.013 to +0.023 |
+| 20 questions written from links | +0.106 | +0.052 to +0.162 |
+
+(The change is computed before rounding, so it can differ from the table by 0.001.)
+
+- **Tried and dropped:** children of linked clauses, clause families, backward links, 5 or 10 starting hits. In the cloud workspace these were equal or worse on the 100 questions.
+- **Conclusion:** keep it on. It costs no extra text, does not hurt general questions, and helps linked ones.
+
+## E004: PostgreSQL against Neo4j (2026-12-25)
+
+- **Question:** does a graph database follow our links better?
+- **Setup:** Neo4j Community 2026.11 (1 GB heap) and PostgreSQL in the same cloud workspace, same data, one client, one query at a time. Not run on the laptop.
+- **Command:** see the top of `experiments/graph_store/compare_stores.py`
+
+| Question | Inputs | Equal answers | PostgreSQL median / p95 | Neo4j median / p95 |
+|---|---|---|---|---|
+| Amendment chain of a document | 2 | 2 | 1.6 / 3.1 ms | 13.7 / 37.6 ms |
+| History of a clause, older direction included | 1190 | 1190 | 1.0 / 1.6 ms | 2.6 / 4.4 ms |
+| Clauses within 3 references, on a day | 3570 | 3570 | 1.0 / 1.2 ms | 1.5 / 2.2 ms |
+
+- **Read with care:** the first row has two inputs, repeated three times. Neo4j gets faster as it warms up. With a few hundred links, both are fast enough.
+- **Conclusion:** ADR-017, PostgreSQL stays.
+
+## E005: What kind of question is it? (2026-12-25)
+
+- **Data:** `intent_dev_v1.csv`, 189 questions written by the assistant. **Labels are drafts.**
+- **Method:** 5-fold cross-validation; all questions of one topic stay in one fold.
+- **Command:** `uv run python -m circulartrail.classify.cli eval-intent --llm`
+
+| Method | Macro F1 | F1 rule | F1 compare | F1 history | F1 other | Median time |
+|---|---|---|---|---|---|---|
+| always "rule" | 0.120 | 0.48 | 0.00 | 0.00 | 0.00 | 0.0 ms |
+| keyword rules | 0.589 | 0.65 | 0.85 | 0.85 | 0.00 | 0.0 ms |
+| TF-IDF + logistic regression | 0.788 | 0.75 | 0.85 | 0.93 | 0.62 | 7.8 ms |
+| gemini-3.5-flash-lite | 0.984 | 0.98 | 0.98 | 0.99 | 0.99 | 1365.0 ms |
+
+| Share of right answers, compared with TF-IDF | Difference | 95% interval |
+|---|---|---|
+| keyword rules | -0.132 | -0.212 to -0.058 |
+| gemini-3.5-flash-lite | +0.196 | +0.138 to +0.254 |
+
+- **Cost:** 189 new model calls, 20,080 tokens in and 2,004 out; $0 recorded (free tier). The median time of the small model varied between runs on the laptop (7.8 and 24.8 ms).
+
+- **Conclusion:** the classifier beats the keyword rule because it can recognise "other"; for "compare" both are equal. **The language model is clearly better than both**, at about 1.4 seconds and one call per question. We keep the small classifier for now, for the reasons in ADR-019.
+- **Read with care:** a language model wrote these questions, so they may be unusually easy for a language model.
+- **Next:** let the model call that already produces the search terms name the kind too, and measure it. That would add no extra call for normal questions.
+
+## E006: Can the search results tell that there is no answer? (2026-12-25)
+
+- **Data:** the 125 questions of `answer_dev_v1.csv` (25 unanswerable). **Labels are drafts.**
+- **Method:** logistic regression on five signals, 5-fold cross-validation repeated 20 times.
+- **Command:** `uv run python -m circulartrail.classify.cli eval-answerable`
+
+| Signal | ROC AUC | Unanswerable caught when no answerable question is lost |
+|---|---|---|
+| all signals, logistic regression | 0.854 | 3 of 25 |
+| meaning | 0.779 | 7 of 25 |
+| meaning_drop | 0.767 | 2 of 25 |
+| words | 0.838 | 5 of 25 |
+| overlap | 0.703 | 2 of 25 |
+| agreement | 0.833 | 0 of 25 |
+
+The Brier score of the logistic regression is 0.104 (always saying 80%: 0.160; lower is better). The last column picks its limit on these same questions, so it is a best case.
+
+- **Conclusion:** not used. The language model with the quote check refused 24 of 25 (E002).
+
+## E007: Answers with links (2026-12-25)
+
+- **Question:** do the answers improve now that search follows links?
+- **Data and setup:** as E002 with 16 sources, plus links. **Labels are drafts.**
+- **Command:** `uv run python -m circulartrail.answering.cli eval` (the setup `no-links` repeats E002)
+- **Cost:** 30 new replies, 113,269 tokens in and 5,060 out; $0 recorded (free tier).
+
+| Measure | Without links (E002) | With links |
+|---|---|---|
+| Correct answers | 80% | 80% |
+| Key facts found | 84.3% | 84.7% |
+| Citation precision | 92.3% | 92.3% |
+| Citation recall | 78.7% | 78.8% |
+| A right clause was among the sources | 94% | 94% |
+| Refusal precision / recall | 88.9% / 96% | 88.9% / 96% |
+| Tokens per question, in / out | 4424 / 240 | 4473 / 244 |
+
+- No question went from right to wrong or from wrong to right.
+- **Conclusion:** no gain and no harm on general questions, which fits E003. Links stay on for the questions that need them.
+- **Not measured:** answers to the 20 link questions.

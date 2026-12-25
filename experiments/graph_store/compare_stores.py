@@ -1,4 +1,4 @@
-"""Does Neo4j follow our links better than PostgreSQL? (Phase 4.5, ADR-018)
+"""Does Neo4j follow our links better than PostgreSQL? (Phase 4.5, ADR-017)
 
 Copies the links from PostgreSQL to an EMPTY Neo4j, asks both the same three questions about
 every clause, checks that the answers are equal, and times each query.

@@ -4,12 +4,14 @@ Questions: 189, checked by a person: 0. They were written for this test, not col
 |---|---|---|---|---|---|---|
 | always "rule" | 0.120 | 0.48 | 0.00 | 0.00 | 0.00 | 0.0 ms |
 | keyword rules | 0.589 | 0.65 | 0.85 | 0.85 | 0.00 | 0.0 ms |
-| TF-IDF + logistic regression | 0.788 | 0.75 | 0.85 | 0.93 | 0.62 | 24.8 ms |
+| TF-IDF + logistic regression | 0.788 | 0.75 | 0.85 | 0.93 | 0.62 | 7.8 ms |
+| gemini-3.5-flash-lite | 0.984 | 0.98 | 0.98 | 0.99 | 0.99 | 1365.0 ms |
 
 | Share of right answers, compared with TF-IDF | Difference | 95% interval |
 |---|---|---|
 | always "rule" | -0.471 | -0.561 to -0.381 |
 | keyword rules | -0.132 | -0.212 to -0.058 |
+| gemini-3.5-flash-lite | +0.196 | +0.138 to +0.254 |
 
 Wrong predictions of TF-IDF + logistic regression:
 - I006 Who is allowed to carry out the video verification? (rule, predicted other)

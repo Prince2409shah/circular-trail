@@ -1,6 +1,6 @@
 """Can the rules answer this question at all? Judged from the search results (Phase 4.7).
 
-An experiment, not a part of the pipeline: see ADR-020. The numbers below are cheap, because
+An experiment, not a part of the pipeline: see ADR-019. The numbers below are cheap, because
 the search has to run anyway; asking the language model costs a call.
 """
 

@@ -41,6 +41,8 @@ Paid calls stay off unless `CT_ALLOW_PAID_LLM_CALLS=true`.
 uv run python -m circulartrail.llm.cli   # one tiny call, to check the key
 uv run python -m circulartrail.answering.cli ask "What share made someone a controlling owner in 2020?"
 uv run python -m circulartrail.answering.cli eval   # measure answers on the dev questions
+uv run python -m circulartrail.graph.cli trail rbi-nbfc-kyc-2025 "63(9)"   # who changed a clause
+uv run python -m circulartrail.graph.cli compare rbi-md-kyc-2016 "13(b)" 2020-01-01 2024-01-01
 ```
 
 Every claim comes with its clause, the dates it was in force and an exact quote. Claims that fail
