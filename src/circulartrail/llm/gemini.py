@@ -1,6 +1,10 @@
 """Gemini behind the `LLM` protocol, through Google's Interactions API (Phase 3.1)."""
 
+import queue
+import threading
 import time
+from collections.abc import Callable
+from typing import cast
 
 from google import genai
 from google.genai import types
@@ -15,6 +19,32 @@ from circulartrail.llm.budget import Budget
 from circulartrail.llm.client import BadReplyError, LLMError, Reply, Usage
 
 MAX_OUTPUT_TOKENS = 4096  # answers are short; this also caps the cost of a runaway reply
+DEADLINE = 180.0  # seconds for one question to the model, all retries together
+
+
+def within[T](seconds: float, call: Callable[[], T]) -> T:
+    """Run `call`, but give up after `seconds`.
+
+    The library's own timeout limits the wait for the NEXT bytes, so a connection that sends a
+    byte now and then can hang for ever. A thread cannot be stopped in Python: it is left
+    behind, and as a daemon it does not keep the program alive.
+    """
+    outcome: queue.Queue[tuple[T | None, BaseException | None]] = queue.Queue()
+
+    def work() -> None:
+        try:
+            outcome.put((call(), None))
+        except BaseException as e:
+            outcome.put((None, e))
+
+    threading.Thread(target=work, daemon=True).start()
+    try:
+        value, error = outcome.get(timeout=seconds)
+    except queue.Empty:
+        raise LLMError(f"Gemini gave no complete reply within {seconds:g} s") from None
+    if error:
+        raise error
+    return cast(T, value)
 
 
 class GeminiLLM:
@@ -25,11 +55,13 @@ class GeminiLLM:
         budget: Budget,
         http: types.HttpOptions | None = None,
         pause: float = 0.0,
+        deadline: float = DEADLINE,
     ) -> None:
         """`pause`: seconds between two calls, for long runs under a calls-per-minute limit."""
         self._model = model
         self._budget = budget
         self._pause = pause
+        self._deadline = deadline
         self._last_call = float("-inf")
         self._client = genai.Client(
             api_key=api_key,
@@ -47,17 +79,20 @@ class GeminiLLM:
         start = self._last_call = time.perf_counter()
         try:
             # No temperature: Gemini 3.5 ignores it, so equal prompts can get different replies.
-            result = self._client.interactions.create(
-                model=self._model,
-                system_instruction=system,
-                input=prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": schema.model_json_schema(),
-                },
-                generation_config={"max_output_tokens": MAX_OUTPUT_TOKENS},
-                store=False,  # do not keep our prompts on Google's side for later calls
+            result = within(
+                self._deadline,
+                lambda: self._client.interactions.create(
+                    model=self._model,
+                    system_instruction=system,
+                    input=prompt,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": schema.model_json_schema(),
+                    },
+                    generation_config={"max_output_tokens": MAX_OUTPUT_TOKENS},
+                    store=False,  # do not keep our prompts on Google's side for later calls
+                ),
             )
         except APIError as e:
             raise LLMError(f"Gemini call failed: {e}") from e

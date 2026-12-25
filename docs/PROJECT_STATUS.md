@@ -4,7 +4,7 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
-Phase 3 (cited answers) is complete in code, on branch `phase3-answers`. **Its gate is not closed:** nothing has been measured with the real model yet. That needs a free Gemini key and checked labels.
+Phase 3 (cited answers) is complete in code, on branch `phase3-answers`. It has been measured with the real model (E002 in `docs/EXPERIMENT_LOG.md`). **Its gate is not closed:** the labels are unchecked drafts.
 
 The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) are also open.
 
@@ -17,15 +17,17 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 ## Actually tested
 
-- Phase 3: on the Windows laptop (2026-12-25), mypy, 258 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model, and no real call has been made.
+- Phase 3: on the Windows laptop (2026-12-25), mypy, 259 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model.
+- Phase 3 with Gemini 3.5 Flash-Lite on the laptop (2026-12-25): three evaluations of 125 dev questions.
 - Phase 2 on the Windows laptop (2026-12-25): mypy, 169 unit and 39 integration tests passed. Two `eval` runs on fresh indexes gave byte-identical scores. Results: `docs/EXPERIMENT_LOG.md`, E001.
 - Phase 1 gate on the laptop (2026-12-21): two `ingest` runs gave identical fingerprints. The dev database holds 1,230 clause versions, 165 amendment links and 398 clause links.
 - CI has only run the Phase 0 skeleton (commit `ebb4194`). Later phases are not pushed.
 
 ## Not done / known gaps
 
-- **Phase 3 gate:** answer quality, cost and speed with the real model are unknown. 0 of 275 answer labels checked by a person.
+- **Phase 3 gate:** 0 of 275 answer labels checked by a person.
 - The checks cannot tell whether a true quote supports its claim (Phase 6).
+- The search terms added by the model are not measured on their own (setup `no-terms`).
 - Questions that compare two dates are sent back to the user.
 - **Phase 2 gate:** 0 of 100 questions checked by a person. Until then every retrieval number is a draft.
 - 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
@@ -38,8 +40,8 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 ## Budget
 
-$0.00 spent of $10.00.
+$0.00 recorded of $10.00. The program cannot see whether the key's Google project has billing. If it does, the runs of 25 Dec cost $0.69 or less in total.
 
 ## Exact next task
 
-Prince adds a free Gemini key to `.env` and checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`). Then run `answering.cli eval` with the setups `full`, `no-date` and `no-terms`, and record the results in `docs/EXPERIMENT_LOG.md`. Phase 4 starts only when Prince says so.
+Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). Phase 4 starts only when Prince says so.

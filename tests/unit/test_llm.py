@@ -4,6 +4,7 @@ Gemini's client talks to a tiny web server on this computer that plays Google's 
 """
 
 import json
+import socket
 import threading
 import time
 from collections.abc import Iterator
@@ -119,6 +120,29 @@ def test_pause_keeps_calls_apart(google: FakeGoogle) -> None:
     assert time.perf_counter() - begin < 0.2  # the first call does not wait
     llm.ask("", "q", Answer)
     assert time.perf_counter() - begin >= 0.2
+
+
+def test_reply_that_trickles_in_for_ever_is_given_up() -> None:
+    """One way to hang that the library's timeout does not stop (challenge C3.2)."""
+    done = threading.Event()
+    server = socket.create_server(("127.0.0.1", 0))
+
+    def trickle() -> None:
+        connection, _ = server.accept()
+        connection.recv(65536)
+        connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n")
+        while not done.wait(0.05):
+            connection.sendall(b" ")
+        connection.close()
+
+    threading.Thread(target=trickle, daemon=True).start()
+    options = types.HttpOptions(base_url=f"http://127.0.0.1:{server.getsockname()[1]}", timeout=200)
+    try:
+        with pytest.raises(LLMError, match=r"within 0\.6 s"):
+            GeminiLLM("test-key", MODEL, free(), options, deadline=0.6).ask("", "q", Answer)
+    finally:
+        done.set()
+        server.close()
 
 
 def test_too_many_requests_is_tried_again(google: FakeGoogle) -> None:

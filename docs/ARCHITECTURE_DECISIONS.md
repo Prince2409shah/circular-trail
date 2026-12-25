@@ -114,7 +114,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Status:** accepted (2026-12-25).
 - **Decision:** the model returns claims, each with one source and the words that prove it. Code checks that the source exists, was in force, contains the quote, and holds every number of the claim. Failing claims are removed. No claim left after two attempts means a refusal.
 - **Alternatives:** trust the citations (models cite real clauses for invented rules); ask the model for its confidence (poorly calibrated); a second model as judge (costs a call per claim, and can be wrong too; planned for Phase 6 on top of this).
-- **Trade-offs:** a true quote used for a wrong claim passes. A correct claim is lost if the model shortens the quote or calculates a number.
+- **Trade-offs:** a true quote used for a wrong claim passes. A correct claim is lost if the model shortens the quote or calculates a number (seen in the first runs, question D001).
 - **Upgrade path:** an entailment model in Phase 6.
 - **Interview answer:** "The model proposes, code disposes. A quote is cheap to check and hard to fake."
 
@@ -128,7 +128,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-014: Judge answers by key facts first
 
-- **Status:** accepted (2026-12-25). Labels are drafts, and no real run has been made.
+- **Status:** accepted (2026-12-25). First runs made on 2026-12-25 (E002). Labels are drafts.
 - **Decision:** each question lists the facts that a right answer must hold and, for changed rules, the outdated values that it must not. Dev (125 questions) is for improving; test (150) shares no clause with dev and runs once, after a person has checked it. `no-date` is the baseline: ordinary RAG.
 - **Alternatives:** a model as judge from the start (costs quota, and needs checking against a person first); similarity to a sample answer (rewards wording, and "10%" and "25%" look almost the same).
 - **Trade-offs:** facts are matched as words, so a sentence that denies the fact still counts.
