@@ -4,6 +4,8 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
+Phase 5 (reranking and fine-tuning) is in progress on branch `phase5-finetuning`. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
+
 Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
 
 Phase 3 (cited answers) is complete in code and measured (E002). **Its gate is not closed:** the labels are unchecked drafts.
@@ -18,8 +20,11 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 - Phase 3: a Gemini client behind one interface, with a budget and saved replies (ADR-010); dates read by rules and search terms added by the model (ADR-011); claims with exact quotes, checked by code (ADR-012); the LangGraph pipeline (ADR-013); answer metrics, 125 dev and 150 test questions, all drafts (ADR-014).
 - Phase 4: references between clauses (ADR-015), search that follows them (ADR-016), PostgreSQL kept after a test against Neo4j (ADR-017), trails and comparisons without a model (ADR-018), a question-type classifier (ADR-019).
 
+- Phase 5 so far: a local reranker before links are followed (ADR-020), a split by topic (ADR-021), tools that write training questions and export data, and a Colab notebook rehearsed with tiny models only (ADR-022).
+
 ## Actually tested
 
+- Phase 5 so far: on the Windows laptop (2026-12-25), mypy, 340 unit and 45 integration tests passed. Search with the reranker is measured in E008.
 - Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).
 - Phase 3: on the Windows laptop (2026-12-25), mypy, 259 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model.
 - Phase 3 with Gemini 3.5 Flash-Lite on the laptop (2026-12-25): three evaluations of 125 dev questions; a fourth one with links after Phase 4 (E007).
@@ -29,6 +34,7 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 ## Not done / known gaps
 
+- **Phase 5 gate:** no pretrained against fine-tuned comparison yet. The notebook has not run on Colab. The effect of the reranker on the answers is not measured.
 - **Phase 3 gate:** 0 of 275 answer labels checked by a person.
 - The checks cannot tell whether a true quote supports its claim (Phase 6).
 - The search terms added by the model are not measured on their own (setup `no-terms`).
@@ -51,4 +57,4 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). Phase 5 starts only when Prince says so.
+Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). For Phase 5: finish the training questions once the free daily limit resets, then train on Colab.

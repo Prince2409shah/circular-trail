@@ -45,8 +45,9 @@ COMPARISONS = (
 class Saved:
     """Plays the embedding model: looks vectors up instead of computing them."""
 
-    def __init__(self, texts: Sequence[str], units: np.ndarray, asked: Sequence[str],
-                 queries: np.ndarray) -> None:
+    def __init__(
+        self, texts: Sequence[str], units: np.ndarray, asked: Sequence[str], queries: np.ndarray
+    ) -> None:
         self._units = dict(zip(texts, units.astype(float).tolist(), strict=True))
         self._queries = dict(zip(asked, queries.astype(float).tolist(), strict=True))
         self.dim = units.shape[1]
@@ -78,9 +79,13 @@ def reorder(hits: Sequence[Hit], scores: Sequence[float]) -> list[Hit]:
 def report(results: dict[str, list[Score]]) -> str:
     lines = ["DRAFT labels: do not quote these numbers until every question is checked."]
     for letter, name in SETS.items():
-        lines += ["", f"### {name}", "",
-                  f"| Setup | Recall@{K} | MRR@{K} | nDCG@{K} | Not in force, 1st |",
-                  "|---|---|---|---|---|"]
+        lines += [
+            "",
+            f"### {name}",
+            "",
+            f"| Setup | Recall@{K} | MRR@{K} | nDCG@{K} | Not in force, 1st |",
+            "|---|---|---|---|---|",
+        ]
         for setup, scores in results.items():
             s = [x for x in scores if x.question_id.startswith(letter)]
             lines.append(
@@ -99,8 +104,9 @@ def report(results: dict[str, list[Score]]) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("scores", type=Path)
     ap.add_argument("--root", type=Path, default=Path.cwd())
     ap.add_argument("--out", type=Path, default=RESULTS)

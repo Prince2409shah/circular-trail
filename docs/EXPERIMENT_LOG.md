@@ -155,3 +155,42 @@ The Brier score of the logistic regression is 0.104 (always saying 80%: 0.160; l
 - No question went from right to wrong or from wrong to right.
 - **Conclusion:** no gain and no harm on general questions, which fits E003. Links stay on for the questions that need them.
 - **Not measured:** answers to the 20 link questions.
+
+## E008: A ready-made reranker (2026-12-25)
+
+- **Question:** does a cross-encoder improve the order of the best 20 hits, and how should it work with links?
+- **Data:** `retrieval_dev_v1.csv` (100 questions) and `links_dev_v1.csv` (20). **All labels are drafts.**
+- **Where:** Prince's laptop, CPU. Cost $0.
+- **Command:** `uv run python -m circulartrail.retrieval.cli eval`
+
+| nDCG@10 | 100 general questions | 20 link questions |
+|---|---|---|
+| Date filter only | 0.696 | 0.505 |
+| + links (before Phase 5) | 0.700 | 0.611 |
+| + reranker, no links | 0.770 | 0.485 |
+| **+ reranker, then links (now in the app)** | **0.738** | **0.751** |
+
+| Comparison | General | Links |
+|---|---|---|
+| Reranker, without links | +0.074 (+0.027 to +0.126) | -0.020 (-0.106 to +0.054), not clear |
+| Reranker, with links | +0.037 (-0.014 to +0.092), not clear | +0.141 (-0.028 to +0.311), not clear |
+
+- **Speed:** median 772 ms and maximum 1,165 ms per question (10 questions, 20 clauses each).
+
+- **How the combination was chosen:** in the cloud workspace, with the same models, on the same questions. nDCG@10 (general / link questions):
+
+| Variant | General | Links |
+|---|---|---|
+| Links, no reranker | 0.700 | 0.611 |
+| Reranker, no links | 0.770 | 0.485 |
+| Links, then reranker | 0.770 | 0.518 |
+| **Reranker, then links from its best 3, two lists fused** | **0.738** | **0.751** |
+| The same, with the old order as a third list | 0.749 | 0.536 |
+| The same, with the reranked list counted twice | 0.760 | 0.528 |
+
+On all 120 questions, the chosen variant gains +0.055 over links without a reranker (95% interval +0.001 to +0.108).
+
+- **Correction:** the choice was first made with clauses cut at 256 tokens, which gave 0.756 for the chosen variant on general questions. The app reads 512 tokens and gets 0.738 (C5.4). The table shows 512. The chosen variant is still the best on all 120 questions together.
+
+- **Conclusion:** the reranker stays on. Alone it clearly helps on general questions. Together with links the gain is not clear on either set alone. Read the gain with care: it is the best of several variants on these questions.
+- **Not measured:** the effect on Gemini's answers.

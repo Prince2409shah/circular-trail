@@ -99,8 +99,14 @@ def cross_loss(model, tok, batch, units, dates, device):
         queries += [q] * len(ids)
         texts += shown
         sizes.append(len(ids))
-    enc = tok(queries, texts, padding=True, truncation="only_second", max_length=MAX_TOKENS,
-              return_tensors="pt")
+    enc = tok(
+        queries,
+        texts,
+        padding=True,
+        truncation="only_second",
+        max_length=MAX_TOKENS,
+        return_tensors="pt",
+    )
     scores = model(**enc.to(device)).logits[:, 0]
     # Softmax over each question's own list: only the order matters, not the size of a score.
     target = torch.zeros(1, dtype=torch.long, device=device)
@@ -122,8 +128,9 @@ def load_examples(folder, fold):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--kind", choices=["bi", "cross"], required=True)
     ap.add_argument("--base", required=True, help="model name or folder to start from")
@@ -168,8 +175,10 @@ def main():
         optimizer.zero_grad()
         recent.append(loss.item())
         if step % 20 == 0 or step == len(plan):
-            print(f"step {step}: loss {sum(recent) / len(recent):.3f}, "
-                  f"{time.time() - start:.0f} s", flush=True)
+            print(
+                f"step {step}: loss {sum(recent) / len(recent):.3f}, {time.time() - start:.0f} s",
+                flush=True,
+            )
             recent = []
     model.save_pretrained(args.out)
     tok.save_pretrained(args.out)

@@ -29,8 +29,8 @@ uv run python -m circulartrail.retrieval.cli search "How long are records kept?"
 uv run python -m circulartrail.retrieval.cli eval     # rebuild the index and measure every setup
 ```
 
-The first run downloads the embedding model (about 70 MB) into `models/`. It runs on the CPU and
-costs nothing.
+The first run downloads the embedding model (about 70 MB) and the reranker (about 90 MB) into
+`models/`. Both run on the CPU and cost nothing.
 
 ## Language model
 

@@ -179,3 +179,28 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** we accept a less accurate classifier. A missed comparison takes the normal route and gets a normal answer, not a comparison. The 189 examples were written by the assistant, not by users.
 - **Upgrade path:** let the existing search-terms call name the kind as well (proposed, not built); label real questions from the query log.
 - **Interview answer:** "A wrong route must do little harm, so the classifier proposes and simple conditions decide."
+
+## ADR-020: A small local reranker, before links are followed
+
+- **Status:** accepted (2026-12-25), on draft labels (E008).
+- **Decision:** `ms-marco-MiniLM-L-6-v2` through fastembed gives the best 20 hits a new order. Links are then followed from its best 3, and both lists are fused. The reranker compares with the user's question, not with the added search terms.
+- **Alternatives:** `bge-reranker-base` (about 1 GB, slower on a CPU; not measured); a reranking API (cost, and questions leave the machine); reranking after the links (pushed linked clauses down, C5.3); no reranker.
+- **Trade-offs:** about 0.8 s more per question on the laptop, a gain that is not clear on either question set alone, and one more model of about 80 MB to download once.
+- **Upgrade path:** a fine-tuned version behind the same `Reranker` protocol.
+- **Interview answer:** "A fast model finds, a careful model sorts. And a clause that came in through a link is not judged by its looks."
+
+## ADR-021: Hold out whole topics, with five folds
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** a topic is a paragraph with all sub-clauses, versions, linked copies and equal wordings. Each evaluation question is scored by a model that never saw its topic, neither as a right nor as a wrong clause.
+- **Alternatives:** a random split (leaks near-copies); a split by document (we have two, and one replaced the other); one fixed held-out part (the topics of all evaluation questions cover most of the clauses, so little would be left for training).
+- **Trade-offs:** five times the training, and uneven folds (48, 18, 18, 18, 18).
+- **Interview answer:** "The test must be on topics that the model has never seen, in any version."
+
+## ADR-022: Train on a free GPU and bring back only scores
+
+- **Status:** accepted (2026-12-25). Rehearsed with tiny models; the real run is pending.
+- **Decision:** the project exports plain files, a Colab notebook trains, and one small file of scores comes back. The training packages are not dependencies of the project.
+- **Alternatives:** training on a CPU (roughly 10 hours); a paid GPU (budget); copying 15 models back (about 1.5 GB).
+- **Trade-offs:** one manual step in the browser. A chosen model must be exported separately.
+- **Interview answer:** "Labels never leave the project: the notebook only produces scores, and I evaluate them with the application's own search code."

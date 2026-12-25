@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch.nn.functional import normalize
-from train import MAX_TOKENS, QUERY_PREFIX, dated_query, dated_text, read_lines
+from train import QUERY_PREFIX, dated_query, dated_text, read_lines
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
 
 INDEX_TOKENS = 512  # as in the application
@@ -28,8 +28,13 @@ def embed(folder, texts, device):
     out = np.zeros((len(texts), model.config.hidden_size), dtype=np.float32)
     with torch.inference_mode():
         for part in np.array_split(order, max(1, len(order) // 32)):
-            enc = tok([texts[i] for i in part], padding=True, truncation=True,
-                      max_length=INDEX_TOKENS, return_tensors="pt").to(device)
+            enc = tok(
+                [texts[i] for i in part],
+                padding=True,
+                truncation=True,
+                max_length=INDEX_TOKENS,
+                return_tensors="pt",
+            ).to(device)
             out[part] = normalize(model(**enc).last_hidden_state[:, 0], dim=-1).cpu().numpy()
     return out
 
@@ -44,16 +49,22 @@ def read_pairs(folder, queries, texts, device):
     with torch.inference_mode():
         for row, query in enumerate(queries):
             for part in np.array_split(order, max(1, len(order) // 128)):
-                enc = tok([query] * len(part), [texts[i] for i in part], padding=True,
-                          truncation="only_second", max_length=MAX_TOKENS,
-                          return_tensors="pt").to(device)
+                enc = tok(
+                    [query] * len(part),
+                    [texts[i] for i in part],
+                    padding=True,
+                    truncation="only_second",
+                    max_length=INDEX_TOKENS,
+                    return_tensors="pt",
+                ).to(device)
                 out[row, part] = model(**enc).logits[:, 0].float().cpu().numpy()
     return out
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--models", type=Path, required=True)
     ap.add_argument("--bi", required=True)
@@ -91,9 +102,10 @@ def main():
             asked_here = [queries[i] for i in mine]
             out[f"tuned_{name}"][mine] = read_pairs(model, asked_here, texts, device)
         print(f"fold {fold}: {len(mine)} questions", flush=True)
-    np.savez_compressed(args.out, **{
-        k: v.astype(np.float16) if v.dtype == np.float32 else v for k, v in out.items()
-    })
+    np.savez_compressed(
+        args.out,
+        **{k: v.astype(np.float16) if v.dtype == np.float32 else v for k, v in out.items()},
+    )
     print(f"written to {args.out}")
 
 
