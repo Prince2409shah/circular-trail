@@ -5,7 +5,7 @@ One entry per measured run. Numbers are copied from the run's own output.
 ## E001: Retrieval baseline (2026-12-25)
 
 - **Question:** do the date filter, parents' context and hybrid search each improve retrieval?
-- **Data:** `evaluation/datasets/retrieval_dev_v1.csv`, 100 questions. **Labels are unchecked drafts, so these numbers must not be quoted yet.**
+- **Data:** `evaluation/datasets/retrieval_dev_v1.csv`, 100 questions. The labels were drafts when this ran. Prince checked all 100 on 26 December and changed none, so the numbers stay the same. They are dev scores: name them as such.
 - **Setup:** 1,517 search units with context, 1,222 without; `BAAI/bge-small-en-v1.5`; BM25 k1 = 1.2, b = 0.75; RRF k = 60 over 50 candidates per list.
 - **Where:** Prince's laptop, CPU. About 2.5 minutes. Cost $0.
 - **Command:** `uv run python -m circulartrail.retrieval.cli eval`
@@ -21,6 +21,16 @@ One entry per measured run. Numbers are copied from the run's own output.
 - **Results not in force, top 10:** 62.6% without the filter, 0.0% with it.
 - **Conclusion:** keep hybrid + date + context. The gain over dense alone is not shown by this question set.
 - **Next:** check the labels, then run again. Baseline for query rewriting (Phase 3) and a reranker (Phase 5).
+- **First look at checked labels (26 December):** Prince checked D001 to D040 first and changed none (the other 60 followed the same day). These numbers are read from the saved per-question scores in `scores.json`; nothing was run again. All 40 ask about today's rules, so they say nothing about historical questions.
+
+| 40 checked questions | Right clause in top 10 | nDCG@10 | First result not in force |
+|---|---|---|---|
+| hybrid, no date filter | 26 of 40 | 0.358 | 77.5% |
+| hybrid + date | 34 of 40 | 0.616 | 0.0% |
+| hybrid + date + reranker + links (in the app) | 33 of 40 | 0.676 | 0.0% |
+
+- Date filter on these 40: nDCG@10 +0.258 (95% interval +0.197 to +0.317). "Right clause" means at least one of the labelled clauses.
+- **Caution:** the assistant wrote the questions and labels, and for most rows Prince saw its suggested answer before deciding. That is weaker than an independent check.
 
 ## E002: First answers with Gemini (2026-12-25)
 
@@ -159,7 +169,7 @@ The Brier score of the logistic regression is 0.104 (always saying 80%: 0.160; l
 ## E008: A ready-made reranker (2026-12-25)
 
 - **Question:** does a cross-encoder improve the order of the best 20 hits, and how should it work with links?
-- **Data:** `retrieval_dev_v1.csv` (100 questions) and `links_dev_v1.csv` (20). **All labels are drafts.**
+- **Data:** `retrieval_dev_v1.csv` (100 questions, checked by Prince on 26 December after this run, none changed) and `links_dev_v1.csv` (20, **still drafts**).
 - **Where:** Prince's laptop, CPU. Cost $0.
 - **Command:** `uv run python -m circulartrail.retrieval.cli eval`
 
@@ -218,3 +228,24 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **If 2% of real claims are wrong:** 61% of the app's warnings would be right, against 20% with the 5% limit.
 - **Conclusion:** use the smallest model with the strict limit, as a warning (ADR-023, ADR-024). The limit 0.5 was chosen on these same claims.
 - **Not measured:** Gemini as judge, and the effect on whole answers.
+
+## E010: Can the reranker's best score show that the rules have no answer? (2026-12-26)
+
+- **Question:** can we refuse before Gemini is asked, when no clause scores well? (roadmap: "abstention v2")
+- **Data:** `answer_dev_v1.csv`, 100 answerable and 25 unanswerable questions, **draft labels**.
+- **Where:** cloud container, PyTorch copies of the app's two models, no Gemini. Cost $0.
+- **Method:** the reranker reads the 20 best clauses in force. Signal: its best score.
+
+| Limit chosen so that this many answerable questions are lost | Unanswerable questions caught (of 25) |
+|---|---|
+| 0 | 5 |
+| 2 | 10 |
+| 5 | 13 |
+| 10 | 15 |
+
+- **ROC AUC:** 0.84 (95% interval 0.74 to 0.93), no better than the five signals of Phase 4 (0.85, E006).
+- **Why it fails:** "What fee can we charge a customer for a KYC update?" scores higher than many answerable questions. Clauses about KYC updates exist, but none names a fee. The score measures the topic, not the answer.
+- **Doubtful label:** U006 ("What limits apply to small accounts opened by an NBFC?") has the highest score of all. "Small account" is a term for banks, so it is labelled unanswerable. But paragraph 28 sets limits for simplified NBFC accounts, and a reader may mean those. The label needs a person's decision.
+- **Limits:** the limit was chosen on the same questions, so the table is a best case.
+- **Conclusion:** not used. Gemini with the quote check refused 24 of 25 (E002). Instead, a refusal now offers the three closest clauses, so a wrong refusal costs the reader less.
+- **Not measured:** the refusals of the current setup with reranker (next evaluation with Gemini).

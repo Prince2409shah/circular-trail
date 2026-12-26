@@ -87,6 +87,12 @@ def compare(reader: TrailReader, key: str, path: str, start: date, end: date) ->
         outcome = "removed"
     else:
         outcome = "unknown"
+        if new and before.status == "unknown":
+            # RBI's page keeps the newest text of an amended clause, not always the one before.
+            missing = (
+                f"the wording on {start} is not in our documents, only that it was changed later"
+            )
+            note = f"{missing}; {note}" if note else missing
     changes = after.changes if len(after.changes) >= len(before.changes) else before.changes
     because = tuple(c for c in changes if c.effective_on and start < c.effective_on <= end)
     return Comparison(before, after, outcome, edits, because, note)

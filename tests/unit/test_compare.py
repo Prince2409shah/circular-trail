@@ -1,5 +1,6 @@
 """Phase 4.3-4.4: trails and comparisons, on made-up trails without a database."""
 
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -77,6 +78,22 @@ def test_a_clause_without_a_match_is_not_called_new() -> None:
     """Saying "added" would claim that no such rule existed before."""
     result = c.compare(FakeReader(matched=False), "new", "5", D2020, D2026)
     assert result.outcome == "unknown" and "no matching clause" in result.note
+
+
+class FirstWordingLost(FakeReader):
+    """RBI's page shows only the text after the change."""
+
+    def trail(self, key: str, path: str, as_of: date) -> t.ClauseTrail:
+        trail = super().trail(key, path, as_of)
+        lost = as_of < CHANGED_ON
+        return replace(trail, status="unknown", version=None) if lost else trail
+
+
+def test_a_lost_wording_is_explained_and_never_guessed() -> None:
+    result = c.compare(FirstWordingLost(), "old", "3", D2020, D2024)
+    assert (result.outcome, result.edits) == ("unknown", ())
+    assert "the wording on 2020-01-01 is not in our documents" in result.note
+    assert result.because == (CHANGE,)
 
 
 def test_dates_in_the_wrong_order() -> None:

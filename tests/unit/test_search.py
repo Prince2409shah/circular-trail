@@ -166,6 +166,18 @@ def test_the_reranker_puts_the_hits_in_a_new_order() -> None:
     assert len(reranker.read) == 3  # it read all candidates in force, not only the best one
 
 
+def test_the_reranker_is_not_asked_about_nothing() -> None:
+    class NeedsText:
+        def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+            assert texts
+            return [0.0] * len(texts)
+
+    client = QdrantClient(":memory:")
+    build_index(client, "t", UNITS, FakeEmbedder())
+    search = Retriever(client, "t", FakeEmbedder(), NeedsText())
+    assert search.search("money", date(1990, 1, 1), rerank_for="money") == []
+
+
 def test_reranking_without_a_reranker_is_an_error() -> None:
     client = QdrantClient(":memory:")
     build_index(client, "t", UNITS, FakeEmbedder())

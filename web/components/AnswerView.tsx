@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Answer, Claim } from "@/lib/types";
 import { day, period, plain } from "@/lib/words";
-import { ClauseName, compareLink, ComparisonCard, TrailCard } from "./Clause";
+import { ClauseName, compareLink, ComparisonCard, HitCard, TrailCard } from "./Clause";
 
 const HEADLINE: Record<Answer["status"], string> = {
   answered: "",
@@ -73,6 +73,18 @@ export function AnswerView({ answer: a }: { answer: Answer }) {
             </details>
           )}
       {a.note && <p className="text-sm">{plain(a.note)}</p>}
+      {a.nearest.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-accent">
+            Show the closest clauses. They may be about something else.
+          </summary>
+          <div className="mt-3 space-y-4">
+            {a.nearest.map((h) => (
+              <HitCard key={h.instrument_key + h.path} hit={h} />
+            ))}
+          </div>
+        </details>
+      )}
       <p className="text-sm text-quiet">
         {a.removed > 0 &&
           `${a.removed} ${a.removed === 1 ? "sentence was" : "sentences were"} left out because the quote or a number did not match the clause. `}

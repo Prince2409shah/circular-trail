@@ -1,6 +1,6 @@
 {
  "settings": {
-  "questions_sha256": "3d1287fe276ab3763ff737641be5cd580207cb33b23c090b1948c6a55f5a1228",
+  "questions_sha256": "323c4ae6daa02d7e114d2f9e7bc99550ff530bec0f1417ac8c960b29d592e312",
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "bm25_k1": 1.2,
   "bm25_b": 0.75,

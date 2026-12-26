@@ -57,6 +57,7 @@ export type Answer = {
   removed: number;
   trails: Trail[];
   comparisons: Comparison[];
+  nearest: Hit[];
   seconds: number;
   tokens: number;
 };

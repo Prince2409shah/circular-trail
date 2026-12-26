@@ -155,6 +155,8 @@ class Retriever:
     def _rerank(self, query: str, hits: Sequence[Hit]) -> list[Hit]:
         if self._reranker is None:
             raise ValueError("this retriever was made without a reranker")
+        if not hits:  # no rule was in force that day, and models dislike an empty list
+            return []
         scores = self._reranker.scores(query, [h.context for h in hits])
         scored = [replace(h, score=s) for h, s in zip(hits, scores, strict=True)]
         return sorted(scored, key=lambda h: (-h.score, h.id))

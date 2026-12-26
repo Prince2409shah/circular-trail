@@ -3,6 +3,7 @@
 import json
 import re
 from collections.abc import Iterator
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -122,6 +123,12 @@ def test_without_the_language_model_the_search_still_answers() -> None:
     name, data = events(client(backend).post("/api/ask", json={"question": "abc"}).text)[-1]
     assert (name, data["message"]) == ("problem", "the limit is used up")
     assert len(data["hits"]) == 5  # type: ignore[arg-type]
+
+
+def test_only_a_refusal_shows_the_closest_clauses() -> None:
+    refused = replace(ANSWER, status="refused", claims=[], sources=[HIT] * 5)
+    assert len(schemas.AnswerOut.of(refused).nearest) == 3
+    assert schemas.AnswerOut.of(replace(ANSWER, sources=[HIT])).nearest == []
 
 
 def test_an_unexpected_error_does_not_leak_details() -> None:

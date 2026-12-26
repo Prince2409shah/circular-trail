@@ -1,5 +1,4 @@
-Questions: 100, checked by a person: 0.
-DRAFT labels: do not quote these numbers until every question is checked.
+Questions: 100, checked by a person: 100.
 
 | Setup | Recall@10 | MRR@10 | nDCG@10 | Not in force, top 10 | Not in force, 1st |
 |---|---|---|---|---|---|

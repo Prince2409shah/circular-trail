@@ -1,12 +1,12 @@
 # Project status
 
-Last updated: 2026-12-25.
+Last updated: 2026-12-26.
 
 ## Current phase
 
 Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. **Its gate is not closed:** an answer written by Gemini has not been tested through the page yet, and the P50 and P95 of the Gemini steps are not measured. Both wait for the next free daily limit.
 
-Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is written but not measured, better refusals are not started, and 0 of 236 labels are checked, so the gate is open.
+Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is written but not measured, better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
 Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
 
@@ -14,7 +14,7 @@ Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. I
 
 Phase 3 (cited answers) is complete in code and measured (E002). **Its gate is not closed:** the labels are unchecked drafts.
 
-The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) are also open.
+Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 December gave the same numbers. The gate of Phase 1 (two manual checks) is also open.
 
 ## Completed
 
@@ -52,7 +52,7 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 - The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.
 - The compare and history routes have no evaluation set. The history route cannot find clauses that were deleted.
 - What the reference patterns miss is not measured.
-- **Phase 2 gate:** 0 of 100 questions checked by a person. Until then every retrieval number is a draft.
+- **Phase 2 gate:** all 100 dev questions checked by Prince on 26 December, no label changed. For most rows they had the assistant's suggested answer in view, so this is weaker than an independent check. The confirming `eval` run with the checked file ran on 26 December: every score is the same as on 25 December. The locked test set and the 20 link questions are not checked.
 - 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
 - Clauses without their own footnote are dated from 2016, even if their parent was inserted later (5A came in October 2023, 5A(a) is stored from February 2016).
 - 63(9)(iv) of the 2025 Direction has no wording between 28 November and 28 December 2025.
@@ -67,4 +67,4 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-Prince checks the dev labels (`retrieval_dev_v1.csv` and `answer_dev_v1.csv`), starting with D041, D043, D045, D063, D066, D097 and D099. Then run `answering.cli eval` again (saved replies are reused). For Phase 5: finish the training questions once the free daily limit resets, then train on Colab.
+Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). Then run `answering.cli eval` again (saved replies are reused). For Phase 5: finish the training questions once the free daily limit resets, then train on Colab.

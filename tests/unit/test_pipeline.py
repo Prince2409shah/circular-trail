@@ -135,7 +135,7 @@ def test_terms_are_added_to_the_search_not_to_the_question(ask: Ask) -> None:
 
 def test_partial_when_the_model_reports_a_gap(ask: Ask) -> None:
     a = ask(ScriptedLLM(NO_TERMS, draft(GOOD, missing="the rule for trusts")))
-    assert (a.status, a.note) == ("partial", "the rule for trusts")
+    assert (a.status, a.note) == ("partial", "Not found in the rules: the rule for trusts")
 
 
 def test_partial_when_a_claim_was_removed(ask: Ask) -> None:
@@ -156,7 +156,11 @@ def test_second_attempt_reads_more_sources_with_new_terms(ask: Ask) -> None:
 
 def test_refuses_after_the_second_attempt(ask: Ask) -> None:
     a = ask(ScriptedLLM(NO_TERMS, NOTHING, NO_TERMS, draft(missing="the interest rate")))
-    assert (a.status, a.claims, a.note) == ("refused", [], "the interest rate")
+    assert (a.status, a.claims, a.note) == (
+        "refused",
+        [],
+        "Not found in the rules: the interest rate",
+    )
 
 
 def test_asks_for_a_date_without_calling_the_model(ask: Ask) -> None:

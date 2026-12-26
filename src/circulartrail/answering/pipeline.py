@@ -380,6 +380,8 @@ def _to_answer(s: State) -> Answer:
     claims = s.get("claims", [])
     dropped = s.get("dropped", [])
     missing = s["draft"].missing.strip() if "draft" in s else ""
+    if missing:
+        missing = f"Not found in the rules: {missing}"
     status: Status
     if s["route"] != "answer":
         shown = s.get("comparisons") or s.get("trails")

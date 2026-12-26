@@ -112,6 +112,9 @@ class HitOut(ClauseRef):
         return cls.model_validate(h, from_attributes=True)
 
 
+NEAREST = 3  # clauses shown under a refusal
+
+
 class AnswerOut(BaseModel):
     question: str
     status: str
@@ -122,6 +125,7 @@ class AnswerOut(BaseModel):
     removed: int  # claims that failed the checks
     trails: list[TrailOut]
     comparisons: list[ComparisonOut]
+    nearest: list[HitOut]  # only under a refusal: what the search found closest
     seconds: float
     tokens: int
 
@@ -137,6 +141,7 @@ class AnswerOut(BaseModel):
             removed=len(a.dropped),
             trails=[TrailOut.of(t) for t in a.trails],
             comparisons=[ComparisonOut.of(c) for c in a.comparisons],
+            nearest=[HitOut.of(h) for h in a.sources[:NEAREST]] if a.status == "refused" else [],
             seconds=round(sum(s.seconds for s in a.steps if not s.cached), 2),
             tokens=sum(s.input_tokens + s.output_tokens for s in a.steps),
         )
