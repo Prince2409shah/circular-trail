@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-3.5-flash-lite"
     llm_cache_dir: str = "data/llm_cache"  # git-ignored
 
+    # Web API. Only these names may appear in the address bar, see api/app.py.
+    api_hosts: list[str] = ["localhost", "127.0.0.1"]
+    api_questions_per_minute: int = Field(default=10, ge=1)
+
     @property
     def database_url(self) -> str:
         """SQLAlchemy URL using the psycopg 3 driver."""

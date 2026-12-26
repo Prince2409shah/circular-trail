@@ -12,6 +12,7 @@ Each node reads the shared state and returns only the fields it changes.
 
 import operator
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Annotated, Any, Literal, TypedDict
@@ -146,8 +147,25 @@ class Pipeline:
 
     def ask(self, question: str, today: date, as_of: date | None = None) -> Answer:
         """as_of=None reads the date from the question. LLMError means the model is unusable."""
+        for step in self.stream(question, today, as_of):
+            if isinstance(step, Answer):
+                return step
+        raise AssertionError("unreachable: the last item is always the answer")
+
+    def stream(
+        self, question: str, today: date, as_of: date | None = None
+    ) -> Iterator[str | Answer]:
+        """Like ask, but yields the name of every finished step first, then the answer."""
         start: State = {"question": question, "today": today, "as_of": as_of, "attempt": 1}
-        answer = _to_answer(self._graph.invoke(start))
+        state: Any = start
+        for mode, chunk in self._graph.stream(start, stream_mode=["updates", "values"]):
+            if mode == "values":
+                state = chunk
+            else:
+                yield from chunk
+        yield self._with_trails(_to_answer(state))
+
+    def _with_trails(self, answer: Answer) -> Answer:
         if self._links is None or answer.as_of is None or not answer.claims:
             return answer
         cited = dict.fromkeys((c.instrument_key, c.path) for c in answer.claims)

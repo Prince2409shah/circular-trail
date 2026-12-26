@@ -6,14 +6,14 @@ uv run python -m circulartrail.answering.cli eval --setup no-date   # an ordinar
 """
 
 import argparse
-import json
 import sys
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 
 from qdrant_client import QdrantClient
 
 from circulartrail.answering.pipeline import Answer, Links, Options, Pipeline
+from circulartrail.api import traces
 from circulartrail.classify.intent import IntentClassifier, read_examples
 from circulartrail.config import Settings, get_settings
 from circulartrail.evaluation.answers import load_set, report, run, save, unchecked
@@ -43,11 +43,23 @@ LOG = Path("data/query_log.jsonl")  # git-ignored: questions can be private
 EVAL_PAUSE = 6.5  # seconds between calls, to stay under a free tier's calls per minute
 
 
-def make_pipeline(settings: Settings, root: Path, options: Options, pause: float = 0.0) -> Pipeline:
-    client = QdrantClient(url=settings.qdrant_url, timeout=60)
-    embedder = FastEmbedder(settings.embedding_model, settings.embedding_cache_dir)
-    reranker = FastReranker(settings.rerank_model, settings.embedding_cache_dir)
-    retriever = Retriever(client, collection_name(settings, True), embedder, reranker)
+def make_retriever(settings: Settings) -> Retriever:
+    return Retriever(
+        QdrantClient(url=settings.qdrant_url, timeout=60),
+        collection_name(settings, True),
+        FastEmbedder(settings.embedding_model, settings.embedding_cache_dir),
+        FastReranker(settings.rerank_model, settings.embedding_cache_dir),
+    )
+
+
+def make_pipeline(
+    settings: Settings,
+    root: Path,
+    options: Options,
+    pause: float = 0.0,
+    retriever: Retriever | None = None,
+) -> Pipeline:
+    retriever = retriever or make_retriever(settings)
     links = Links(
         trail.TrailReader(make_session_factory(make_engine(settings))),
         IntentClassifier(read_examples(root / INTENT_EXAMPLES)),
@@ -97,25 +109,11 @@ def _changes(t: trail.ClauseTrail) -> str:
     return "; ".join(said)
 
 
-def log(a: Answer, path: Path) -> None:
-    """One line per question: what it cost and how long each step took."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    row = {
-        "at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "question": a.question,
-        "as_of": str(a.as_of),
-        "status": a.status,
-        "steps": [vars(s) for s in a.steps],
-    }
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
 def _ask(settings: Settings, args: argparse.Namespace) -> int:
     answer = make_pipeline(settings, args.root, Options()).ask(
         args.question, date.today(), args.as_of
     )
-    log(answer, args.root / LOG)
+    traces.write(args.root / LOG, answer)
     print(show(answer))
     return 0
 

@@ -153,7 +153,7 @@ class GeminiLLM:
                 if wait is not None and wait > MAX_WAIT:
                     raise LLMError(
                         f"the limit of {self._model} is used up; Google says to try again in "
-                        f"{_in_words(wait)}: {e}"
+                        f"{_in_words(wait)}"
                     ) from e
                 if attempt == self._attempts:
                     raise

@@ -4,6 +4,8 @@ Last updated: 2026-12-25.
 
 ## Current phase
 
+Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. **Its gate is not closed:** an answer written by Gemini has not been tested through the page yet, and the P50 and P95 of the Gemini steps are not measured. Both wait for the next free daily limit.
+
 Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is written but not measured, better refusals are not started, and 0 of 236 labels are checked, so the gate is open.
 
 Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
@@ -26,8 +28,11 @@ The gates of Phase 2 (100 questions to check) and Phase 1 (two manual checks) ar
 
 - Phase 6 so far: 236 draft-labelled claims, three local entailment models compared, warnings in the app (ADR-023, ADR-024), a Gemini judge that is not switched on.
 
+- Phase 7: a FastAPI server with server-sent events, request and model-call limits, local traces (ADR-026), and a Next.js page sent by the same server (ADR-025).
+
 ## Actually tested
 
+- Phase 7: on the Windows laptop (2026-12-25), mypy, 375 unit and 48 integration tests passed.
 - Phase 6 so far: On the Windows laptop (25 Dec 2026): mypy clean, 360 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments.
 - Phase 5 so far: on the Windows laptop (2026-12-25), mypy, 340 unit and 45 integration tests passed. Search with the reranker is measured in E008.
 - Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).

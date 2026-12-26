@@ -295,7 +295,10 @@ class DoubtsEverything:
 def test_a_doubted_claim_is_shown_with_the_reason(retriever: Retriever) -> None:
     reader = DoubtsEverything()
     llm = ScriptedLLM(NO_TERMS, draft(GOOD, INVENTED))
-    a = Pipeline(llm, retriever, verifier=reader).ask(QUESTION, TODAY)
+    steps = list(Pipeline(llm, retriever, verifier=reader).stream(QUESTION, TODAY))
+    assert steps[:-1] == ["understand", "retrieve", "write", "check", "verify"]
+    a = steps[-1]
+    assert isinstance(a, Answer)
     assert reader.asked == [Item(NEW, NEW, GOOD.text)]  # the invented claim was already removed
     assert [c.doubt for c in a.claims] == ["the clause says more"]
     assert a.steps[-1].name == "verify"

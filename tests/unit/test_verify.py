@@ -9,6 +9,7 @@ import pytest
 
 from circulartrail.evaluation.claims import (
     LabelledClaim,
+    auc_interval,
     count,
     cross_validate,
     kappa,
@@ -187,3 +188,11 @@ def test_report_from_saved_scores_with_and_without_a_judge() -> None:
     assert any(x.startswith("| in the app") and "| 1.00 | 1.00 | 0.0% |" in x for x in lines)
     assert any(x.startswith("| judge |") and "| 0.00 | n/a | 0.0% |" in x for x in lines)
     assert any("kappa 0.00" in x for x in lines)
+
+
+def test_auc_compares_every_wrong_claim_with_every_right_one() -> None:
+    wrong, topics = [True, True, False, False] * 5, [f"t{i // 4}" for i in range(20)]
+    # Of each four pairs: two won, one tied, one lost.
+    auc, low, high = auc_interval(wrong, [0.9, 0.2, 0.2, 0.3] * 5, topics)
+    assert auc == pytest.approx(0.625)
+    assert low == pytest.approx(0.625) and high == pytest.approx(0.625)  # all topics are alike

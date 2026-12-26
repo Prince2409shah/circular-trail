@@ -33,6 +33,18 @@ The first run downloads the embedding model (about 70 MB) and the reranker (abou
 `models/`, and the first answer downloads the claim checker (about 90 MB). They run on the CPU and
 cost nothing.
 
+## Web page
+
+Needs [Node.js](https://nodejs.org) 22 or newer, only to build the page.
+
+```powershell
+cd web; npm install; npm run build; cd ..   # once, and after a change in web/
+uv run python -m circulartrail.api          # then open http://localhost:8000
+```
+
+The interactive list of all endpoints is on `http://localhost:8000/docs`. The server listens on
+this computer only and has no login, so do not open it to a network.
+
 ## Language model
 
 Put a free Gemini key into `.env` as `CT_GEMINI_API_KEY`, from a Google project **without billing**.

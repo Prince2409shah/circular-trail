@@ -9,10 +9,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from random import Random
 
 import numpy as np
-from sklearn.metrics import cohen_kappa_score, roc_auc_score
+from sklearn.metrics import cohen_kappa_score
 from sklearn.model_selection import StratifiedGroupKFold
 
 FOLDS = 5
@@ -113,19 +112,22 @@ def auc_interval(
 
     0.5 is guessing. Whole topics are drawn, because claims about one clause are alike.
     """
-    members: dict[str, list[int]] = {}
-    for i, t in enumerate(topics):
-        members.setdefault(t, []).append(i)
-    names, rng = sorted(members), Random(0)
+    truth, d = np.array(wrong), np.array(doubt)
+    names = sorted(set(topics))
+    topic = np.array([names.index(t) for t in topics])
+    # 1 where the wrong claim looks more doubtful than the right one, 0.5 for a tie.
+    a, b = d[truth][:, None], d[~truth][None, :]
+    wins = (a > b) + 0.5 * (a == b)
+    rng = np.random.default_rng(0)
     values: list[float] = []
     while len(values) < ROUNDS:
-        drawn = [i for t in rng.choices(names, k=len(names)) for i in members[t]]
-        truth = [wrong[i] for i in drawn]
-        if len(set(truth)) == 2:
-            values.append(float(roc_auc_score(truth, [doubt[i] for i in drawn])))
-    values.sort()
-    low, high = values[int(0.025 * ROUNDS)], values[int(0.975 * ROUNDS) - 1]
-    return float(roc_auc_score(wrong, doubt)), low, high
+        # How often each topic was drawn is the weight of its claims.
+        drawn = np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))
+        w, r = drawn[topic[truth]], drawn[topic[~truth]]
+        if w.sum() and r.sum():
+            values.append(float(w @ wins @ r / (w.sum() * r.sum())))
+    low, high = np.quantile(values, [0.025, 0.975])
+    return float(wins.mean()), float(low), float(high)
 
 
 def kappa(a: Sequence[bool], b: Sequence[bool]) -> float:

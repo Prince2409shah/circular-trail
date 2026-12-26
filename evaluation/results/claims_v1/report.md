@@ -5,22 +5,22 @@ DRAFT labels: do not quote these numbers until every claim is checked.
 | Checker | AUC (95%) | Wrong claims found | Precision | Right claims flagged | Time |
 |---|---|---|---|---|---|
 | rules only (Phase 3) |  | 0.00 | n/a | 0.0% | 0 ms |
-| missing words | 0.57 (0.48 to 0.66) | 0.00 | 0.00 | 4.6% | 0 ms |
+| missing words | 0.57 (0.49 to 0.66) | 0.00 | 0.00 | 4.6% | 0 ms |
 | NLI xsmall, quote | 0.63 (0.51 to 0.74) | 0.25 | 0.75 | 4.6% | 372 ms |
 | NLI xsmall, quote, contradiction | 0.90 (0.84 to 0.94) | 0.64 | 0.86 | 5.9% | 372 ms |
-| NLI xsmall, clause | 0.67 (0.55 to 0.79) | 0.24 | 0.71 | 5.3% | 455 ms |
+| NLI xsmall, clause | 0.67 (0.54 to 0.78) | 0.24 | 0.71 | 5.3% | 455 ms |
 | NLI xsmall, clause, contradiction | 0.91 (0.87 to 0.95) | 0.64 | 0.87 | 5.3% | 455 ms |
-| NLI xsmall, context | 0.88 (0.82 to 0.93) | 0.54 | 0.83 | 5.9% | 705 ms |
+| NLI xsmall, context | 0.88 (0.83 to 0.93) | 0.54 | 0.83 | 5.9% | 705 ms |
 | NLI xsmall, context, contradiction | 0.90 (0.87 to 0.94) | 0.62 | 0.88 | 4.6% | 705 ms |
 | NLI small, quote | 0.59 (0.48 to 0.69) | 0.07 | 0.46 | 4.6% | 313 ms |
-| NLI small, quote, contradiction | 0.81 (0.75 to 0.86) | 0.48 | 0.85 | 4.6% | 313 ms |
+| NLI small, quote, contradiction | 0.81 (0.74 to 0.86) | 0.48 | 0.85 | 4.6% | 313 ms |
 | NLI small, clause | 0.60 (0.48 to 0.71) | 0.05 | 0.44 | 3.3% | 428 ms |
 | NLI small, clause, contradiction | 0.80 (0.75 to 0.85) | 0.45 | 0.84 | 4.6% | 428 ms |
 | NLI small, context | 0.84 (0.78 to 0.89) | 0.37 | 0.78 | 5.9% | 524 ms |
-| NLI small, context, contradiction | 0.83 (0.77 to 0.88) | 0.54 | 0.87 | 4.6% | 524 ms |
-| NLI base, quote | 0.66 (0.55 to 0.75) | 0.18 | 0.62 | 5.9% | 658 ms |
-| NLI base, quote, contradiction | 0.88 (0.82 to 0.94) | 0.71 | 0.87 | 5.9% | 658 ms |
-| NLI base, clause | 0.68 (0.57 to 0.79) | 0.24 | 0.69 | 5.9% | 813 ms |
+| NLI small, context, contradiction | 0.83 (0.78 to 0.88) | 0.54 | 0.87 | 4.6% | 524 ms |
+| NLI base, quote | 0.66 (0.55 to 0.76) | 0.18 | 0.62 | 5.9% | 658 ms |
+| NLI base, quote, contradiction | 0.88 (0.83 to 0.94) | 0.71 | 0.87 | 5.9% | 658 ms |
+| NLI base, clause | 0.68 (0.57 to 0.78) | 0.24 | 0.69 | 5.9% | 813 ms |
 | NLI base, clause, contradiction | 0.90 (0.85 to 0.94) | 0.75 | 0.88 | 5.9% | 813 ms |
 | NLI base, context | 0.90 (0.86 to 0.94) | 0.68 | 0.89 | 4.6% | 1126 ms |
 | NLI base, context, contradiction | 0.91 (0.87 to 0.95) | 0.75 | 0.88 | 5.9% | 1126 ms |

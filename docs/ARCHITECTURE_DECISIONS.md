@@ -221,3 +221,21 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Alternatives:** removing them (at 2% wrong claims, about four of ten removed claims would be right); a lower limit (finds more, but four of five warnings would be wrong); no check.
 - **Trade-offs:** the user has to read the clause for a doubtful claim. An error without a warning looks safe.
 - **Interview answer:** "A certain check may delete. An uncertain one may only warn."
+
+## ADR-025: One Python server sends the API and a prebuilt web page
+
+- **Status:** accepted (2026-12-25).
+- **Decision:** FastAPI serves the API. Next.js builds plain files (`output: "export"`) and the same server sends them. While an answer is made, only the finished *steps* are streamed (server-sent events). The answer comes at the end, in one piece.
+- **Why:** claims are checked after they are written. A sentence that is streamed word by word is on the screen before the check can remove it. One server needs little memory, and no CORS rules, because page and API share one address.
+- **Alternatives:** a second Node server (more memory, a second thing to start); WebSockets (two-way, which we do not need); streaming the words (unchecked text); Streamlit (faster to build, less control).
+- **Trade-offs:** the user waits longer for the first sentence. No server-side rendering. The roadmap named shadcn/ui; plain Tailwind was enough for three pages.
+- **Interview answer:** "I stream progress and not text, because in a compliance tool nothing unchecked should ever be visible."
+
+## ADR-026: Traces in a local file, no tracing service
+
+- **Status:** accepted (2026-12-25). Replaces the roadmap idea of Langfuse.
+- **Decision:** every question adds one JSON line with the time, tokens and cost of each step to `data/query_log.jsonl` (git-ignored). The quality page shows P50 and P95 from it.
+- **Why:** questions can hold sensitive details and stay on the machine. There is one user and one process.
+- **Alternatives:** Langfuse in the cloud (questions leave the machine, one more account); Langfuse on the laptop (several more containers for a laptop short of memory); OpenTelemetry (made for many services).
+- **Trade-offs:** no search or charts over traces, and the file grows without a limit.
+- **Interview answer:** "I log the same fields a tracing tool would, so changing later means writing one function again."
