@@ -318,3 +318,44 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Read the times with care:** 160 of 161 search-term times come from replies saved on 25 December, a slow day. The writing times are from 27 December. So the 43.7 s mix two days. One question through the API on 26 December took 168 s, 160 s of it in two Gemini calls.
 - **Conclusion:** better ranking (E008) did not give more right answers here. The reranker stays: it helps the search and does no clear harm to the answers. It costs time for each question (about 0.8 s when measured alone in Phase 5).
 - **Not measured:** how much the results move when the same run is repeated, the 20 link questions, and the reranker's effect without the warnings.
+
+## E013: Fine-tuned search models against ready-made ones (2026-12-27)
+
+- **Question:** does training on our own documents improve the embedding model or the reranker? And can a reranker learn dates, so that no date filter is needed?
+- **Training:** 2,646 questions written by Gemini, 15 models (5 topic folds, 3 kinds), trained by Prince on a free Google Colab GPU. Cost $0. Each question is scored by the model that never saw its topic.
+- **Data:** `retrieval_dev_v1.csv` (100 questions, checked by Prince) and `links_dev_v1.csv` (20, **draft labels**).
+- **Command:** `uv run python experiments/fine_tuning/evaluate.py scores.npz`, run in the cloud workspace. Files: `evaluation/results/fine_tuning_v1`.
+- **Check:** the ready-made setups give the same numbers as on the laptop (0.738 and 0.751 for the setup in the app).
+
+| nDCG@10 | 100 general questions | 20 link questions (draft) |
+|---|---|---|
+| Search, ready-made models, no reranker | 0.700 | 0.611 |
+| Search, tuned embeddings, no reranker | 0.712 | 0.653 |
+| **Search, ready-made reranker (in the app)** | **0.738** | **0.751** |
+| Search, tuned reranker | 0.720 | 0.870 |
+| Both tuned | 0.716 | 0.869 |
+
+| Comparison | General (95% interval) | Links (95% interval) |
+|---|---|---|
+| Tuned embeddings alone | +0.025 (-0.036 to +0.086), not clear | +0.105 (+0.021 to +0.195) |
+| Tuned embeddings inside the search | +0.012 (-0.027 to +0.054), not clear | +0.042 (-0.043 to +0.135), not clear |
+| Tuned reranker against ready-made | -0.018 (-0.051 to +0.016), not clear | +0.119 (+0.039 to +0.219) |
+| Both tuned against ready-made reranker | -0.021 (-0.059 to +0.017), not clear | +0.118 (+0.039 to +0.217) |
+
+- **All 120 questions together:** tuned against ready-made reranker +0.005 (-0.028 to +0.037). 25 better, 17 worse.
+- **Where the tuned reranker loses:** the 20 questions of the type "changed" drop from 0.862 to 0.758 (5 worse, 0 better). A right clause is found in the top 10 more often (91 instead of 89 of 100), but it stands on place 1 less often (MRR 0.686 instead of 0.720).
+- **Where it wins:** 9 of 20 link questions are better, none worse. That set is small, its labels are unchecked, and it was written from the links.
+
+**Can a model learn dates?** Search without the date filter, 100 general questions:
+
+| Setup | nDCG@10 | First hit was not in force |
+|---|---|---|
+| No date filter | 0.486 | 62% |
+| Ready-made reranker reads the dates as text | 0.533 | 52% |
+| Reranker trained on dates | 0.690 | **13%** |
+| Date filter in the database, no reranker | 0.700 | **0%** |
+
+- The trained model did learn a lot about dates (+0.205, +0.147 to +0.265). But for 13 of 100 questions its first hit is a rule that did not apply. For a compliance tool that is too many, and the filter costs nothing.
+- **Conclusion:** the app keeps the ready-made models and the date filter (ADR-027). On the checked questions, fine-tuning shows no gain.
+- **Possible reasons, not tested:** generated questions are cleaner than ours; two epochs and one learning rate were tried, nothing was tuned; 100 questions cannot show a small gain.
+- **Limits:** many comparisons on the same dev questions, so a single interval above zero is weak evidence. The effect on answers was not measured. No final model was trained on all topics, and none was exported.

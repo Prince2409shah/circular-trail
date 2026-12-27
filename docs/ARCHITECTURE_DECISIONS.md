@@ -240,3 +240,13 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Alternatives:** Langfuse in the cloud (questions leave the machine, one more account); Langfuse on the laptop (several more containers for a laptop short of memory); OpenTelemetry (made for many services).
 - **Trade-offs:** no search or charts over traces, and the file grows without a limit.
 - **Interview answer:** "I log the same fields a tracing tool would, so changing later means writing one function again."
+
+## ADR-027: Keep the ready-made search models
+
+- **Status:** accepted (2026-12-27), from E013.
+- **Decision:** the fine-tuned embedding model and reranker are not used. The date filter stays a hard rule in the database.
+- **Why:** on the 100 checked questions the tuned reranker is not better (-0.018, interval -0.051 to +0.016). Using it would mean one more training run on all topics, an export, a place to store it, and our own model to look after.
+- **Alternatives:** the tuned reranker (clearly better on 20 link questions with draft labels); a reranker that reads dates instead of a filter (13% outdated first hits against 0%).
+- **Trade-offs:** we give up a likely gain on questions that need cross-references.
+- **To reverse this:** more checked link questions that confirm the gain, then train once on all topics (`--fold -2`) and export to ONNX.
+- **Interview answer:** "I fine-tuned 15 models with topic-held-out folds, and the ready-made reranker was as good on my checked questions. So I shipped the simpler one."

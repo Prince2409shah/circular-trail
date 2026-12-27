@@ -1,4 +1,4 @@
-"""Compare ready-made and fine-tuned search models on held-out topics (E008 to E010).
+"""Compare ready-made and fine-tuned search models on held-out topics (E013).
 
     uv run python experiments/fine_tuning/evaluate.py scores.npz
 
@@ -77,7 +77,7 @@ def reorder(hits: Sequence[Hit], scores: Sequence[float]) -> list[Hit]:
 
 
 def report(results: dict[str, list[Score]]) -> str:
-    lines = ["DRAFT labels: do not quote these numbers until every question is checked."]
+    lines = ["Labels: 100 general questions checked by a person; the 20 link questions are DRAFTS."]
     for letter, name in SETS.items():
         lines += [
             "",

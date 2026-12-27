@@ -8,7 +8,7 @@ Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The 
 
 Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 80 of 100 dev answers are right, as before, and the only warning was a false alarm (E012, draft labels). Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
-Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are finished (2,646 for 882 of 966 clauses), and the files for Colab are in `data/colab` (git-ignored). **No model has been fine-tuned yet**, so the gate is open.
+Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. Fifteen models were trained on Colab on 27 December and compared with the ready-made ones on held-out topics (E013). On the 100 checked questions they are not better, so the app keeps the ready-made models (ADR-027). **The comparison that the gate asks for is done.** Still open: the 20 link questions have draft labels.
 
 Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
 
@@ -45,7 +45,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Not done / known gaps
 
-- **Phase 5 gate:** no pretrained against fine-tuned comparison yet. The notebook has not run on Colab.
+- Phase 5: the tuned reranker is better on the 20 link questions (+0.119), but those labels are drafts and the set is small (E013). No tuned model was exported.
 - **Phase 3 gate:** 0 of 275 answer labels checked by a person.
 - About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones, and on 125 dev questions its only warning was a false alarm (E012).
 - **Incomplete answers are the largest group of mistakes:** 8 of the 16 wrong or incomplete dev answers leave out something the rule asks for (the assistant's reading, E012). No check looks for missing facts.
@@ -70,5 +70,4 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-1. Prince trains the models on Colab with the two files in `data/colab` and sends back `scores.npz`. Then `experiments/fine_tuning/evaluate.py` turns the scores into metrics.
-2. Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). D041, D043, D045, D066, D067 and U006 first: the assistant thinks these labels may be too strict or wrong. He also checks `claims_dev_v1.csv`. Then run `answering.cli eval` and `verify.cli report` again (saved replies are reused).
+1. Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). D041, D043, D045, D066, D067 and U006 first: the assistant thinks these labels may be too strict or wrong. He also checks `claims_dev_v1.csv`. Then run `answering.cli eval` and `verify.cli report` again (saved replies are reused).
