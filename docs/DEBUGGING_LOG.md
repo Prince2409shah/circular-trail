@@ -40,3 +40,10 @@ Real problems only: symptom, root cause, fix, lesson.
 - **Way around it:** a small loop around the command. After a 503 it waited one minute and started again, and every finished reply came from the saved ones. On any other error, such as the daily limit, it stopped.
 - **Not changed:** the loop is not part of the program.
 - **Lesson:** save each result as it arrives. Then starting again costs nothing.
+
+## 2026-12-27: The page says "No change is recorded" for a rule that changed (open)
+
+- **Symptom:** for clause 5(1)(iv)(a) of the 2025 Direction (beneficial owner, 10%), the page shows no change. The limit was 25% until 28 April 2023.
+- **Found by:** Prince's first question on the page with a real Gemini answer. The answer itself was right.
+- **Cause:** the clause has no link to its 2016 counterpart, 3(a)(iv)(a)(1). `trail.describe` warns about this case, but `TrailOut` in `api/schemas.py` does not pass `has_predecessor` on, so the page cannot warn.
+- **Not fixed yet.** Smallest fix: pass the flag on and show the warning. The missing link is a separate problem.
