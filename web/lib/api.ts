@@ -9,6 +9,7 @@ export type Handlers = {
 
 /** What the server said went wrong, in words that can be shown. */
 async function reason(reply: Response): Promise<string> {
+  if (reply.status === 401) location.assign("/login"); // the session has ended
   try {
     const { detail } = await reply.json();
     if (typeof detail === "string") return detail;

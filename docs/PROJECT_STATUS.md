@@ -4,7 +4,7 @@ Last updated: 2026-12-27.
 
 ## Current phase
 
-Phase 8 (final evaluation, demo, hosting) is in progress on branch `phase8-final`. Prince checked all 150 test labels on 27 December, and the final run was made the same day. **Answers:** 92 of 110 right (83.6%, 95% Wilson interval 75.6% to 89.4%), and 39 of 40 unanswerable questions refused (97.5%, 87.1% to 99.6%). No answer had an outdated fact or cited a clause that was not in force. **Search:** nDCG@10 0.769 with the app's setup; the date filter adds 0.225. The comparison without dates stopped at Gemini's daily limit after 42 of 150 questions, so it has no result yet. Nothing was changed after the results were seen. Hosting is not decided (ADR-028).
+Phase 8 (final evaluation, demo, hosting) is in progress on branch `phase8-final`. Prince checked all 150 test labels on 27 December, and the final run was made the same day. **Answers:** 92 of 110 right (83.6%, 95% Wilson interval 75.6% to 89.4%), and 39 of 40 unanswerable questions refused (97.5%, 87.1% to 99.6%). No answer had an outdated fact or cited a clause that was not in force. **Search:** nDCG@10 0.769 with the app's setup; the date filter adds 0.225. The comparison without dates stopped at Gemini's daily limit after 42 of 150 questions, so it has no result yet. Nothing was changed after the results were seen. Prince wants the site online behind a login, for Prince only. The login (ADR-029) and the server package are built and tested on branch `phase8-online`. No server exists yet (ADR-028, `docs/DEPLOYMENT.md`).
 
 Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). On 27 December Prince asked a question on the page and got a real Gemini answer (right, with the right clause). **This closes its gate.** The test showed that the page hid when a clause's history may be incomplete. The page now warns; the missing link behind it is still open (see known gaps). The new page files load without missing parts.
 
@@ -34,6 +34,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Actually tested
 
+- Login and server package, 27 December, in a cloud workspace: the image builds, `deploy/setup.sh` ran to the end without the search index, and through Caddy login, logout, the limit on guessing and live progress worked in a browser. Not tested: the search index and a real answer inside the container, an ARM server, a public certificate.
 - Phase 8, 27 December, on the laptop: ruff on the changed files, mypy, 381 unit and 48 integration tests passed. Search test on 110 and answer test on 150 checked questions (`evaluation/results/retrieval_test_v1`, `answer_test_v1/full`).
 - Phase 7: on the Windows laptop (2026-12-25), mypy, 375 unit and 48 integration tests passed.
 - Phase 6 so far: On the Windows laptop (25 Dec 2026): mypy clean, 360 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments.
@@ -79,4 +80,4 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 1. Decide what to do about the missing link between 5(1)(iv)(a) of 2025 and 3(a)(iv)(a)(1) of 2016 (known gaps). The page already warns.
 2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1) and the 20 link questions of `links_dev_v1.csv`. Then run `verify.cli report` again (saved replies are reused).
 3. After 13:30 on 28 December: finish the comparison without dates with `answering.cli eval --set test --setup no-date` (saved replies are reused). Then commit its results.
-4. Write up the final results in `README.md` and `docs/EXPERIMENT_LOG.md`.
+4. Prince creates the Oracle account. Then follow `docs/DEPLOYMENT.md` and check a real answer on the server.

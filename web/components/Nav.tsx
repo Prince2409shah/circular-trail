@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { get } from "@/lib/api";
 
 const PAGES = [
   { href: "/", name: "Ask" },
@@ -11,6 +13,10 @@ const PAGES = [
 
 export function Nav() {
   const here = usePathname().replace(/\/?$/, "/");
+  const [login, setLogin] = useState(false);
+  useEffect(() => {
+    get<{ login: boolean }>("/api/session").then((s) => setLogin(s.login), () => {});
+  }, []);
   return (
     <header className="border-b border-line bg-sheet">
       <div className="mx-auto flex max-w-4xl flex-wrap items-baseline gap-x-6 gap-y-1 px-4 py-3">
@@ -27,6 +33,11 @@ export function Nav() {
             </Link>
           ))}
         </nav>
+        {login && (
+          <form method="post" action="/logout" className="ml-auto">
+            <button className="cursor-pointer py-1 text-quiet hover:text-ink">Log out</button>
+          </form>
+        )}
       </div>
     </header>
   );

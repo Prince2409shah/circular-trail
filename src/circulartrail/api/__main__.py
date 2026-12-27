@@ -7,9 +7,11 @@ import uvicorn
 
 from circulartrail.api.app import create_app
 from circulartrail.api.limits import RateLimiter
+from circulartrail.api.login import Sessions
 from circulartrail.api.service import Service
 from circulartrail.config import get_settings
 
+THIS_COMPUTER = {"localhost", "127.0.0.1", "::1"}
 WEB = Path("web/out")  # made by "npm run build" in web/
 
 
@@ -22,6 +24,13 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8000)
     args = ap.parse_args()
     settings = get_settings()
+    password = settings.api_password_hash
+    # Another name in api_hosts means that a tunnel or a proxy brings visitors from outside.
+    if not password and not {args.host, *settings.api_hosts} <= THIS_COMPUTER:
+        raise SystemExit(
+            "Without a login this server only works for this computer. "
+            "Make a password with: python -m circulartrail.api.login"
+        )
     web = args.root / WEB
     if not web.is_dir():
         print(f"No web page in {WEB}: run 'npm install' and 'npm run build' in web/ first.")
@@ -30,6 +39,8 @@ def main() -> None:
         RateLimiter(settings.api_questions_per_minute, 60.0),
         settings.api_hosts,
         web,
+        Sessions(password.get_secret_value()) if password else None,
+        settings.api_https,
     )
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
 

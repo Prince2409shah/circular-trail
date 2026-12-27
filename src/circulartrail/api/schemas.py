@@ -165,6 +165,10 @@ class ReportOut(BaseModel):
     markdown: str
 
 
+class SessionOut(BaseModel):
+    login: bool  # the server has a login, so there is something to log out of
+
+
 class HealthOut(BaseModel):
     ok: bool
     database: bool

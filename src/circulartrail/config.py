@@ -47,6 +47,10 @@ class Settings(BaseSettings):
     # Web API. Only these names may appear in the address bar, see api/app.py.
     api_hosts: list[str] = ["localhost", "127.0.0.1"]
     api_questions_per_minute: int = Field(default=10, ge=1)
+    # Login, see api/login.py. Without a hash there is no login, and the server then refuses to
+    # listen to anything but this computer.
+    api_password_hash: SecretStr | None = None
+    api_https: bool = False  # true behind HTTPS: the browser then never sends the cookie without it
 
     @property
     def database_url(self) -> str:

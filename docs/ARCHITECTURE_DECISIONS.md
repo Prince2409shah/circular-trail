@@ -251,17 +251,31 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **To reverse this:** more checked link questions that confirm the gain, then train once on all topics (`--fold -2`) and export to ONNX.
 - **Interview answer:** "I fine-tuned 15 models with topic-held-out folds, and the ready-made reranker was as good on my checked questions. So I shipped the simpler one."
 
-## ADR-028: Where to run the app (proposed, 2026-12-27, waits for Prince)
+## ADR-028: Where to run the app
+
+- **Status:** option C chosen by Prince (27 December 2026), with a login so that only Prince can use it. The package is built and tested in a cloud workspace; ⏳ no server exists yet.
 
 **Needs:** PostgreSQL, Qdrant, about 250 MB of local models on the CPU, a secret Gemini key and server-sent events for live progress. There is no login in the app. Anyone who can open it can use up the free daily limit of Gemini.
 
 | Option | Cost | For it | Against it |
 |---|---|---|---|
-| **A. Laptop only, plus a recorded demo** (recommended) | $0 | Nothing to secure. The video always works | No live link to send |
+| A. Laptop only, plus a recorded demo (first suggestion) | $0 | Nothing to secure. The video always works | No live link to send |
 | B. Laptop plus a Cloudflare quick tunnel during a meeting | $0 | `--allowed-mail` lets in only named email addresses, with a one-time PIN | Quick tunnels do not support server-sent events, so the page must first get a mode without live progress. The laptop must be on |
-| C. Oracle Always Free server | $0, but needs a cloud account | Always online. 2 ARM cores and 12 GB of memory should be enough | Our stack is not tested on ARM. Oracle may take back idle servers. We must add a password and HTTPS, and keep the server updated |
+| **C. Oracle Always Free server** (chosen) | $0, but needs a cloud account | Always online. 2 ARM cores and 12 GB of memory should be enough | Our stack has not run on ARM yet, but every library and image has an ARM build. Oracle may take back idle servers. Sign-up needs a phone number and a credit card. The server must be kept updated |
+| E. Laptop plus Tailscale Funnel | $0 (beta) | A fixed public HTTPS address, no credit card, and our login guards it | Needs a Tailscale account. Works only while the laptop is on. Its page does not mention server-sent events, so they must be tried |
 | D. Hugging Face Docker Space | Needs a paid plan | Simple to publish | Docker Spaces are no longer free. The disk is not permanent |
 
 Checked on 27 December 2026 in the official pages: [Cloudflare quick tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), [protected quick tunnels](https://developers.cloudflare.com/changelog/post/2026-10-02-protected-quick-tunnels/), [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm), [Hugging Face Spaces](https://huggingface.co/docs/hub/en/spaces-overview). None of the options was tried.
 
-**Before B, C or D:** a login, a daily limit per person, and a check that the server never listens to a network without them.
+[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) was added later the same day.
+
+**Before B, C, D or E:** a login, and a check that the server never opens to others without it (both done, ADR-029). With one user, a daily limit per person is not needed.
+
+## ADR-029: One password in front of everything
+
+- **Status:** accepted (2026-12-27).
+- **Decision:** a small ASGI class lets nothing through without a session: no page, no API, no list of endpoints. There is one password, stored only as a salted scrypt hash. A right password starts a session of 7 days: a random token in a cookie (`HttpOnly`, `SameSite=Lax`, `Secure` behind HTTPS). The server keeps only the hash of the token, in memory. Five attempts per visitor in 15 minutes. Without a password the server refuses to listen to other computers, and also refuses to start when `CT_API_HOSTS` holds another name (a tunnel).
+- **Why:** there is one user. Every open door would let strangers use up the free daily limit of Gemini.
+- **Alternatives:** HTTP basic auth in Caddy (three lines, but no logout and no limit on guessing); accounts in the database (for more users); login with Google (one more service); a signed token such as JWT (cannot be ended on the server without a list, which is the list we have now).
+- **Trade-offs:** a restart logs you out. The list of attempts is per visitor, so many computers could guess together. A long password makes that hopeless: at least 12 characters are required.
+- **Interview answer:** "Deny by default. The wall stands in front of the whole app, so a new endpoint is protected without anybody remembering it."

@@ -19,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from circulartrail.answering.pipeline import Answer
 from circulartrail.api.limits import RateLimiter
+from circulartrail.api.login import LoginWall, Sessions
 from circulartrail.api.schemas import (
     AnswerOut,
     AskRequest,
@@ -27,6 +28,7 @@ from circulartrail.api.schemas import (
     HitOut,
     ProblemOut,
     ReportOut,
+    SessionOut,
     StepOut,
     TrailOut,
 )
@@ -38,6 +40,7 @@ from circulartrail.retrieval.search import Hit
 
 log = logging.getLogger(__name__)
 
+LOGIN_ATTEMPTS, LOGIN_WINDOW = 5, 15 * 60.0  # per visitor
 HITS_INSTEAD = 5  # clauses shown when the language model is not usable
 
 
@@ -58,8 +61,14 @@ def create_app(
     limiter: RateLimiter,
     hosts: list[str],
     web: Path | None = None,
+    sessions: Sessions | None = None,
+    https: bool = False,
 ) -> FastAPI:
     app = FastAPI(title="CircularTrail", description="Not legal advice.")
+    # The middleware added last runs first: the name of the server, then the login, then the rest.
+    if sessions:
+        attempts = RateLimiter(LOGIN_ATTEMPTS, LOGIN_WINDOW)
+        app.add_middleware(LoginWall, sessions=sessions, attempts=attempts, https=https)
     # Only the names we expect: otherwise a web site could point its own name at this server
     # and read the answers through the visitor's browser.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
@@ -116,6 +125,11 @@ def create_app(
             raise HTTPException(404, str(e)) from None
         except ValueError as e:
             raise HTTPException(422, str(e)) from None
+
+    @app.get("/api/session")
+    def session() -> SessionOut:
+        """Whether the page should offer "Log out"."""
+        return SessionOut(login=sessions is not None)
 
     @app.get("/api/usage")
     def usage() -> Usage:

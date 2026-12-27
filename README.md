@@ -84,7 +84,7 @@ uv run python -m circulartrail.api          # then open http://localhost:8000
 ```
 
 The interactive list of all endpoints is on `http://localhost:8000/docs`. The server listens on
-this computer only and has no login, so do not open it to a network.
+this computer only. To put it on the internet behind a login, follow `docs/DEPLOYMENT.md`.
 
 ## Language model
 
