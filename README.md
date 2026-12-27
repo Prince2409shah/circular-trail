@@ -28,20 +28,21 @@ flowchart LR
 
 ## Results
 
-Measured on 100 questions with an answer and 24 without one. A person checked all labels. The system
-was improved while looking at these questions, so the numbers are optimistic.
+**Final test:** 150 questions that were never used to improve the system. It ran once.
 
-| Measure | Without dates | CircularTrail |
+| Measure | Result | 95% range |
 |---|---|---|
-| First search result is outdated | 62% | 0% |
-| Search quality (nDCG@10) | 0.486 | 0.738 |
-| Right answers | 70 of 100 | 82 of 100 |
-| Refused when the rules have no answer | | 24 of 24 |
+| Right answers | 92 of 110 (84%) | 76% to 89% |
+| Refused when the rules have no answer | 39 of 40 | 87% to 99.6% |
+| Answers with an outdated fact | 0 | |
+| First search result is outdated | 0% (61% without the date filter) | |
 
-The 70 was measured with an earlier version, which also got 82 with dates.
+A language model drafted the questions and answer keys, and one person checked them with its help. Of the
+18 wrong answers, 11 are refusals, and in 12 the search did not find the right clause.
 
-The final test on 150 separate questions has not been run yet. All experiments, also those that did
-not help, are in `docs/EXPERIMENT_LOG.md`. A five-minute tour is in `docs/DEMO.md`.
+On the 100 development questions, 82 answers were right with dates and 70 without. The final test
+without dates is not finished yet. All experiments, also those that did not help, are in
+`docs/EXPERIMENT_LOG.md`. A five-minute tour is in `docs/DEMO.md`.
 
 ## Local setup (Windows, PowerShell)
 

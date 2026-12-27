@@ -397,3 +397,46 @@ Prince went through all 125 rows of `answer_dev_v1.csv`: 113 accepted, 11 keys c
 - **Conclusion:** the app keeps the ready-made models and the date filter (ADR-027). On the checked questions, fine-tuning shows no gain.
 - **Possible reasons, not tested:** generated questions are cleaner than ours; two epochs and one learning rate were tried, nothing was tuned; 100 questions cannot show a small gain.
 - **Limits:** many comparisons on the same dev questions, so a single interval above zero is weak evidence. The effect on answers was not measured. No final model was trained on all topics, and none was exported.
+
+## E014: The final test (2026-12-27)
+
+- **Question:** how good are search and answers on questions that never influenced the system?
+- **Data:** `retrieval_test_v1.csv` (110) and `answer_test_v1.csv` (110 with an answer, 40 without), all checked by Prince with the assistant's help. 39 answer keys were rewritten before the run.
+- **Commands:** `uv run python -m circulartrail.retrieval.cli eval --set test`, then `uv run python -m circulartrail.answering.cli eval --set test`. The second one stopped at its limit of calls per run and continued with saved replies.
+- **Model:** gemini-3.5-flash-lite, free tier, $0.
+- **Rule:** nothing in the code, prompts, thresholds or labels was changed after a result was seen.
+
+| Answers | Result | 95% interval (Wilson) |
+|---|---|---|
+| Right | 92 of 110, 83.6% | 75.6% to 89.4% |
+| Unanswerable and refused | 39 of 40, 97.5% | 87.1% to 99.6% |
+| Current rules | 67 of 79, 84.8% | 75.3% to 91.1% |
+| Historical rules | 13 of 17, 76.5% | 52.7% to 90.4% |
+| Changed rules | 12 of 14, 85.7% | 60.1% to 96.0% |
+
+No answer had an outdated fact or cited a clause that was not in force. Citation precision 93.4%, recall 82.2%. Refusal precision 78.0% (39 of 50). Gemini's time per question: median 5.4 s, P95 42.2 s.
+
+| Search, nDCG@10 | Test (110) |
+|---|---|
+| Hybrid, no dates | 0.525 (first result outdated: 60.9%) |
+| Hybrid + date | 0.750 |
+| + links | 0.732 |
+| + reranker | 0.799 |
+| **+ reranker + links (in the app)** | **0.769** |
+
+| Comparison | Change | 95% interval |
+|---|---|---|
+| Date filter | +0.225 | +0.186 to +0.267 |
+| Hybrid against BM25 | +0.069 | +0.024 to +0.116 |
+| Hybrid against dense | +0.060, not clear | -0.002 to +0.121 |
+| Parents' context | +0.077 | +0.014 to +0.147 |
+| Links | -0.018, not clear | -0.040 to +0.002 |
+| Reranker | +0.049, not clear | -0.008 to +0.104 |
+
+- **Mistakes:** 18 wrong answers. 11 are refusals. In 12 no right clause was among the sources. 4 had the right clause and left out facts. The one missed refusal (V029) gave the limit for Aadhaar OTP accounts as a general lending limit.
+- **The claim checks** removed nothing and warned about nothing in this run.
+- **Weak spot:** the 14 questions about changed rules reach 0.519 in the search of the app, and 0.698 without reranker and links. Small group, no conclusion.
+- **Do the rewritten keys matter?** The same answers get 91 of 110 with the older keys.
+- **Conclusion:** the date filter is confirmed. The gains from reranker and links are not. The setup stays as it is, because choosing by test scores would be tuning on the test set.
+- **Not finished:** the same test without dates stopped at 42 of 150 questions at the free daily limit. No numbers from it are used.
+- **Limits:** one run, one model, one day. The labels were not checked independently.

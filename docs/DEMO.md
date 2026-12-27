@@ -20,7 +20,7 @@ Every step shows something that was seen working. Before you start:
 
 - **The daily limit is used up:** do steps 3 and 5. They need no model.
 - **The page does not open:** check that both Docker containers are healthy (`docker compose ps`), then start the server again.
-- **Someone asks for a rule that the page gets wrong:** say it. The checked development score is 82 of 100, not 100.
+- **Someone asks for a rule that the page gets wrong:** say it. In the final test, 92 of 110 answers were right, not all.
 
 ## Honest limits to mention
 
