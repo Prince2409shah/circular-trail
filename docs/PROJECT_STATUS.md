@@ -6,13 +6,13 @@ Last updated: 2026-12-27.
 
 Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). **Its gate is not closed:** no test has used the page itself with a real Gemini answer yet. The new page files load without missing parts.
 
-Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 80 of 100 dev answers are right, as before, and the only warning was a false alarm (E012, draft labels). Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
+Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 82 of 100 dev answers are right with the checked answer key (E012), the same as without them, and the only warning was a false alarm. Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
 Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. Fifteen models were trained on Colab on 27 December and compared with the ready-made ones on held-out topics (E013). On the 100 checked questions they are not better, so the app keeps the ready-made models (ADR-027). **The comparison that the gate asks for is done.** Still open: the 20 link questions have draft labels.
 
 Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
 
-Phase 3 (cited answers) is complete in code and measured (E002). **Its gate is not closed:** the labels are unchecked drafts.
+Phase 3 (cited answers) is complete in code and measured (E002). Prince checked the dev answer labels on 27 December: 124 of 124 (11 keys changed, 1 question removed). With the checked key, 82 of 100 answers are right with the date filter and 70 without it, and 24 of 24 unanswerable questions are refused. **The gate is closed for the dev set.** The 150 test labels are still unchecked and stay locked; they are needed for the final run in Phase 8.
 
 Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 December gave the same numbers. The gate of Phase 1 (two manual checks) is also open.
 
@@ -21,7 +21,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 - Phase 0: uv project, typed config with cost guards, Docker Compose (Postgres 16 on 5433, Qdrant 1.20.1 on 6333), ruff, mypy strict, pytest, pre-commit, GitHub Actions CI.
 - Phase 1: schema (migrations 0001 to 0004), RBI HTML parser, amendment links from footnotes, clause versions over time, 2016 to 2025 clause mapping, one-command `ingest`.
 - Phase 2: searchable text with parents' context, dated search units, BM25 and dense search in one Qdrant index, date filter, rank fusion, metrics, 100 draft questions, one `eval` command (ADR-007 to 009).
-- Phase 3: a Gemini client behind one interface, with a budget and saved replies (ADR-010); dates read by rules and search terms added by the model (ADR-011); claims with exact quotes, checked by code (ADR-012); the LangGraph pipeline (ADR-013); answer metrics, 125 dev and 150 test questions, all drafts (ADR-014).
+- Phase 3: a Gemini client behind one interface, with a budget and saved replies (ADR-010); dates read by rules and search terms added by the model (ADR-011); claims with exact quotes, checked by code (ADR-012); the LangGraph pipeline (ADR-013); answer metrics, 124 dev questions (checked) and 150 test questions (drafts) (ADR-014).
 - Phase 4: references between clauses (ADR-015), search that follows them (ADR-016), PostgreSQL kept after a test against Neo4j (ADR-017), trails and comparisons without a model (ADR-018), a question-type classifier (ADR-019).
 
 - Phase 5 so far: a local reranker before links are followed (ADR-020), a split by topic (ADR-021), tools that write training questions and export data, and a Colab notebook rehearsed with tiny models only (ADR-022).
@@ -34,6 +34,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 - Phase 7: on the Windows laptop (2026-12-25), mypy, 375 unit and 48 integration tests passed.
 - Phase 6 so far: On the Windows laptop (25 Dec 2026): mypy clean, 360 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments.
+- 27 December, after the key was checked: the evaluation of the app ran again on 124 questions (0 new Gemini replies, all from the saved ones). On the laptop, ruff on the changed files, mypy, all 379 unit and 48 integration tests passed.
 - 26 and 27 December: one real question through the API; the judge (E011); 125 dev questions with reranker and warnings (E012). A new unit test checks that the training export never trains on what a fold is tested on. On the laptop, mypy and all 379 unit tests passed; the integration tests were not run again.
 - Phase 5 so far: on the Windows laptop (2026-12-25), mypy, 340 unit and 45 integration tests passed. Search with the reranker is measured in E008.
 - Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).
@@ -46,12 +47,13 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 ## Not done / known gaps
 
 - Phase 5: the tuned reranker is better on the 20 link questions (+0.119), but those labels are drafts and the set is small (E013). No tuned model was exported.
-- **Phase 3 gate:** 0 of 275 answer labels checked by a person.
+- **Phase 3 labels:** 124 of 124 dev answer labels are checked, 0 of 150 test labels. For many dev rows Prince had the assistant's opinion in view, so this is weaker than an independent check.
+- Key facts cannot see a wrong detail: D079 counts as right although the answer states one condition the wrong way round (E012).
 - About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones, and on 125 dev questions its only warning was a false alarm (E012).
-- **Incomplete answers are the largest group of mistakes:** 8 of the 16 wrong or incomplete dev answers leave out something the rule asks for (the assistant's reading, E012). No check looks for missing facts.
+- **Incomplete answers are the largest group of mistakes:** 8 of the 14 wrong or incomplete dev answers leave out something the rule asks for (the assistant's reading, E012). No check looks for missing facts.
 - A quote may come from the parent of the cited clause. In 6 of 157 claims it does, and for D093 that makes the citation misleading (E012).
 - The search terms added by the model are not measured on their own (setup `no-terms`).
-- Following links did not change the answers on the 125 dev questions (80 of 100 right before and after, E007). The 20 link questions have not been answered by the model, so we do not know if links improve answers there.
+- Following links did not change the answers on the 125 dev questions (82 of 100 right before and after with the checked key, E007). The 20 link questions have not been answered by the model, so we do not know if links improve answers there.
 - The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.
 - The compare and history routes have no evaluation set. The history route cannot find clauses that were deleted.
 - What the reference patterns miss is not measured.
@@ -70,4 +72,6 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-1. Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). D041, D043, D045, D066, D067 and U006 first: the assistant thinks these labels may be too strict or wrong. He also checks `claims_dev_v1.csv`. Then run `answering.cli eval` and `verify.cli report` again (saved replies are reused).
+1. Prince uses the page with a real Gemini answer. This closes the gate of Phase 7.
+2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1) and the 20 link questions of `links_dev_v1.csv`. Then run `verify.cli report` again (saved replies are reused).
+3. Before Phase 8: check the 150 test questions. The test set runs once, at the end.

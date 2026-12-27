@@ -128,8 +128,8 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-014: Judge answers by key facts first
 
-- **Status:** accepted (2026-12-25). First runs made on 2026-12-25 (E002). Labels are drafts.
-- **Decision:** each question lists the facts that a right answer must hold and, for changed rules, the outdated values that it must not. Dev (125 questions) is for improving; test (150) shares no clause with dev and runs once, after a person has checked it. `no-date` is the baseline: ordinary RAG.
+- **Status:** accepted (2026-12-25). First runs made on 2026-12-25 (E002). The dev labels were checked on 2026-12-27, the test labels are drafts.
+- **Decision:** each question lists the facts that a right answer must hold and, for changed rules, the outdated values that it must not. Dev (124 questions; 125 until U006 was removed) is for improving; test (150) shares no clause with dev and runs once, after a person has checked it. `no-date` is the baseline: ordinary RAG.
 - **Alternatives:** a model as judge from the start (costs quota, and needs checking against a person first); similarity to a sample answer (rewards wording, and "10%" and "25%" look almost the same).
 - **Trade-offs:** facts are matched as words, so a sentence that denies the fact still counts.
 - **Upgrade path:** a judge model in Phase 6, compared with human labels.

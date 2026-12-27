@@ -120,7 +120,7 @@ def test_run_stops_when_the_model_is_not_available() -> None:
     assert (len(results), stopped) == (1, "quota")
 
 
-@pytest.mark.parametrize(("name", "answerable", "total"), [("dev", 100, 125), ("test", 110, 150)])
+@pytest.mark.parametrize(("name", "answerable", "total"), [("dev", 100, 124), ("test", 110, 150)])
 def test_question_files_are_complete(name: str, answerable: int, total: int) -> None:
     questions = load_set(DATASETS, name)
     assert sum(q.answerable for q in questions) == answerable

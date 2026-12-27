@@ -62,6 +62,7 @@ One entry per measured run. Numbers are copied from the run's own output.
 - **Date filter:** without the date filter, 68 answers are right instead of 80, 4 contain an outdated fact and 65.6% cite a clause that was not in force. For "What share makes someone a controlling owner?" in 2024, ordinary RAG gives both 10% and 25%. Read the 65.6% with care: many of those citations are 2016 clauses with almost the same words as the 2025 ones, so the fact can still be right. The filter is not better everywhere: 5 questions were right only without it (D001, D034, D043, D087, D088). Part of the gap may come from labels written in the words of the 2025 text (D035).
 - **Conclusion:** keep 16 sources and the date filter.
 - **Next:** check the labels and score again; measure `no-terms`.
+- **Later (27 December):** the answer key was checked and changed. With it, these same answers score 72, 82 and 70 instead of 70, 80 and 68. See "Checked answer key" under E012.
 
 ## E003: Following links between clauses in search (2026-12-25)
 
@@ -144,6 +145,7 @@ One entry per measured run. Numbers are copied from the run's own output.
 The Brier score of the logistic regression is 0.104 (always saying 80%: 0.160; lower is better). The last column picks its limit on these same questions, so it is a best case.
 
 - **Conclusion:** not used. The language model with the quote check refused 24 of 25 (E002).
+- **Later (27 December):** U006 was removed from the question set as ambiguous. This experiment was not scored again without it.
 
 ## E007: Answers with links (2026-12-25)
 
@@ -165,6 +167,7 @@ The Brier score of the logistic regression is 0.104 (always saying 80%: 0.160; l
 - No question went from right to wrong or from wrong to right.
 - **Conclusion:** no gain and no harm on general questions, which fits E003. Links stay on for the questions that need them.
 - **Not measured:** answers to the 20 link questions.
+- **Later (27 December):** with the checked answer key, both columns score 82 instead of 80. See "Checked answer key" under E012.
 
 ## E008: A ready-made reranker (2026-12-25)
 
@@ -249,6 +252,7 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Limits:** the limit was chosen on the same questions, so the table is a best case.
 - **Conclusion:** not used. Gemini with the quote check refused 24 of 25 (E002). Instead, a refusal now offers the three closest clauses, so a wrong refusal costs the reader less.
 - **Measured later:** the refusals with the reranker (E012): again 24 of 25, and 4 instead of 3 wrong refusals.
+- **Later (27 December):** Prince decided that U006 is ambiguous, and it was removed. This experiment was not scored again without it.
 
 ## E011: Gemini as judge (2026-12-26)
 
@@ -318,6 +322,40 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Read the times with care:** 160 of 161 search-term times come from replies saved on 25 December, a slow day. The writing times are from 27 December. So the 43.7 s mix two days. One question through the API on 26 December took 168 s, 160 s of it in two Gemini calls.
 - **Conclusion:** better ranking (E008) did not give more right answers here. The reranker stays: it helps the search and does no clear harm to the answers. It costs time for each question (about 0.8 s when measured alone in Phase 5).
 - **Not measured:** how much the results move when the same run is repeated, the 20 link questions, and the reranker's effect without the warnings.
+
+### Checked answer key (27 December)
+
+Prince went through all 125 rows of `answer_dev_v1.csv`: 113 accepted, 11 keys changed, 1 question removed. The set now has 124 questions, 100 answerable and 24 not, and every row is `verified`. The table above keeps the scores with the old key.
+
+**What changed in the key**
+
+| Reason | Questions |
+|---|---|
+| Weak key: the word was already in the question, or nearly any answer on the topic would contain it | D008, D013, D031, D078, D079, D091, D095, D096 |
+| Weak key: one fact stood for a whole clause | D060 |
+| Too strict: the key asked for more than the question | D066 (a plain "no, not every member" is now enough), D067 (the 30 days are no longer needed) |
+| Ambiguous question, removed | U006: "small accounts" is a term for banks, but a reader may mean the simplified NBFC accounts of paragraph 28 |
+
+**Scores before and after.** No answer was written again: the same saved replies were scored with the new key.
+
+| Setup | Right, old key | Right, checked key | Refused, old | Refused, checked |
+|---|---|---|---|---|
+| App now: reranker, links, warnings (E012) | 80 of 100 | **82 of 100** | 24 of 25 | **24 of 24** |
+| E007: links, no reranker | 80 | 82 | 24 of 25 | 24 of 24 |
+| E002: 16 sources, date filter | 80 | 82 | 24 of 25 | 24 of 24 |
+| E002: 16 sources, **no dates** | 68 | 70 | 23 of 25 | 23 of 24 |
+| E002: 8 sources | 70 | 72 | 24 of 25 | 24 of 24 |
+
+- **Which numbers may be compared:** the no-date run is the older setup without links and without the reranker. The like-for-like pair is E002 with and without dates: **82 against 70**. The app of today also has 82, so the sentence "82 against 70" holds either way. Do not say that the reranker or the links are part of that gap.
+- **In every setup exactly two answers changed sides:** D066 and D067, from wrong to right. The nine stricter or clearer keys changed no result. The gap between the setups stays at 12.
+- **Read this with care:**
+  - Both changes that matter raise the score. They were decided by reading the question, but after the mistakes of the app were known.
+  - The app failed U006. So 24 of 24 comes from removing a question, not from a better app.
+  - For many rows Prince had the assistant's opinion in view. That is weaker than an independent check.
+  - These are dev scores. The system was changed after reading mistakes on these same questions. The 150 test questions are unchecked and have never been run.
+- **What key facts still cannot see:** D079 counts as right, because the answer says that beneficial owners must be identified. But it adds "where sub-accounts are not used", and paragraph 42(d) says the opposite: where there *are* sub-accounts. Some keys also accept a plain "no" or "not", which many sentences contain.
+- **D045 stays wrong.** Prince accepted its key, although the answer matches another sentence of paragraph 43.
+- **Commands:** `uv run python -m circulartrail.answering.cli eval` for the app (0 new Gemini replies, all from the saved ones). The older runs were scored from their saved `answers.json` in git (commits `f4cf33a`, `3e20a31`, `1864755`) with the same rule as the program. The files in `evaluation/results/answer_dev_v1/no-date` still show the old key.
 
 ## E013: Fine-tuned search models against ready-made ones (2026-12-27)
 
