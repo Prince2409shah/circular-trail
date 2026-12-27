@@ -11,16 +11,17 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 2,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7668,
+  "input_tokens": 7691,
   "output_tokens": 383,
-  "seconds": 8.052,
+  "seconds": 7.295,
   "question": "How often must a finance company refresh the KYC of a risky customer?",
   "as_of": "2026-12-01",
   "answer": [],
   "note": "The rules found do not answer this question.",
   "dropped": [
-   "The NBFC shall carry out periodic updation at least once in every two years for high-risk customers from the date of opening of the account or last KYC updation. (the quote is not in 42(1))",
+   "The NBFC shall carry out periodic updation at least once in every two years for high-risk customers from the date of opening of the account / last KYC updation. (the quote is not in 42(1))",
    "The NBFC shall carry out periodic updation at least once in every two years for high-risk customers from the date of opening of the account / last KYC updation. (the quote is not in 42(1))"
   ]
  },
@@ -36,17 +37,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2680,
-  "output_tokens": 190,
-  "seconds": 2.424,
+  "input_tokens": 2782,
+  "output_tokens": 207,
+  "seconds": 2.297,
   "question": "Within how many days of starting a relationship must customer records go to the central KYC registry?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",
     "clause": "rbi-nbfc-kyc-2025 63(1)",
-    "quote": "the NBFC shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer."
+    "quote": "In terms of provision of Rule 9(1A) of the PML Rules, the NBFC shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -64,47 +67,55 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2385,
-  "output_tokens": 570,
-  "seconds": 41.909,
+  "input_tokens": 2332,
+  "output_tokens": 605,
+  "seconds": 4.17,
   "question": "Which papers does a company have to give us to open an account?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall obtain the certificate of incorporation as a document for opening an account of a company.",
+    "text": "The NBFC shall obtain the certificate of incorporation as a certified copy or equivalent e-document for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(1)",
-    "quote": "Certificate of incorporation"
+    "quote": "Certificate of incorporation",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain the memorandum and articles of association as a document for opening an account of a company.",
+    "text": "The NBFC shall obtain the Memorandum and Articles of Association as a certified copy or equivalent e-document for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(2)",
-    "quote": "Memorandum and Articles of Association"
+    "quote": "Memorandum and Articles of Association",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain the PAN of the company as a document for opening an account.",
+    "text": "The NBFC shall obtain the PAN of the company as a certified copy or equivalent e-document for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(3)",
-    "quote": "PAN of the company"
+    "quote": "PAN of the company",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain a resolution from the Board of Directors and power of attorney granted to its managers, officers or employees to transact on its behalf.",
+    "text": "The NBFC shall obtain a Board resolution and power of attorney granted to managers, officers or employees to transact on its behalf as a certified copy or equivalent e-document for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(4)",
-    "quote": "A resolution from the Board of Directors and power of attorney granted to its managers, officers or employees to transact on its behalf"
+    "quote": "A resolution from the Board of Directors and power of attorney granted to its managers, officers or employees to transact on its behalf",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain documents relating to the beneficial owner, managers, officers or employees holding an attorney to transact on the company's behalf, as specified in paragraph 23.",
+    "text": "The NBFC shall obtain documents specified in paragraph 23 relating to beneficial owners, managers, officers or employees holding an attorney to transact on the company's behalf as certified copies or equivalent e-documents.",
     "clause": "rbi-nbfc-kyc-2025 33(5)",
-    "quote": "Documents, as specified in paragraph 23, relating to beneficial owner, managers, officers or employees, as the case may be, holding an attorney to transact on the company’s behalf"
+    "quote": "Documents, as specified in paragraph 23, relating to beneficial owner, managers, officers or employees, as the case may be, holding an attorney to transact on the company’s behalf",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain the names of the relevant persons holding a senior management position for opening an account of a company.",
+    "text": "The NBFC shall obtain the names of relevant persons holding a senior management position as certified copies or equivalent e-documents for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(6)",
-    "quote": "The names of the relevant persons holding a senior management position; and"
+    "quote": "The names of the relevant persons holding a senior management position; and",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain documents showing the registered office and the principal place of its business if it is different, for opening an account of a company.",
+    "text": "The NBFC shall obtain the registered office and principal place of business, if different, as certified copies or equivalent e-documents for opening a company account.",
     "clause": "rbi-nbfc-kyc-2025 33(7)",
-    "quote": "The registered office and the principal place of its business, if it is different."
+    "quote": "The registered office and the principal place of its business, if it is different.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -122,32 +133,37 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8492,
-  "output_tokens": 415,
-  "seconds": 68.078,
+  "input_tokens": 8507,
+  "output_tokens": 411,
+  "seconds": 36.224,
   "question": "What do we collect from a partnership firm at onboarding?",
   "as_of": "2026-12-01",
   "answer": [
    {
+    "text": "For opening an account of a partnership firm, the NBFC shall obtain the address of the registered office, and the principal place of its business, if it is different.",
+    "clause": "rbi-nbfc-kyc-2025 34(6)",
+    "quote": "address of the registered office, and the principal place of its business, if it is different.",
+    "doubt": ""
+   },
+   {
     "text": "For opening an account of a partnership firm, the NBFC shall obtain the Registration certificate.",
     "clause": "rbi-nbfc-kyc-2025 34(1)",
-    "quote": "Registration certificate"
+    "quote": "Registration certificate",
+    "doubt": ""
    },
    {
     "text": "For opening an account of a partnership firm, the NBFC shall obtain the Partnership deed.",
     "clause": "rbi-nbfc-kyc-2025 34(2)",
-    "quote": "Partnership deed"
+    "quote": "Partnership deed",
+    "doubt": ""
    },
    {
     "text": "For opening an account of a partnership firm, the NBFC shall obtain the PAN of the partnership firm.",
     "clause": "rbi-nbfc-kyc-2025 34(3)",
-    "quote": "PAN of the partnership firm"
-   },
-   {
-    "text": "For opening an account of a partnership firm, the NBFC shall obtain the address of the registered office, and the principal place of its business, if it is different.",
-    "clause": "rbi-nbfc-kyc-2025 34(6)",
-    "quote": "address of the registered office, and the principal place of its business, if it is different."
+    "quote": "PAN of the partnership firm",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -157,25 +173,33 @@
   "question_id": "D005",
   "answerable": true,
   "status": "answered",
-  "facts_found": 0.3333333333333333,
+  "facts_found": 0,
   "outdated_fact": false,
   "correct": false,
-  "citation_precision": 1.0,
+  "citation_precision": 0.5,
   "citation_recall": 0.125,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 4,
-  "input_tokens": 9905,
-  "output_tokens": 274,
-  "seconds": 70.028,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 2971,
+  "output_tokens": 336,
+  "seconds": 4.268,
   "question": "What proof should a trust submit when it becomes a customer?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "For opening an account of a trust, the NBFC shall obtain the certified copy of the registration certificate or the equivalent e-document thereof.",
-    "clause": "rbi-nbfc-kyc-2025 35(1)",
-    "quote": "Registration certificate"
+    "text": "In the case of a trust, the NBFC shall ensure that trustees disclose their status at the time of commencement of an account-based relationship or when carrying out transactions.",
+    "clause": "rbi-nbfc-kyc-2025 37(3)",
+    "quote": "Provided that in case of a trust, the NBFC shall ensure that trustees disclose their status at the time of commencement of an account-based relationship or when carrying out transactions as specified in clauses (2), (5), and (6) of paragraph 21 of these directions.",
+    "doubt": ""
+   },
+   {
+    "text": "For opening an account of a trust, the NBFC shall obtain the certified copies of documents relating to beneficial owner, managers, officers or employees holding an attorney to transact on its behalf.",
+    "clause": "rbi-nbfc-kyc-2025 35(4)",
+    "quote": "For opening an account of a trust, the NBFC shall obtain the certified copies of each of the following documents or the equivalent e-documents thereof: Documents, as specified in paragraph 23, relating to beneficial owner, managers, officers or employees, as the case may be, holding an attorney to transact on its behalf",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -191,19 +215,27 @@
   "citation_precision": 0.0,
   "citation_recall": 0.0,
   "stale_citation": false,
-  "source_found": false,
+  "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3020,
-  "output_tokens": 190,
-  "seconds": 9.346,
+  "input_tokens": 3277,
+  "output_tokens": 281,
+  "seconds": 2.7,
   "question": "How many business proofs does a sole proprietor have to submit?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall obtain any two of the specified documents or equivalent e-documents as proof of business or activity in the name of the proprietary firm.",
+    "text": "The NBFC shall obtain any two documents or equivalent e-documents as proof of business or activity for a proprietary firm.",
     "clause": "rbi-nbfc-kyc-2025 31(7)",
-    "quote": "In addition to the above, the NBFC shall also obtain any two of the following documents or the equivalent e-documents thereof as proof of business / activity in the name of the proprietary firm:"
+    "quote": "In addition to the above, the NBFC shall also obtain any two of the following documents or the equivalent e-documents thereof as proof of business / activity in the name of the proprietary firm:",
+    "doubt": ""
+   },
+   {
+    "text": "If it is not possible to furnish two documents, the NBFC may accept only one document as proof of business or activity at its discretion.",
+    "clause": "rbi-nbfc-kyc-2025 32",
+    "quote": "In cases where the NBFC is satisfied that it is not possible to furnish two such documents, the NBFC may, at its discretion, accept only one of those documents as proof of business / activity.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -213,35 +245,27 @@
   "question_id": "D007",
   "answerable": true,
   "status": "answered",
-  "facts_found": 1,
+  "facts_found": 0.5,
   "outdated_fact": false,
-  "correct": true,
+  "correct": false,
   "citation_precision": 1.0,
   "citation_recall": 1.0,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2295,
-  "output_tokens": 352,
-  "seconds": 66.614,
+  "input_tokens": 2302,
+  "output_tokens": 198,
+  "seconds": 3.009,
   "question": "What if a proprietor can only produce a single proof of business?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "If the NBFC is satisfied that it is not possible to furnish two such documents, the NBFC may accept only one of those documents as proof of business or activity at its discretion.",
+    "text": "In cases where the NBFC is satisfied that it is not possible to furnish two such documents, the NBFC may accept only one of those documents as proof of business at its discretion.",
     "clause": "rbi-nbfc-kyc-2025 32",
-    "quote": "In cases where the NBFC is satisfied that it is not possible to furnish two such documents, the NBFC may, at its discretion, accept only one of those documents as proof of business / activity."
-   },
-   {
-    "text": "The NBFC must undertake contact point verification and collect other information and clarifications required to establish the firm's existence when accepting only one document.",
-    "clause": "rbi-nbfc-kyc-2025 32",
-    "quote": "Provided that the NBFC undertakes contact point verification and collects such other information and clarifications as would be required to establish the existence of such firm"
-   },
-   {
-    "text": "The NBFC shall confirm and satisfy itself that it has verified the business activity from the address of the proprietary concern.",
-    "clause": "rbi-nbfc-kyc-2025 32",
-    "quote": "and shall confirm and satisfy itself that it has verified the business activity from the address of the proprietary concern."
+    "quote": "In cases where the NBFC is satisfied that it is not possible to furnish two such documents, the NBFC may, at its discretion, accept only one of those documents as proof of business / activity.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -259,17 +283,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2963,
+  "input_tokens": 2734,
   "output_tokens": 168,
-  "seconds": 3.733,
+  "seconds": 2.643,
   "question": "Can we keep video KYC recordings on a server outside India?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC must store the entire data and recordings of V-CIP in a system or systems located in India.",
+    "text": "The NBFC shall store the entire data and recordings of V-CIP in a system / system located in India.",
     "clause": "rbi-nbfc-kyc-2025 27(3)(i)",
-    "quote": "The NBFC shall store the entire data and recordings of V-CIP in a system / system located in India."
+    "quote": "The NBFC shall store the entire data and recordings of V-CIP in a system / system located in India.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -287,14 +313,15 @@
   "stale_citation": false,
   "source_found": false,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8752,
-  "output_tokens": 218,
-  "seconds": 4.892,
+  "input_tokens": 9072,
+  "output_tokens": 219,
+  "seconds": 5.372,
   "question": "What should happen if someone is telling the customer what to say during a video KYC call?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "What should happen if someone is telling the customer what to say during a video KYC call",
+  "note": "Not found in the rules: The sources do not contain any instructions regarding what should happen if someone is telling the customer what to say during a video KYC call.",
   "dropped": []
  },
  {
@@ -309,17 +336,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3177,
-  "output_tokens": 208,
-  "seconds": 4.184,
+  "input_tokens": 3004,
+  "output_tokens": 221,
+  "seconds": 3.296,
   "question": "How old may the Aadhaar XML file be when we do video KYC?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The generation date of the Aadhaar XML file or Aadhaar Secure QR Code must not be older than three working days from the date of carrying out V-CIP during offline verification.",
+    "text": "In case of offline verification of Aadhaar using XML file or Aadhaar Secure QR Code, the NBFC shall ensure that the XML file or QR code generation date is not older than three working days from the date of carrying out V-CIP.",
     "clause": "rbi-nbfc-kyc-2025 27(2)(viii)",
-    "quote": "In case of offline verification of Aadhaar using XML file or Aadhaar Secure QR Code, the NBFC shall ensure that the XML file or QR code generation date is not older than three working days from the date of carrying out V-CIP."
+    "quote": "In case of offline verification of Aadhaar using XML file or Aadhaar Secure QR Code, the NBFC shall ensure that the XML file or QR code generation date is not older than three working days from the date of carrying out V-CIP.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -337,17 +366,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3050,
-  "output_tokens": 166,
-  "seconds": 5.809,
+  "input_tokens": 3273,
+  "output_tokens": 171,
+  "seconds": 3.384,
   "question": "Is a printout of an e-PAN acceptable in video KYC?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The use of printed copy of an e-PAN is not valid for the V-CIP.",
+    "text": "The use of a printed copy of an e-PAN is not valid for video customer identification (V-CIP).",
     "clause": "rbi-nbfc-kyc-2025 27(2)(xii)",
-    "quote": "The use of printed copy of equivalent e-document, including an e-PAN is not valid for the V-CIP."
+    "quote": "The use of printed copy of equivalent e-document, including an e-PAN is not valid for the V-CIP.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -356,29 +387,24 @@
  {
   "question_id": "D012",
   "answerable": true,
-  "status": "answered",
+  "status": "refused",
   "facts_found": 0,
   "outdated_fact": false,
   "correct": false,
-  "citation_precision": 0.0,
+  "citation_precision": null,
   "citation_recall": 0.0,
   "stale_citation": false,
   "source_found": false,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8337,
-  "output_tokens": 333,
-  "seconds": 8.805,
+  "input_tokens": 7773,
+  "output_tokens": 223,
+  "seconds": 6.213,
   "question": "Can an account opened by video KYC be used straight away?",
   "as_of": "2026-12-01",
-  "answer": [
-   {
-    "text": "The NBFC shall ensure that it undertakes video process of the V-CIP within three working days of downloading or obtaining the identification information if the entire process cannot be completed at one go or seamlessly.",
-    "clause": "rbi-nbfc-kyc-2025 27(2)(ix)",
-    "quote": "the NBFC shall ensure that it undertakes video process of the V-CIP within three working days of downloading / obtaining the identification information through CKYCR / Aadhaar authentication / equivalent e-document, if in the rare cases, the entire process cannot be completed at one go or seamlessly."
-   }
-  ],
-  "note": "",
+  "answer": [],
+  "note": "Not found in the rules: The sources do not state whether an account opened by video KYC can be used straight away.",
   "dropped": []
  },
  {
@@ -393,17 +419,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 2,
-  "input_tokens": 2532,
-  "output_tokens": 168,
-  "seconds": 5.633,
+  "doubted_claims": 0,
+  "llm_calls": 4,
+  "input_tokens": 9208,
+  "output_tokens": 281,
+  "seconds": 8.347,
   "question": "Can someone abroad complete our video KYC?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The V-CIP infrastructure or application must prevent connections from IP addresses outside India or from spoofed IP addresses.",
+    "text": "The NBFC shall ensure that the V-CIP infrastructure or application is capable of preventing connections from IP addresses outside India or from spoofed IP addresses.",
     "clause": "rbi-nbfc-kyc-2025 27(1)(iii)",
-    "quote": "The V-CIP infrastructure / application shall be capable of preventing connection from IP addresses outside India or from spoofed IP addresses."
+    "quote": "The V-CIP infrastructure / application shall be capable of preventing connection from IP addresses outside India or from spoofed IP addresses.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -421,17 +449,25 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2499,
-  "output_tokens": 194,
-  "seconds": 2.502,
+  "input_tokens": 2476,
+  "output_tokens": 266,
+  "seconds": 2.415,
   "question": "Which security tests does the video KYC system need?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall subject the V-CIP infrastructure to tests such as Vulnerability Assessment, Penetration testing and a Security Audit to ensure robustness and end-to-end encryption.",
+    "text": "The NBFC shall subject the V-CIP infrastructure to necessary tests such as Vulnerability Assessment, Penetration testing and a Security Audit to ensure its robustness and end-to-end encryption capabilities.",
     "clause": "rbi-nbfc-kyc-2025 27(1)(viii)",
-    "quote": "The NBFC shall subject the V-CIP infrastructure to necessary tests such as Vulnerability Assessment, Penetration testing and a Security Audit to ensure its robustness and end-to-end encryption capabilities."
+    "quote": "The NBFC shall subject the V-CIP infrastructure to necessary tests such as Vulnerability Assessment, Penetration testing and a Security Audit to ensure its robustness and end-to-end encryption capabilities.",
+    "doubt": ""
+   },
+   {
+    "text": "The empaneled auditors of Indian Computer Emergency Response Team (CERT-In) shall conduct such tests.",
+    "clause": "rbi-nbfc-kyc-2025 27(1)(viii)",
+    "quote": "The empaneled auditors of Indian Computer Emergency Response Team (CERT-In) shall conduct such tests.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -449,17 +485,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3774,
-  "output_tokens": 160,
-  "seconds": 3.849,
+  "input_tokens": 3445,
+  "output_tokens": 196,
+  "seconds": 4.214,
   "question": "What is the maximum loan we can give a customer onboarded only with an Aadhaar OTP?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The aggregate amount of term loans sanctioned shall not exceed ₹60,000 in a year.",
+    "text": "The aggregate amount of term loans sanctioned in a year shall not exceed sixty thousand rupees for borrowal accounts opened using Aadhaar OTP based e-KYC in non-face-to-face mode.",
     "clause": "rbi-nbfc-kyc-2025 25(5)",
-    "quote": "The aggregate amount of term loans sanctioned shall not exceed ₹60,000 in a year."
+    "quote": "As regards borrowal accounts, the NBFC shall sanction only term loans. The aggregate amount of term loans sanctioned shall not exceed ₹60,000 in a year.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -477,17 +515,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2425,
+  "input_tokens": 1993,
   "output_tokens": 236,
-  "seconds": 5.09,
+  "seconds": 4.332,
   "question": "How long can an account opened with OTP e-KYC keep running without full verification?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall not allow accounts, both deposit and borrowal, opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP).",
     "clause": "rbi-nbfc-kyc-2025 25(6)",
-    "quote": "The NBFC shall not allow accounts, both deposit and borrowal, opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP)."
+    "quote": "The NBFC shall not allow accounts, both deposit and borrowal, opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP).",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -505,17 +545,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
   "input_tokens": 2254,
   "output_tokens": 156,
-  "seconds": 2.7,
+  "seconds": 2.958,
   "question": "What is the highest total balance allowed in OTP-based e-KYC deposit accounts?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The aggregate balance of all the deposit accounts of the customer shall not exceed Rupees One Lakh.",
     "clause": "rbi-nbfc-kyc-2025 25(3)",
-    "quote": "The aggregate balance of all the deposit accounts of the customer shall not exceed Rupees One Lakh."
+    "quote": "The aggregate balance of all the deposit accounts of the customer shall not exceed Rupees One Lakh.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -529,46 +571,47 @@
   "outdated_fact": false,
   "correct": false,
   "citation_precision": 1.0,
-  "citation_recall": 0.6666666666666666,
+  "citation_recall": 0.5555555555555556,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2879,
-  "output_tokens": 661,
-  "seconds": 35.605,
+  "input_tokens": 3126,
+  "output_tokens": 562,
+  "seconds": 35.283,
   "question": "Someone cannot produce any identity document. Can we still open an account, and on what conditions?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "In case a person who desires to open an account is not able to produce documents, as specified in paragraph 23, NBFCs may at their discretion open accounts subject to the specified conditions.",
-    "clause": "rbi-nbfc-kyc-2025 28",
-    "quote": "In case a person who desires to open an account is not able to produce documents, as specified in paragraph 23, NBFCs may at their discretion open accounts subject to the following conditions:"
-   },
-   {
-    "text": "The NBFC shall obtain a self-attested photograph from the customer.",
+    "text": "In case a person who desires to open an account is not able to produce documents, NBFCs may at their discretion open accounts subject to the condition that the NBFC shall obtain a self-attested photograph from the customer.",
     "clause": "rbi-nbfc-kyc-2025 28(i)",
-    "quote": "The NBFC shall obtain a self-attested photograph from the customer."
+    "quote": "The NBFC shall obtain a self-attested photograph from the customer.",
+    "doubt": ""
    },
    {
-    "text": "The designated officer of the NBFC certifies under his signature that the person opening the account has affixed his signature or thumb impression in his presence.",
+    "text": "The designated officer of the NBFC must certify under his signature that the person opening the account has affixed his signature or thumb impression in his presence.",
     "clause": "rbi-nbfc-kyc-2025 28(ii)",
-    "quote": "The designated officer of the NBFC certifies under his signature that the person opening the account has affixed his signature or thumb impression in his presence."
+    "quote": "The designated officer of the NBFC certifies under his signature that the person opening the account has affixed his signature or thumb impression in his presence.",
+    "doubt": ""
    },
    {
-    "text": "The account shall remain operational initially for a period of twelve months, within which CDD as per paragraph 23 or paragraph 26 and 27 shall be carried out.",
+    "text": "The account shall remain operational initially for a period of twelve months, within which CDD shall be carried out.",
     "clause": "rbi-nbfc-kyc-2025 28(iii)",
-    "quote": "The account shall remain operational initially for a period of twelve months, within which CDD as per paragraph 23 or paragraph 26 and 27 shall be carried out."
+    "quote": "The account shall remain operational initially for a period of twelve months, within which CDD as per paragraph 23 or paragraph 26 and 27 shall be carried out.",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall make customer aware that no further transactions will be permitted until the full KYC procedure is completed in case Directions (4) and (5) above are breached by him.",
+    "text": "The NBFC shall make the customer aware that no further transactions will be permitted until the full KYC procedure is completed in case specific directions are breached.",
     "clause": "rbi-nbfc-kyc-2025 28(vi)",
-    "quote": "The NBFC shall make customer aware that no further transactions will be permitted until the full KYC procedure is completed in case Directions (4) and (5) above are breached by him."
+    "quote": "The NBFC shall make customer aware that no further transactions will be permitted until the full KYC procedure is completed in case Directions (4) and (5) above are breached by him.",
+    "doubt": ""
    },
    {
     "text": "The account shall be monitored and when there is suspicion of ML/TF activities or other high-risk scenarios, the identity of the customer shall be established as per paragraph 23 or paragraph 26 and 27.",
     "clause": "rbi-nbfc-kyc-2025 28(viii)",
-    "quote": "The account shall be monitored and when there is suspicion of ML/TF activities or other high-risk scenarios, the identity of the customer shall be established as per paragraph 23 or paragraph 26 and 27."
+    "quote": "The account shall be monitored and when there is suspicion of ML/TF activities or other high-risk scenarios, the identity of the customer shall be established as per paragraph 23 or paragraph 26 and 27.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -586,17 +629,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2509,
-  "output_tokens": 168,
-  "seconds": 3.139,
+  "input_tokens": 2262,
+  "output_tokens": 164,
+  "seconds": 2.906,
   "question": "What yearly limit on credits applies to accounts opened under the simplified NBFC procedure?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The total credit in all the accounts taken together shall not exceed Rupees One Lakh in a year under the simplified procedure for opening accounts by NBFCs.",
+    "text": "The total credit in all the accounts taken together shall not exceed Rupees One Lakh in a year under the simplified procedure for opening accounts.",
     "clause": "rbi-nbfc-kyc-2025 28(v)",
-    "quote": "The total credit in all the accounts taken together shall not exceed Rupees One Lakh in a year."
+    "quote": "The total credit in all the accounts taken together shall not exceed Rupees One Lakh in a year.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -614,17 +659,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3588,
-  "output_tokens": 275,
-  "seconds": 34.011,
+  "input_tokens": 4071,
+  "output_tokens": 241,
+  "seconds": 2.988,
   "question": "When do we warn a customer with a simplified account that full documents are needed?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above.",
+    "text": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted.",
     "clause": "rbi-nbfc-kyc-2025 28(vii)",
-    "quote": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above."
+    "quote": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -642,17 +689,19 @@
   "stale_citation": false,
   "source_found": false,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 6747,
+  "input_tokens": 6789,
   "output_tokens": 251,
-  "seconds": 12.116,
+  "seconds": 8.804,
   "question": "Are we allowed to hand KYC compliance decisions to an outside vendor?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable.",
     "clause": "rbi-nbfc-kyc-2025 22(5)",
-    "quote": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable."
+    "quote": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -670,17 +719,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2810,
-  "output_tokens": 152,
-  "seconds": 3.07,
+  "input_tokens": 2941,
+  "output_tokens": 149,
+  "seconds": 3.186,
   "question": "Can the same person be both principal officer and designated director?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall not nominate the Principal Officer as the 'Designated Director'.",
+    "text": "The NBFC shall not nominate the Principal Officer as the Designated Director.",
     "clause": "rbi-nbfc-kyc-2025 14(3)",
-    "quote": "The NBFC shall not nominate the Principal Officer as the 'Designated Director'."
+    "quote": "The NBFC shall not nominate the Principal Officer as the 'Designated Director'.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -698,17 +749,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2229,
+  "input_tokens": 2108,
   "output_tokens": 173,
-  "seconds": 4.569,
+  "seconds": 36.057,
   "question": "Whom do we inform when we appoint a principal officer?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall communicate the name, designation, address, and contact details of the Principal Officer to the FIU-IND and RBI.",
     "clause": "rbi-nbfc-kyc-2025 15(2)",
-    "quote": "The NBFC shall communicate the name, designation, address, and contact details of the Principal Officer to the FIU-IND and RBI."
+    "quote": "The NBFC shall communicate the name, designation, address, and contact details of the Principal Officer to the FIU-IND and RBI.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -726,17 +779,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 1790,
+  "input_tokens": 1924,
   "output_tokens": 196,
-  "seconds": 6.872,
+  "seconds": 3.216,
   "question": "Who approves the KYC policy?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The Board of Directors of the NBFC, or any committee to which the Board has delegated power, shall duly approve the KYC policy.",
     "clause": "rbi-nbfc-kyc-2025 6(1)",
-    "quote": "The Board of Directors of the NBFC, or any committee to which the Board has delegated power, shall duly approve the KYC policy."
+    "quote": "The Board of Directors of the NBFC, or any committee to which the Board has delegated power, shall duly approve the KYC policy.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -754,32 +809,37 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2008,
+  "input_tokens": 2050,
   "output_tokens": 289,
-  "seconds": 37.62,
+  "seconds": 2.91,
   "question": "What are the main parts a KYC policy needs?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The KYC policy shall include Customer Acceptance Policy as one of the four key elements.",
+    "text": "The KYC policy must include Customer Acceptance Policy as one of the four key elements.",
     "clause": "rbi-nbfc-kyc-2025 6(2)(i)",
-    "quote": "Customer Acceptance Policy;"
+    "quote": "Customer Acceptance Policy;",
+    "doubt": ""
    },
    {
-    "text": "The KYC policy shall include Risk Management as one of the four key elements.",
+    "text": "The KYC policy must include Risk Management as one of the four key elements.",
     "clause": "rbi-nbfc-kyc-2025 6(2)(ii)",
-    "quote": "Risk Management;"
+    "quote": "Risk Management;",
+    "doubt": ""
    },
    {
-    "text": "The KYC policy shall include Customer Identification Procedures (CIP) as one of the four key elements.",
+    "text": "The KYC policy must include Customer Identification Procedures (CIP) as one of the four key elements.",
     "clause": "rbi-nbfc-kyc-2025 6(2)(iii)",
-    "quote": "Customer Identification Procedures (CIP); and"
+    "quote": "Customer Identification Procedures (CIP); and",
+    "doubt": ""
    },
    {
-    "text": "The KYC policy shall include Monitoring of Transactions as one of the four key elements.",
+    "text": "The KYC policy must include Monitoring of Transactions as one of the four key elements.",
     "clause": "rbi-nbfc-kyc-2025 6(2)(iv)",
-    "quote": "Monitoring of Transactions"
+    "quote": "Monitoring of Transactions",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -797,17 +857,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2929,
-  "output_tokens": 191,
-  "seconds": 2.871,
+  "input_tokens": 2878,
+  "output_tokens": 188,
+  "seconds": 2.792,
   "question": "How often should we redo our money laundering risk assessment?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall review its money laundering risk assessment at least annually.",
+    "text": "The NBFC shall review its risk assessment at least annually.",
     "clause": "rbi-nbfc-kyc-2025 10(3)",
-    "quote": "However, the NBFC shall review it at least annually."
+    "quote": "However, the NBFC shall review it at least annually.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -825,17 +887,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2687,
-  "output_tokens": 225,
-  "seconds": 3.221,
+  "input_tokens": 2771,
+  "output_tokens": 241,
+  "seconds": 3.229,
   "question": "Do we need to repeat due diligence when an existing customer takes a second product?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "If an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned.",
+    "text": "If an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there is no need for a fresh CDD exercise as far as identification of the customer is concerned.",
     "clause": "rbi-nbfc-kyc-2025 17(6)",
-    "quote": "Thus, if an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned."
+    "quote": "apply the CDD procedure at the Unique Customer Identification Customer (UCIC) level. Thus, if an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -853,17 +917,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7936,
-  "output_tokens": 333,
-  "seconds": 8.815,
+  "input_tokens": 8169,
+  "output_tokens": 325,
+  "seconds": 7.245,
   "question": "We suspect laundering but checking identity would alert the customer. What do we do?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Where the NBFC forms a suspicion of money laundering or terrorist financing, and it reasonably believes that performing the CDD process will tip off the customer, it shall not pursue the CDD process and instead file an STR with FIU-IND.",
+    "text": "Where an NBFC suspects money laundering or terrorist financing and reasonably believes that performing CDD will tip off the customer, it must not pursue the CDD process and instead file an STR with FIU-IND.",
     "clause": "rbi-nbfc-kyc-2025 19",
-    "quote": "Where the NBFC forms a suspicion of money laundering or terrorist financing, and it reasonably believes that performing the CDD process will tip off the customer, it shall not pursue the CDD process and instead file an STR with FIU-IND."
+    "quote": "Where the NBFC forms a suspicion of money laundering or terrorist financing, and it reasonably believes that performing the CDD process will tip off the customer, it shall not pursue the CDD process and instead file an STR with FIU-IND.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -881,17 +947,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2083,
+  "input_tokens": 2429,
   "output_tokens": 182,
-  "seconds": 35.071,
+  "seconds": 35.264,
   "question": "May we tell a customer why they were rated high risk?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall keep the risk categorisation of a customer and the specific reasons for such categorisation confidential and shall not reveal this information to the customer to avoid tipping off.",
     "clause": "rbi-nbfc-kyc-2025 20(4)",
-    "quote": "The NBFC shall keep the risk categorisation of a customer and the specific reasons for such categorisation confidential and shall not reveal this information to the customer to avoid tipping off."
+    "quote": "The NBFC shall keep the risk categorisation of a customer and the specific reasons for such categorisation confidential and shall not reveal this information to the customer to avoid tipping off.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -909,27 +977,67 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2419,
-  "output_tokens": 394,
-  "seconds": 3.221,
+  "input_tokens": 2356,
+  "output_tokens": 643,
+  "seconds": 4.16,
   "question": "What factors go into deciding a customer's risk category?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall undertake risk categorisation based on parameters such as the customer’s identity, social / financial status, nature of business activity, and information about the customer’s business and its location.",
+    "text": "The NBFC shall undertake risk categorisation based on the customer’s identity.",
     "clause": "rbi-nbfc-kyc-2025 20(3)",
-    "quote": "The NBFC shall undertake risk categorisation based on parameters such as the customer’s identity, social / financial status, nature of business activity, and information about the customer’s business and its location"
+    "quote": "The NBFC shall undertake risk categorisation based on parameters such as the customer’s identity",
+    "doubt": ""
    },
    {
-    "text": "Other risk categorisation parameters include geographical risk covering customers as well as transactions, type of products / services offered, delivery channel used, and types of transactions undertaken.",
+    "text": "The NBFC shall undertake risk categorisation based on the customer's social or financial status.",
     "clause": "rbi-nbfc-kyc-2025 20(3)",
-    "quote": "geographical risk covering customers as well as transactions, type of products / services offered, delivery channel used for delivery of products / services, types of transactions undertaken such as cash, cheque / monetary instruments, wire transfers, forex transactions, etc."
+    "quote": "social / financial status",
+    "doubt": ""
    },
    {
-    "text": "The NBFC may also factor in the ability to confirm identity documents through online or other services offered by issuing authorities, while considering customer’s identity.",
+    "text": "The NBFC shall undertake risk categorisation based on the nature of business activity.",
     "clause": "rbi-nbfc-kyc-2025 20(3)",
-    "quote": "The NBFC may also factor in the ability to confirm identity documents through online or other services offered by issuing authorities, while considering customer’s identity."
+    "quote": "nature of business activity",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall undertake risk categorisation based on information about the customer’s business and its location.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "information about the customer’s business and its location",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall undertake risk categorisation based on geographical risk covering customers as well as transactions.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "geographical risk covering customers as well as transactions",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall undertake risk categorisation based on the type of products or services offered.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "type of products / services offered",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall undertake risk categorisation based on the delivery channel used for delivery of products or services.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "delivery channel used for delivery of products / services",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall undertake risk categorisation based on the types of transactions undertaken such as cash, cheque or monetary instruments, wire transfers, forex transactions, etc.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "types of transactions undertaken such as cash, cheque / monetary instruments, wire transfers, forex transactions, etc.",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC may factor in the ability to confirm identity documents through online or other services offered by issuing authorities while considering the customer’s identity.",
+    "clause": "rbi-nbfc-kyc-2025 20(3)",
+    "quote": "The NBFC may also factor in the ability to confirm identity documents through online or other services offered by issuing authorities, while considering customer’s identity.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -947,27 +1055,31 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3474,
-  "output_tokens": 289,
-  "seconds": 5.252,
+  "input_tokens": 3261,
+  "output_tokens": 265,
+  "seconds": 36.388,
   "question": "Can we turn down a KYC application from a disabled person without giving a reason?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The Customer Acceptance Policy shall not result in denial of a financial facility to members of the general public, especially those who are financially or socially disadvantaged, including the Persons with Disabilities (PwDs).",
+    "text": "The Customer Acceptance Policy shall not result in denial of a financial facility to persons with disabilities.",
     "clause": "rbi-nbfc-kyc-2025 18",
-    "quote": "The Customer Acceptance Policy shall not result in denial of a financial facility to members of the general public, especially those who are financially or socially disadvantaged, including the Persons with Disabilities (PwDs)."
+    "quote": "The Customer Acceptance Policy shall not result in denial of a financial facility to members of the general public, especially those who are financially or socially disadvantaged, including the Persons with Disabilities (PwDs).",
+    "doubt": ""
    },
    {
     "text": "The NBFC shall not reject an application for onboarding or periodic updation of KYC without application of mind.",
     "clause": "rbi-nbfc-kyc-2025 18",
-    "quote": "The NBFC shall not reject an application for onboarding or periodic updation of KYC without application of mind."
+    "quote": "The NBFC shall not reject an application for onboarding or periodic updation of KYC without application of mind.",
+    "doubt": ""
    },
    {
-    "text": "The officer concerned shall duly record the reason(s) for rejection.",
+    "text": "The officer concerned shall duly record the reasons for rejection.",
     "clause": "rbi-nbfc-kyc-2025 18",
-    "quote": "The officer concerned shall duly record the reason(s) for rejection."
+    "quote": "The officer concerned shall duly record the reason(s) for rejection.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -985,14 +1097,15 @@
   "stale_citation": false,
   "source_found": false,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8197,
-  "output_tokens": 218,
-  "seconds": 6.677,
+  "input_tokens": 8302,
+  "output_tokens": 216,
+  "seconds": 5.279,
   "question": "Do we need a reference from an existing customer to open an account?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not contain information on whether a reference from an existing customer is required to open an account.",
+  "note": "Not found in the rules: The sources do not mention whether a reference from an existing customer is needed to open an account.",
   "dropped": []
  },
  {
@@ -1007,22 +1120,25 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7630,
-  "output_tokens": 431,
-  "seconds": 5.418,
+  "input_tokens": 7800,
+  "output_tokens": 464,
+  "seconds": 5.361,
   "question": "When does a walk-in customer have to be identified?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall undertake identification of walk-in customers when carrying out transactions where the amount involved is equal to or exceeds ₹50,000 as a single transaction or several connected transactions.",
-    "clause": "rbi-nbfc-kyc-2025 21(5)",
-    "quote": "Carrying out transactions for a non-account-based customer, i.e., a walk-in customer, where the amount involved is equal to or exceeds ₹50,000 whether conducted as a single transaction or several transactions that appear to be connected."
+    "text": "The NBFC shall undertake identification of walk-in customers when it has reason to believe that the customer is intentionally structuring a transaction into a series of transactions below the threshold of ₹50,000.",
+    "clause": "rbi-nbfc-kyc-2025 21(6)",
+    "quote": "The NBFC shall undertake identification of customers in the following cases:\nWhen the NBFC has reason to believe that a customer (account-based or walk-in) is intentionally structuring a transaction into a series of transactions below the threshold of ₹50,000.",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall undertake identification of walk-in customers when it has reason to believe that a walk-in customer is intentionally structuring a transaction into a series of transactions below the threshold of ₹50,000.",
-    "clause": "rbi-nbfc-kyc-2025 21(6)",
-    "quote": "When the NBFC has reason to believe that a customer (account-based or walk-in) is intentionally structuring a transaction into a series of transactions below the threshold of ₹50,000."
+    "text": "The NBFC shall undertake identification of walk-in customers when carrying out transactions where the amount involved is equal to or exceeds ₹50,000 whether conducted as a single transaction or several transactions that appear to be connected.",
+    "clause": "rbi-nbfc-kyc-2025 21(5)",
+    "quote": "The NBFC shall undertake identification of customers in the following cases:\nCarrying out transactions for a non-account-based customer, i.e., a walk-in customer, where the amount involved is equal to or exceeds ₹50,000 whether conducted as a single transaction or several transactions that appear to be connected.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1035,27 +1151,48 @@
   "facts_found": 0.5,
   "outdated_fact": false,
   "correct": false,
-  "citation_precision": 0.5,
-  "citation_recall": 0.16666666666666666,
+  "citation_precision": 0.75,
+  "citation_recall": 0.5,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2403,
-  "output_tokens": 282,
-  "seconds": 2.601,
+  "input_tokens": 2219,
+  "output_tokens": 652,
+  "seconds": 3.821,
   "question": "Can we rely on KYC already done by another regulated firm?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "An NBFC may at its option rely on customer due diligence done by a third party, subject to certain conditions.",
-    "clause": "rbi-nbfc-kyc-2025 22(3)",
-    "quote": "the NBFC, shall at its option, rely on customer due diligence done by a third party, subject to the following conditions:"
+    "text": "An NBFC may, at its option, rely on customer due diligence done by a third party for verifying the identity of customers at the commencement of an account-based relationship or for occasional transactions of ₹50,000 or more, or international money transfers.",
+    "clause": "rbi-nbfc-kyc-2025 22(1)",
+    "quote": "For the purpose of verifying the identity of customers at the time of commencement of an account-based relationship or while carrying out an occasional transaction of an amount equal to or exceeding ₹50,000 whether conducted as a single transaction or several transactions that appear to be connected, or any international money transfer operations, the NBFC, shall at its option, rely on customer due diligence done by a third party, subject to the following conditions:",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall at their discretion rely on the CDD done by an intermediary, provided that the intermediary is a regulated and supervised entity and has adequate systems in place to comply with the KYC requirements of the customers.",
+    "text": "The NBFC must obtain the customer due diligence records or information immediately from the third party or from the Central KYC Records Registry.",
+    "clause": "rbi-nbfc-kyc-2025 22(1)",
+    "quote": "The NBFC obtains the records or information of the customer due diligence carried out by the third party immediately from the third party or from the Central KYC Records Registry.",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC must take adequate steps to satisfy itself that the third party will make identification data copies and other relevant documentation available upon request without delay.",
+    "clause": "rbi-nbfc-kyc-2025 22(2)",
+    "quote": "The NBFC shall take adequate steps to satisfy itself that the third party will make copies of identification data and other relevant documentation relating to the customer due diligence requirements available, upon request, without delay.",
+    "doubt": ""
+   },
+   {
+    "text": "The third party must be regulated, supervised, or monitored by a regulator and have measures for compliance with customer due diligence and record-keeping requirements under the PML Act.",
+    "clause": "rbi-nbfc-kyc-2025 22(3)",
+    "quote": "A regulator regulates, supervises, or monitors the third party, and the third party has measures in place for compliance with customer due diligence and record-keeping requirements in line with the requirements and obligations under the PML Act.",
+    "doubt": ""
+   },
+   {
+    "text": "An NBFC may at its discretion rely on CDD done by a professional intermediary if the intermediary is a regulated and supervised entity with adequate systems to comply with customer KYC requirements.",
     "clause": "rbi-nbfc-kyc-2025 46(5)",
-    "quote": "The NBFC shall, at their discretion, rely on the CDD done by an intermediary, provided that the intermediary is a regulated and supervised entity and has adequate systems in place to comply with the KYC requirements of the customers."
+    "quote": "The NBFC shall, at their discretion, rely on the CDD done by an intermediary, provided that the intermediary is a regulated and supervised entity and has adequate systems in place to comply with the KYC requirements of the customers.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1073,17 +1210,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2646,
-  "output_tokens": 155,
-  "seconds": 5.33,
+  "input_tokens": 2314,
+  "output_tokens": 161,
+  "seconds": 4.206,
   "question": "Who is finally answerable if a third party's KYC check turns out to be wrong?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC bears ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures.",
+    "text": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable.",
     "clause": "rbi-nbfc-kyc-2025 22(5)",
-    "quote": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable."
+    "quote": "The NBFC will have the ultimate responsibility for customer due diligence and undertaking enhanced due diligence measures, as applicable.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1101,17 +1240,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2555,
+  "input_tokens": 2634,
   "output_tokens": 179,
-  "seconds": 2.344,
+  "seconds": 2.467,
   "question": "What shareholding makes someone the beneficial owner of a company?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Ownership of or entitlement to more than 10 percent of the shares or capital or profits of the company constitutes a controlling ownership interest for identifying a beneficial owner.",
+    "text": "Ownership of or entitlement to more than 10 percent of the shares, capital, or profits of the company constitutes a controlling ownership interest for a beneficial owner.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(iv)(a)",
-    "quote": "‘Controlling ownership interest’ means ownership of / entitlement to more than 10 percent of the shares or capital or profits of the company."
+    "quote": "‘Controlling ownership interest’ means ownership of / entitlement to more than 10 percent of the shares or capital or profits of the company.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1129,17 +1270,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2773,
-  "output_tokens": 202,
-  "seconds": 3.18,
+  "input_tokens": 2658,
+  "output_tokens": 203,
+  "seconds": 3.01,
   "question": "What stake counts as ownership in a club or society that is not incorporated?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "For an unincorporated association or body of individuals including societies, the beneficial owner is a natural person who has ownership of or entitlement to more than 15 percent of the property, capital, or profits.",
+    "text": "For an unincorporated association or body of individuals such as a society, the beneficial owner includes a natural person with ownership of or entitlement to more than 15 percent of the property, capital, or profits.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(iv)(c)",
-    "quote": "Where the customer is an unincorporated association or body of individuals, the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person, has / have ownership of / entitlement to more than 15 percent of the property or capital or profits of the unincorporated association or body of individuals."
+    "quote": "Where the customer is an unincorporated association or body of individuals, the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person, has / have ownership of / entitlement to more than 15 percent of the property or capital or profits of the unincorporated association or body of individuals.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1157,17 +1300,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2643,
-  "output_tokens": 194,
-  "seconds": 2.954,
+  "input_tokens": 2670,
+  "output_tokens": 184,
+  "seconds": 2.716,
   "question": "Do we have to trace the owners of a listed company?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Where the customer or the owner of the controlling interest is a subsidiary of such listed entities, it is not necessary to identify and verify the identity of any shareholder or beneficial owner of such entities.",
+    "text": "It is not necessary to identify and verify the identity of any shareholder or beneficial owner of an entity that is a subsidiary of listed entities.",
     "clause": "rbi-nbfc-kyc-2025 38(1)(iii)",
-    "quote": "it is a subsidiary of such listed entities; it is not necessary to identify and verify the identity of any shareholder or beneficial owner of such entities."
+    "quote": "it is a subsidiary of such listed entities; it is not necessary to identify and verify the identity of any shareholder or beneficial owner of such entities.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1185,42 +1330,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3714,
-  "output_tokens": 421,
-  "seconds": 4.904,
+  "input_tokens": 4470,
+  "output_tokens": 254,
+  "seconds": 3.813,
   "question": "What counts as an officially valid document?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Officially Valid Document means the passport.",
+    "text": "Officially Valid Document means the passport, the driving licence, proof of possession of Aadhaar number, the Voter's Identity Card issued by the Election Commission of India, the job card issued by NREGA and signed by a State Government officer, and the National Population Register letter with name and address.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "‘Officially Valid Document (OVD)’ means the passport"
-   },
-   {
-    "text": "Officially Valid Document means the driving licence.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "the driving licence"
-   },
-   {
-    "text": "Officially Valid Document means proof of possession of Aadhaar number.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "proof of possession of Aadhaar number"
-   },
-   {
-    "text": "Officially Valid Document means the Voter's Identity Card that the Election Commission of India issues.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "the Voter's Identity Card that the Election Commission of India issues"
-   },
-   {
-    "text": "Officially Valid Document means the job card that NREGA issues and an officer of the State Government duly signs.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "the job card that NREGA issues and an officer of the State Government duly signs"
-   },
-   {
-    "text": "Officially Valid Document means the letter that the National Population Register issues containing details of name and address.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)",
-    "quote": "and the letter that the National Population Register issues containing details of name and address."
+    "quote": "‘Officially Valid Document (OVD)’ means the passport, the driving licence, proof of possession of Aadhaar number, the Voter's Identity Card that the Election Commission of India issues, the job card that NREGA issues and an officer of the State Government duly signs, and the letter that the National Population Register issues containing details of name and address.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1233,42 +1355,42 @@
   "facts_found": 1,
   "outdated_fact": false,
   "correct": true,
-  "citation_precision": 0.5,
+  "citation_precision": 1.0,
   "citation_recall": 0.5,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3685,
-  "output_tokens": 562,
-  "seconds": 4.038,
+  "input_tokens": 3553,
+  "output_tokens": 471,
+  "seconds": 3.46,
   "question": "Customer moved to a new city and the passport shows the old address. What can prove the new address?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "When the customer furnishes an OVD that does not have an updated address, the NBFC shall deem utility bills of any service provider which are not more than two months old to be OVDs for proof of address.",
+    "text": "When a customer furnishes an OVD that does not have an updated address, the NBFC shall deem a utility bill which is not more than two months old of any service provider to be an OVD for the limited purpose of proof of address.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)(b)",
-    "quote": "utility bill which is not more than two months old of any service provider (electricity, telephone, post-paid mobile phone, piped gas, water bill);"
+    "quote": "utility bill which is not more than two months old of any service provider (electricity, telephone, post-paid mobile phone, piped gas, water bill);",
+    "doubt": ""
    },
    {
-    "text": "Property or Municipal tax receipts can serve as deemed OVDs for proof of address when the customer's OVD lacks an updated address.",
+    "text": "Property or Municipal tax receipt is deemed to be an OVD for proof of address when the OVD lacks an updated address.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)(b)",
-    "quote": "property or Municipal tax receipt;"
+    "quote": "property or Municipal tax receipt;",
+    "doubt": ""
    },
    {
-    "text": "Pension or family pension payment orders issued to retired employees containing the address can be used as deemed OVDs for proof of address.",
+    "text": "Pension or family pension payment orders containing the address are deemed to be OVDs for proof of address when the submitted OVD does not have an updated address.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)(b)",
-    "quote": "pension or family pension payment orders (PPOs) issued to retired employees by Government Departments or Public Sector Undertakings, if they contain the address;"
+    "quote": "pension or family pension payment orders (PPOs) issued to retired employees by Government Departments or Public Sector Undertakings, if they contain the address;",
+    "doubt": ""
    },
    {
-    "text": "Accommodation allotment letters from specified employers and leave and licence agreements allotting official accommodation are accepted as deemed OVDs for proof of address.",
+    "text": "Allotment letters of accommodation from employers or leave and licence agreements with such employers are deemed to be OVDs for proof of address when the customer's OVD lacks an updated address.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)(b)",
-    "quote": "letter of allotment of accommodation from employer that is issued by State Government or Central Government Departments, statutory or regulatory bodies, public sector undertakings, scheduled commercial banks, financial institutions and listed companies and leave and licence agreements with such employers allotting official accommodation;"
-   },
-   {
-    "text": "For a foreign national whose OVD does not contain address details, documents issued by foreign government departments and letters issued by the Foreign Embassy or Mission in India act as proof of address.",
-    "clause": "rbi-nbfc-kyc-2025 5(1)(xiv)(d)",
-    "quote": "if the OVD that a foreign national presents does not contain the details of address, the NBFC shall accept documents that Government departments of foreign jurisdictions issue, and a letter that the Foreign Embassy or Mission in India issues, as proof of address."
+    "quote": "letter of allotment of accommodation from employer that is issued by State Government or Central Government Departments, statutory or regulatory bodies, public sector undertakings, scheduled commercial banks, financial institutions and listed companies and leave and licence agreements with such employers allotting official accommodation;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1286,17 +1408,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3471,
+  "input_tokens": 3061,
   "output_tokens": 259,
-  "seconds": 5.429,
+  "seconds": 5.538,
   "question": "How does a customer report a change of address during a KYC refresh?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "In case of a change only in the address details of the customer, the NBFC shall obtain a self-declaration of the new address from the customer through customer’s email-id registered with the NBFC, customer’s mobile number registered with the NBFC, ATMs, digital channels (including mobile application of NBFC), letter, etc.",
     "clause": "rbi-nbfc-kyc-2025 42(3)(ii)",
-    "quote": "In case of a change only in the address details of the customer, the NBFC shall obtain a self-declaration of the new address from the customer through customer’s email-id registered with the NBFC, customer’s mobile number registered with the NBFC, ATMs, digital channels (including mobile application of NBFC), letter, etc."
+    "quote": "In case of a change only in the address details of the customer, the NBFC shall obtain a self-declaration of the new address from the customer through customer’s email-id registered with the NBFC, customer’s mobile number registered with the NBFC, ATMs, digital channels (including mobile application of NBFC), letter, etc.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1314,17 +1438,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2991,
-  "output_tokens": 203,
-  "seconds": 8.197,
+  "input_tokens": 3111,
+  "output_tokens": 206,
+  "seconds": 5.422,
   "question": "Nothing has changed since last time. What does an individual need to do for a KYC refresh?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "In case of no change in the KYC information, the individual customer needs to provide a self-declaration.",
+    "text": "In case of no change in the KYC information, the customer needs to provide a self-declaration to the NBFC.",
     "clause": "rbi-nbfc-kyc-2025 42(3)(i)",
-    "quote": "In case of no change in the KYC information, the NBFC shall obtain a self-declaration from the customer in this regard through the customer’s email-id registered with the NBFC, customer’s mobile number registered with the NBFC, digital channels (including mobile application of NBFC) letter, etc."
+    "quote": "In case of no change in the KYC information, the NBFC shall obtain a self-declaration from the customer in this regard through the customer’s email-id registered with the NBFC, customer’s mobile number registered with the NBFC, digital channels (including mobile application of NBFC) letter, etc.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1342,22 +1468,25 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2234,
-  "output_tokens": 288,
-  "seconds": 8.548,
+  "input_tokens": 2130,
+  "output_tokens": 260,
+  "seconds": 7.17,
   "question": "How many reminders must we send before and after a KYC refresh falls due?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Prior to the due date of periodic updation of KYC, the NBFC must give at least three advance intimations.",
+    "text": "Prior to the due date of periodic updation of KYC, the NBFC shall give at least three advance intimations.",
     "clause": "rbi-nbfc-kyc-2025 42(7)",
-    "quote": "Prior to the due date of periodic updation of KYC, the NBFC shall give at least three advance intimations, including at least one intimation by letter, at appropriate intervals to its customers through available communication options / channels for complying with the requirement of periodic updation of KYC."
+    "quote": "Prior to the due date of periodic updation of KYC, the NBFC shall give at least three advance intimations",
+    "doubt": ""
    },
    {
-    "text": "Subsequent to the due date, the NBFC must give at least three reminders to customers who have still not complied.",
+    "text": "Subsequent to the due date, the NBFC shall give at least three reminders to such customers who have still not complied with the requirements.",
     "clause": "rbi-nbfc-kyc-2025 42(7)",
-    "quote": "Subsequent to the due date, the NBFC shall give at least three reminders, including at least one reminder by letter, at appropriate intervals, to such customers who have still not complied with the requirements, despite advance intimations."
+    "quote": "Subsequent to the due date, the NBFC shall give at least three reminders, including at least one reminder by letter, at appropriate intervals, to such customers who have still not complied with the requirements, despite advance intimations.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1375,22 +1504,31 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 4109,
-  "output_tokens": 324,
-  "seconds": 66.246,
+  "input_tokens": 3706,
+  "output_tokens": 377,
+  "seconds": 34.412,
   "question": "Account holder was a child and has now turned 18. What is needed?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "In case of customers for whom the NBFC opened an account when they were minors, the NBFC shall obtain fresh photographs upon their becoming a major and, at that time, shall ensure that CDD documents as per the current CDD standards are available.",
+    "text": "The NBFC shall obtain fresh photographs when customers for whom an account was opened as minors become majors.",
     "clause": "rbi-nbfc-kyc-2025 42(3)(iv)",
-    "quote": "In case of customers for whom the NBFC opened an account when they were minors, the NBFC shall obtain fresh photographs upon their becoming a major and, at that time, shall ensure that CDD documents as per the current CDD standards are available."
+    "quote": "In case of customers for whom the NBFC opened an account when they were minors, the NBFC shall obtain fresh photographs upon their becoming a major and, at that time, shall ensure that CDD documents as per the current CDD standards are available.",
+    "doubt": ""
    },
    {
-    "text": "Wherever required, the NBFC may carry out fresh KYC of such customers, i.e., customers for whom it opened account when they were minor, upon their becoming a major.",
+    "text": "The NBFC shall ensure that CDD documents as per current standards are available when minor account holders become majors.",
     "clause": "rbi-nbfc-kyc-2025 42(3)(iv)",
-    "quote": "Wherever required, the NBFC may carry out fresh KYC of such customers, i.e., customers for whom it opened account when they were minor, upon their becoming a major."
+    "quote": "In case of customers for whom the NBFC opened an account when they were minors, the NBFC shall obtain fresh photographs upon their becoming a major and, at that time, shall ensure that CDD documents as per the current CDD standards are available.",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC may carry out fresh KYC of such customers upon their becoming a major, wherever required.",
+    "clause": "rbi-nbfc-kyc-2025 42(3)(iv)",
+    "quote": "Wherever required, the NBFC may carry out fresh KYC of such customers, i.e., customers for whom it opened account when they were minor, upon their becoming a major.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1408,17 +1546,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3964,
-  "output_tokens": 287,
-  "seconds": 11.538,
+  "input_tokens": 3788,
+  "output_tokens": 212,
+  "seconds": 2.902,
   "question": "What happens if an existing customer refuses to give a PAN?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "If a customer having an existing account-based relationship with a NBFC gives in writing to the NBFC that they do not want to submit their PAN or equivalent e-document thereof or Form No. 60, the NBFC shall close the account and all obligations due in relation to the account shall be appropriately settled after establishing the identity of the customer by obtaining the identification documents as applicable to the customer.",
+    "text": "If an existing customer gives in writing that they do not want to submit their PAN, equivalent e-document, or Form No. 60, the NBFC must close the account.",
     "clause": "rbi-nbfc-kyc-2025 43",
-    "quote": "Provided further that if a customer having an existing account-based relationship with a NBFC gives in writing to the NBFC that they do not want to submit their PAN or equivalent e-document thereof or Form No. 60, the NBFC shall close the account and all obligations due in relation to the account shall be appropriately settled after establishing the identity of the customer by obtaining the identification documents as applicable to the customer."
+    "quote": "Provided further that if a customer having an existing account-based relationship with a NBFC gives in writing to the NBFC that they do not want to submit their PAN or equivalent e-document thereof or Form No. 60, the NBFC shall close the account",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1436,42 +1576,43 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3257,
-  "output_tokens": 635,
-  "seconds": 3.659,
+  "input_tokens": 3530,
+  "output_tokens": 540,
+  "seconds": 35.036,
   "question": "Extra checks for customers onboarded remotely without video",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall categorise non-face-to-face customers as high-risk customers and subject their accounts to enhanced monitoring until their identity is verified face-to-face or through V-CIP.",
-    "clause": "rbi-nbfc-kyc-2025 44(6)",
-    "quote": "The NBFC shall categorise such customers as high-risk customers and shall subject accounts opened in non-face-to-face mode to enhanced monitoring until the identity of the customer is verified in face-to-face manner or through V-CIP."
-   },
-   {
-    "text": "Alternate mobile numbers shall not be linked post CDD for transaction OTP or updates, and transactions are permitted only from the account-opening mobile number.",
-    "clause": "rbi-nbfc-kyc-2025 44(2)",
-    "quote": "In order to prevent frauds, alternate mobile numbers shall not be linked post CDD with such accounts for transaction OTP, transaction updates, etc. The NBFC shall permit transactions only from the mobile number used for account opening."
-   },
-   {
-    "text": "The NBFC shall have a Board-approved policy delineating a robust process of due diligence for dealing with requests for change of registered mobile number.",
-    "clause": "rbi-nbfc-kyc-2025 44(2)",
-    "quote": "The NBFC shall have a Board-approved policy delineating a robust process of due diligence for dealing with requests for change of registered mobile number."
-   },
-   {
-    "text": "The NBFC shall verify the current address through positive confirmation before allowing operations in the account, apart from obtaining current address proof.",
+    "text": "Apart from obtaining current address proof, NBFCs must verify current address through positive confirmation before allowing account operations.",
     "clause": "rbi-nbfc-kyc-2025 44(3)",
-    "quote": "Apart from obtaining the current address proof, the NBFC shall verify the current address through positive confirmation before allowing operations in the account."
+    "quote": "Apart from obtaining the current address proof, the NBFC shall verify the current address through positive confirmation before allowing operations in the account.",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall obtain PAN from the customer and verify it from the verification facility of the issuing authority.",
+    "text": "NBFCs must obtain PAN from the customer and verify it from the issuing authority's verification facility.",
     "clause": "rbi-nbfc-kyc-2025 44(4)",
-    "quote": "The NBFC shall obtain PAN from the customer and the PAN shall be verified from the verification facility of the issuing authority."
+    "quote": "The NBFC shall obtain PAN from the customer and the PAN shall be verified from the verification facility of the issuing authority.",
+    "doubt": ""
    },
    {
-    "text": "The first transaction in non-face-to-face accounts shall be a credit from an existing KYC-complied bank account of the customer.",
+    "text": "NBFCs must categorise non-face-to-face customers as high-risk and subject their accounts to enhanced monitoring until identity is verified face-to-face or via V-CIP.",
+    "clause": "rbi-nbfc-kyc-2025 44(6)",
+    "quote": "The NBFC shall categorise such customers as high-risk customers and shall subject accounts opened in non-face-to-face mode to enhanced monitoring until the identity of the customer is verified in face-to-face manner or through V-CIP.",
+    "doubt": ""
+   },
+   {
+    "text": "Alternate mobile numbers must not be linked post CDD for transaction OTP or updates, and transactions are permitted only from the mobile number used for account opening.",
+    "clause": "rbi-nbfc-kyc-2025 44(2)",
+    "quote": "In order to prevent frauds, alternate mobile numbers shall not be linked post CDD with such accounts for transaction OTP, transaction updates, etc. The NBFC shall permit transactions only from the mobile number used for account opening.",
+    "doubt": ""
+   },
+   {
+    "text": "The first transaction in such accounts must be a credit from the customer's existing KYC-complied bank account.",
     "clause": "rbi-nbfc-kyc-2025 44(5)",
-    "quote": "First transaction in such accounts shall be a credit from existing KYC-complied bank account of the customer."
+    "quote": "First transaction in such accounts shall be a credit from existing KYC-complied bank account of the customer.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1489,17 +1630,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2254,
-  "output_tokens": 155,
-  "seconds": 5.647,
+  "input_tokens": 2149,
+  "output_tokens": 153,
+  "seconds": 2.611,
   "question": "Who must sign off on opening an account for a politician from another country?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC must obtain approval from senior management to open an account for a Politically Exposed Person.",
+    "text": "The NBFC shall obtain approval to open an account for a PEP from the senior management.",
     "clause": "rbi-nbfc-kyc-2025 45(1)(iii)",
-    "quote": "The NBFC shall obtain approval to open an account for a PEP from the senior management;"
+    "quote": "The NBFC shall obtain approval to open an account for a PEP from the senior management;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1517,17 +1660,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
   "input_tokens": 2267,
-  "output_tokens": 114,
-  "seconds": 68.718,
+  "output_tokens": 117,
+  "seconds": 37.639,
   "question": "Do the rules for politically exposed persons cover their relatives?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The instructions for Politically Exposed Persons also apply to family members or close associates of PEPs.",
+    "text": "The instructions regarding accounts of Politically Exposed Persons shall also apply to family members or close associates of PEPs.",
     "clause": "rbi-nbfc-kyc-2025 45(2)",
-    "quote": "These instructions shall also apply to family members or close associates of PEPs."
+    "quote": "These instructions shall also apply to family members or close associates of PEPs.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1545,17 +1690,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2311,
+  "input_tokens": 2560,
   "output_tokens": 172,
-  "seconds": 10.15,
+  "seconds": 6.525,
   "question": "How long do we keep transaction records?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall maintain all necessary records of transactions between the NBFC and the customer, both domestic and international, for at least five years from the date of transaction.",
     "clause": "rbi-nbfc-kyc-2025 47(1)",
-    "quote": "maintain all necessary records of transactions between the NBFC and the customer, both domestic and international, for at least five years from the date of transaction;"
+    "quote": "maintain all necessary records of transactions between the NBFC and the customer, both domestic and international, for at least five years from the date of transaction;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1573,17 +1720,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 4,
-  "input_tokens": 8521,
-  "output_tokens": 312,
-  "seconds": 8.788,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 3014,
+  "output_tokens": 191,
+  "seconds": 37.097,
   "question": "How long must identity records be kept after a customer leaves?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The records pertaining to the identification of customers and their addresses obtained while opening the account and during the business relationship must be preserved for at least five years after the business relationship has ended.",
+    "text": "The NBFC must preserve records pertaining to the identification of customers and their addresses for at least five years after the business relationship has ended.",
     "clause": "rbi-nbfc-kyc-2025 47(2)",
-    "quote": "preserve the records pertaining to the identification of the customers and their addresses, obtained while opening the account and during the course of business relationship, for at least five years after the business relationship has ended;"
+    "quote": "preserve the records pertaining to the identification of the customers and their addresses, obtained while opening the account and during the course of business relationship, for at least five years after the business relationship has ended;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1601,17 +1750,25 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2541,
-  "output_tokens": 188,
-  "seconds": 8.669,
+  "input_tokens": 2722,
+  "output_tokens": 253,
+  "seconds": 6.121,
   "question": "Where do we register customers that are charities?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall ensure that in case of customers who are non-profit organisations, the NBFC registers details of such customers on the DARPAN Portal of NITI Aayog.",
     "clause": "rbi-nbfc-kyc-2025 48",
-    "quote": "The NBFC shall ensure that in case of customers who are non-profit organisations, the NBFC registers details of such customers on the DARPAN Portal of NITI Aayog."
+    "quote": "The NBFC shall ensure that in case of customers who are non-profit organisations, the NBFC registers details of such customers on the DARPAN Portal of NITI Aayog.",
+    "doubt": ""
+   },
+   {
+    "text": "If they are not registered, the NBFC shall register the details on the DARPAN Portal.",
+    "clause": "rbi-nbfc-kyc-2025 48",
+    "quote": "If they are not registered, the NBFC shall register the details on the DARPAN Portal.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1628,24 +1785,24 @@
   "citation_recall": 1.0,
   "stale_citation": false,
   "source_found": true,
-  "dropped_claims": 1,
-  "llm_calls": 4,
-  "input_tokens": 7916,
-  "output_tokens": 382,
-  "seconds": 9.927,
+  "dropped_claims": 0,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 3006,
+  "output_tokens": 211,
+  "seconds": 2.66,
   "question": "Is each day of late reporting to the financial intelligence unit treated separately?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Each day of delay in reporting a transaction or rectifying a misrepresented transaction beyond the specified time limit constitutes a separate violation.",
+    "text": "When furnishing information to the Director of FIU-IND, a delay of each day in not reporting a transaction or rectifying a misrepresented transaction beyond the specified time limit constitutes a separate violation.",
     "clause": "rbi-nbfc-kyc-2025 51",
-    "quote": "When furnishing information to the Director, FIU-IND, a delay of each day in not reporting a transaction or delay of each day in rectifying a mis-represented transaction beyond the time limit as specified in the Rule shall constitute as a separate violation."
+    "quote": "When furnishing information to the Director, FIU-IND, a delay of each day in not reporting a transaction or delay of each day in rectifying a mis-represented transaction beyond the time limit as specified in the Rule shall constitute as a separate violation.",
+    "doubt": ""
    }
   ],
   "note": "",
-  "dropped": [
-   "Each day of delay in reporting a transaction to the Director, FIU-IND constitutes a separate violation. (the quote is not in 51)"
-  ]
+  "dropped": []
  },
  {
   "question_id": "D053",
@@ -1659,17 +1816,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2859,
-  "output_tokens": 256,
-  "seconds": 6.413,
+  "input_tokens": 3018,
+  "output_tokens": 215,
+  "seconds": 2.867,
   "question": "How often must the North Korea sanctions list be checked?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall verify the UNSCR 1718 Sanctions List every day.",
+    "text": "The NBFC must verify the UN Sanctions List for North Korea every day.",
     "clause": "rbi-nbfc-kyc-2025 56",
-    "quote": "The NBFC shall verify every day, the ‘UNSCR 1718 Sanctions List of Designated Individuals and Entities‘, as available at https://www.mea.gov.in/Implementation-of-UNSC-Sanctions-DPRK.htm, to take into account any modifications to the list in terms of additions, deletions or other changes and also ensure compliance with the ‘Implementation of Security Council Resolution on Democratic People’s Republic of Korea Order, 2017’, as amended from time to time by the Central Government."
+    "quote": "The NBFC shall verify every day, the ‘UNSCR 1718 Sanctions List of Designated Individuals and Entities‘, as available at https://www.mea.gov.in/Implementation-of-UNSC-Sanctions-DPRK.htm, to take into account any modifications to the list in terms of additions, deletions or other changes",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1687,27 +1846,31 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2728,
-  "output_tokens": 404,
-  "seconds": 33.819,
+  "input_tokens": 3071,
+  "output_tokens": 375,
+  "seconds": 33.77,
   "question": "What do we do if a customer matches the weapons of mass destruction list?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall ensure not to carry out transactions in case the particulars of the individual or entity match with the particulars in the designated list.",
     "clause": "rbi-nbfc-kyc-2025 55(2)",
-    "quote": "In accordance with paragraph 3 of the aforementioned Order, the NBFC shall ensure not to carry out transactions in case the particulars of the individual / entity match with the particulars in the designated list."
+    "quote": "the NBFC shall ensure not to carry out transactions in case the particulars of the individual / entity match with the particulars in the designated list.",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall immediately inform the transaction details with full particulars of the funds, financial assets or economic resources involved to the Central Nodal Officer.",
+    "text": "In case of a match, the NBFC shall immediately inform the transaction details with full particulars of the funds, financial assets or economic resources involved to the Central Nodal Officer.",
     "clause": "rbi-nbfc-kyc-2025 55(4)",
-    "quote": "In case of a match in the above cases, the NBFC shall immediately inform the transaction details with full particulars of the funds, financial assets or economic resources involved to the Central Nodal Officer (CNO), designated as the authority to exercise powers under section 12A of the WMD Act, 2005."
+    "quote": "In case of a match in the above cases, the NBFC shall immediately inform the transaction details with full particulars of the funds, financial assets or economic resources involved to the Central Nodal Officer (CNO)",
+    "doubt": ""
    },
    {
-    "text": "The NBFC shall send a copy of the communication to the State Nodal Officer where the account or transaction is held and to the RBI.",
+    "text": "The NBFC shall send a copy of the communication to the State Nodal Officer, where the account or transaction is held and to the RBI.",
     "clause": "rbi-nbfc-kyc-2025 55(4)",
-    "quote": "The NBFC shall send a copy of the communication to the State Nodal Officer, where the account / transaction is held and to the RBI."
+    "quote": "The NBFC shall send a copy of the communication to the State Nodal Officer, where the account / transaction is held and to the RBI.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1717,25 +1880,27 @@
   "question_id": "D055",
   "answerable": true,
   "status": "answered",
-  "facts_found": 1,
+  "facts_found": 0,
   "outdated_fact": false,
-  "correct": true,
-  "citation_precision": 1.0,
-  "citation_recall": 1.0,
+  "correct": false,
+  "citation_precision": 0.0,
+  "citation_recall": 0.0,
   "stale_citation": false,
-  "source_found": true,
+  "source_found": false,
   "dropped_claims": 0,
-  "llm_calls": 4,
-  "input_tokens": 6941,
-  "output_tokens": 311,
-  "seconds": 39.912,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 2811,
+  "output_tokens": 233,
+  "seconds": 2.613,
   "question": "Can we use customer data to sell them other products?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall treat information collected from customers for the purpose of opening of account as confidential and shall not divulge details thereof for the purpose of cross-selling, or for any other purpose without the express permission of the customer.",
-    "clause": "rbi-nbfc-kyc-2025 61(2)",
-    "quote": "The NBFC shall treat information collected from customers for the purpose of opening of account as confidential and shall not divulge details thereof for the purpose of cross-selling, or for any other purpose without the express permission of the customer."
+    "text": "If an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there is no need for a fresh CDD exercise regarding customer identification.",
+    "clause": "rbi-nbfc-kyc-2025 17(6)",
+    "quote": "apply the CDD procedure at the Unique Customer Identification Customer (UCIC) level. Thus, if an existing KYC-compliant customer of an NBFC desires to open another account or avail of any other product or service from the same NBFC, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1753,17 +1918,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 6198,
-  "output_tokens": 238,
-  "seconds": 11.914,
+  "input_tokens": 6187,
+  "output_tokens": 236,
+  "seconds": 5.044,
   "question": "When may we disclose confidential customer information?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Disclosure is permitted where it is under compulsion of law.",
+    "text": "Disclosure of confidential customer information is permitted when it is under compulsion of law.",
     "clause": "rbi-nbfc-kyc-2025 61(4)(i)",
-    "quote": "Where disclosure is under compulsion of law,"
+    "quote": "Where disclosure is under compulsion of law,",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1781,42 +1948,43 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
   "input_tokens": 2301,
-  "output_tokens": 479,
-  "seconds": 5.073,
+  "output_tokens": 408,
+  "seconds": 3.436,
   "question": "What sender and receiver details must travel with an international money transfer?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "All cross-border wire transfers must be accompanied by the name of the originator.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(i)(a)",
-    "quote": "name of the originator;"
+    "quote": "name of the originator;",
+    "doubt": ""
    },
    {
     "text": "All cross-border wire transfers must be accompanied by the originator account number where such an account is used to process the transaction.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(i)(b)",
-    "quote": "the originator account number where such an account is used to process the transaction;"
+    "quote": "the originator account number where such an account is used to process the transaction;",
+    "doubt": ""
    },
    {
-    "text": "All cross-border wire transfers must be accompanied by the originator’s address, or national identity number, or customer identification number, or date and place of birth.",
+    "text": "All cross-border wire transfers must be accompanied by the originator's address, or national identity number, or customer identification number, or date and place of birth.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(i)(c)",
-    "quote": "the originator’s address, or national identity number, or customer identification number, or date and place of birth;"
+    "quote": "the originator’s address, or national identity number, or customer identification number, or date and place of birth;",
+    "doubt": ""
    },
    {
     "text": "All cross-border wire transfers must be accompanied by the name of the beneficiary.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(i)(d)",
-    "quote": "name of the beneficiary; and"
+    "quote": "name of the beneficiary; and",
+    "doubt": ""
    },
    {
     "text": "All cross-border wire transfers must be accompanied by the beneficiary account number where such an account is used to process the transaction.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(i)(e)",
-    "quote": "the beneficiary account number where such an account is used to process the transaction."
-   },
-   {
-    "text": "In the absence of an account, a unique transaction reference number should be included which permits traceability of the transaction.",
-    "clause": "rbi-nbfc-kyc-2025 69(1)(i)(e)",
-    "quote": "In the absence of an account, a unique transaction reference number should be included which permits traceability of the transaction."
+    "quote": "the beneficiary account number where such an account is used to process the transaction.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1834,17 +2002,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 1,
   "llm_calls": 4,
-  "input_tokens": 6709,
-  "output_tokens": 331,
-  "seconds": 72.308,
+  "input_tokens": 6585,
+  "output_tokens": 321,
+  "seconds": 7.668,
   "question": "Is a card purchase treated as a wire transfer?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Wire transfer instructions do not cover transfers for purchasing goods or services using a credit card, debit card, or prepaid payment instrument, provided the card or PPI identifier accompanies all transfers flowing from the transaction.",
+    "text": "Any transfer that flows from a credit card, debit card, or prepaid payment instrument purchase of goods or services is not covered by wire transfer instructions, provided the card or PPI identifier accompanies all transfers.",
     "clause": "rbi-nbfc-kyc-2025 69(1)(vi)(a)",
-    "quote": "Any transfer that flows from a transaction carried out using a credit card / debit card / Prepaid Payment Instrument (PPI), including through a token or any other similar reference string associated with the card / PPI, for the purchase of goods or services, so long as the credit or debit card number or PPI id or reference number accompanies all transfers flowing from the transaction."
+    "quote": "Any transfer that flows from a transaction carried out using a credit card / debit card / Prepaid Payment Instrument (PPI), including through a token or any other similar reference string associated with the card / PPI, for the purchase of goods or services, so long as the credit or debit card number or PPI id or reference number accompanies all transfers flowing from the transaction.",
+    "doubt": "the clause may say something else"
    }
   ],
   "note": "",
@@ -1862,17 +2032,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2580,
+  "input_tokens": 2548,
   "output_tokens": 237,
-  "seconds": 3.008,
+  "seconds": 2.934,
   "question": "What must an intermediary do when sender details cannot travel onward with a domestic leg?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "Where technical limitations prevent the required originator or beneficiary information accompanying a cross-border wire transfer from remaining with a related domestic wire transfer, the intermediary NBFC shall keep a record, for at least five years, of all the information received from the ordering financial institution or another intermediary RE.",
     "clause": "rbi-nbfc-kyc-2025 69(2)(ii)(b)",
-    "quote": "Where technical limitations prevent the required originator or beneficiary information accompanying a cross-border wire transfer from remaining with a related domestic wire transfer, the intermediary NBFC shall keep a record, for at least five years, of all the information received from the ordering financial institution or another intermediary RE."
+    "quote": "Where technical limitations prevent the required originator or beneficiary information accompanying a cross-border wire transfer from remaining with a related domestic wire transfer, the intermediary NBFC shall keep a record, for at least five years, of all the information received from the ordering financial institution or another intermediary RE.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1890,27 +2062,37 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2785,
-  "output_tokens": 288,
-  "seconds": 7.806,
+  "input_tokens": 2870,
+  "output_tokens": 394,
+  "seconds": 4.045,
   "question": "What training do staff need on anti money laundering?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC must establish an ongoing employee training programme to ensure that staff members receive adequate training in KYC, AML, and CFT policies.",
+    "text": "The NBFC shall put in place an on-going employee training programme so that the members of staff are adequately trained in KYC / AML / CFT policy.",
     "clause": "rbi-nbfc-kyc-2025 72(3)",
-    "quote": "The NBFC shall put in place an on-going employee training programme so that the members of staff are adequately trained in KYC / AML / CFT policy."
+    "quote": "The NBFC shall put in place an on-going employee training programme so that the members of staff are adequately trained in KYC / AML / CFT policy.",
+    "doubt": ""
    },
    {
-    "text": "The focus of the training must vary for frontline staff, compliance staff, and staff dealing with new customers.",
+    "text": "The focus of the training shall be different for frontline staff, compliance staff and staff dealing with new customers.",
     "clause": "rbi-nbfc-kyc-2025 72(3)",
-    "quote": "The focus of the training shall be different for frontline staff, compliance staff and staff dealing with new customers."
+    "quote": "The focus of the training shall be different for frontline staff, compliance staff and staff dealing with new customers.",
+    "doubt": ""
    },
    {
-    "text": "The front desk staff must receive special training to handle issues arising from a lack of customer education.",
+    "text": "The NBFC shall specially train the front desk staff to handle issues arising from lack of customer education.",
     "clause": "rbi-nbfc-kyc-2025 72(3)",
-    "quote": "The NBFC shall specially train the front desk staff to handle issues arising from lack of customer education."
+    "quote": "The NBFC shall specially train the front desk staff to handle issues arising from lack of customer education.",
+    "doubt": ""
+   },
+   {
+    "text": "The NBFC shall ensure the proper staffing of the audit function with persons adequately trained and well-versed in KYC / AML / CFT policies of the NBFC, regulation and related issues.",
+    "clause": "rbi-nbfc-kyc-2025 72(3)",
+    "quote": "The NBFC shall ensure the proper staffing of the audit function with persons adequately trained and well-versed in KYC / AML / CFT policies of the NBFC, regulation and related issues.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1920,40 +2102,51 @@
   "question_id": "D061",
   "answerable": true,
   "status": "answered",
-  "facts_found": 0.5,
+  "facts_found": 0.75,
   "outdated_fact": false,
   "correct": false,
   "citation_precision": 1.0,
-  "citation_recall": 0.5,
+  "citation_recall": 0.625,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2566,
-  "output_tokens": 430,
-  "seconds": 7.475,
+  "input_tokens": 2282,
+  "output_tokens": 482,
+  "seconds": 4.322,
   "question": "Which papers did a company need for an account in mid-2024?",
   "as_of": "2024-06-15",
   "answer": [
    {
-    "text": "For opening an account of a company, a certified copy of the Permanent Account Number of the company or the equivalent e-document thereof shall be obtained.",
-    "clause": "rbi-md-kyc-2016 30(c)",
-    "quote": "Permanent Account Number of the company"
-   },
-   {
-    "text": "For opening an account of a company, a certified copy of the Certificate of incorporation or the equivalent e-document thereof shall be obtained.",
+    "text": "For opening an account of a company, certified copies of the certificate of incorporation or the equivalent e-documents thereof shall be obtained.",
     "clause": "rbi-md-kyc-2016 30(a)",
-    "quote": "Certificate of incorporation"
+    "quote": "Certificate of incorporation",
+    "doubt": ""
    },
    {
-    "text": "For opening an account of a company, certified copies of documents relating to the beneficial owner, managers, officers, or employees holding an attorney to transact, as specified in paragraph 16, or equivalent e-documents thereof shall be obtained.",
+    "text": "For opening an account of a company, certified copies of the Memorandum and Articles of Association or the equivalent e-documents thereof shall be obtained.",
+    "clause": "rbi-md-kyc-2016 30(b)",
+    "quote": "Memorandum and Articles of Association",
+    "doubt": ""
+   },
+   {
+    "text": "For opening an account of a company, certified copies of the Permanent Account Number of the company or the equivalent e-documents thereof shall be obtained.",
+    "clause": "rbi-md-kyc-2016 30(c)",
+    "quote": "Permanent Account Number of the company",
+    "doubt": ""
+   },
+   {
+    "text": "For opening an account of a company, certified copies or equivalent e-documents of documents relating to beneficial owner, the managers, officers or employees holding an attorney to transact on the company's behalf shall be obtained.",
     "clause": "rbi-md-kyc-2016 30(e)",
-    "quote": "Documents, as specified in paragraph 16, relating to beneficial owner, the managers, officers or employees, as the case may be, holding an attorney to transact on the company’s behalf"
+    "quote": "Documents, as specified in paragraph 16, relating to beneficial owner, the managers, officers or employees, as the case may be, holding an attorney to transact on the company’s behalf",
+    "doubt": ""
    },
    {
     "text": "For opening an account of a company, certified copies or equivalent e-documents of the names of the relevant persons holding senior management position shall be obtained.",
     "clause": "rbi-md-kyc-2016 30(f)",
-    "quote": "the names of the relevant persons holding senior management position; and"
+    "quote": "the names of the relevant persons holding senior management position;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -1963,40 +2156,27 @@
   "question_id": "D062",
   "answerable": true,
   "status": "answered",
-  "facts_found": 1,
+  "facts_found": 0,
   "outdated_fact": false,
-  "correct": true,
+  "correct": false,
   "citation_precision": 1.0,
-  "citation_recall": 0.5,
+  "citation_recall": 0.125,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 4,
-  "input_tokens": 8260,
-  "output_tokens": 505,
-  "seconds": 38.659,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 2860,
+  "output_tokens": 208,
+  "seconds": 3.52,
   "question": "What did a trust have to submit in January 2024?",
   "as_of": "2024-01-31",
   "answer": [
    {
-    "text": "For opening an account of a trust, certified copies of the registration certificate or the equivalent e-documents thereof shall be obtained.",
-    "clause": "rbi-md-kyc-2016 32(a)",
-    "quote": "Registration certificate"
-   },
-   {
-    "text": "For opening an account of a trust, certified copies of the trust deed or the equivalent e-documents thereof shall be obtained.",
-    "clause": "rbi-md-kyc-2016 32(b)",
-    "quote": "Trust deed"
-   },
-   {
-    "text": "For opening an account of a trust, certified copies of the Permanent Account Number or Form No.60 of the trust or the equivalent e-documents thereof shall be obtained.",
-    "clause": "rbi-md-kyc-2016 32(c)",
-    "quote": "Permanent Account Number or Form No.60 of the trust"
-   },
-   {
-    "text": "For opening an account of a trust, certified copies of documents relating to beneficial owner, managers, officers or employees, holding an attorney to transact on its behalf or the equivalent e-documents thereof shall be obtained.",
+    "text": "For opening an account of a trust, certified copies of documents as specified in paragraph 16 relating to beneficial owner, managers, officers or employees, holding an attorney to transact on its behalf, or equivalent e-documents, shall be obtained.",
     "clause": "rbi-md-kyc-2016 32(d)",
-    "quote": "Documents, as specified in paragraph 16, relating to beneficial owner, managers, officers or employees, as the case may be, holding an attorney to transact on its behalf"
+    "quote": "Documents, as specified in paragraph 16, relating to beneficial owner, managers, officers or employees, as the case may be, holding an attorney to transact on its behalf",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2014,17 +2194,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2579,
-  "output_tokens": 259,
-  "seconds": 6.558,
+  "input_tokens": 2624,
+  "output_tokens": 258,
+  "seconds": 3.532,
   "question": "Could a customer use a relative's address proof in 2017?",
   "as_of": "2017-06-30",
   "answer": [
    {
-    "text": "In case the person who proposes to open an account does not have an OVD as proof of address, such person shall provide OVD of the relative with whom the person is staying as the proof of address.",
+    "text": "In case the person who proposes to open an account does not have an OVD as proof of address, such person shall provide OVD of the relative with whom the person is staying as proof of address.",
     "clause": "rbi-md-kyc-2016 19",
-    "quote": "In case the person who proposes to open an account does not have an OVD as ‘proof of address’, such person shall provide OVD of the relative as provided at sub-section 77 of section 2 of the Companies Act, 2013, read with Rule 4 of Companies (Specification of definitions details) Rules, 2014, with whom the person is staying, as the ‘proof of address’"
+    "quote": "In case the person who proposes to open an account does not have an OVD as ‘proof of address’, such person shall provide OVD of the relative as provided at sub-section 77 of section 2 of the Companies Act, 2013, read with Rule 4 of Companies (Specification of definitions details) Rules, 2014, with whom the person is staying, as the ‘proof of address’",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2042,17 +2224,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2427,
+  "input_tokens": 2575,
   "output_tokens": 191,
-  "seconds": 5.569,
+  "seconds": 2.502,
   "question": "How long did a regulated entity have to finish verifying a low risk customer in 2017?",
   "as_of": "2017-09-01",
   "answer": [
    {
-    "text": "Regulated entities had the option to complete the verification of identity of a low-risk customer within a period of six months from the date of establishment of the relationship if the customer expressed genuine inability to complete documentation requirements.",
+    "text": "Regulated entities had a period of six months from the date of establishment of the relationship to complete the verification of identity for a low risk customer who expressed inability to complete documentation requirements.",
     "clause": "rbi-md-kyc-2016 20",
-    "quote": "complete the verification of identity of the customer within a period of six months from the date of establishment of the relationship."
+    "quote": "REs shall, at their option, complete the verification of identity of the customer within a period of six months from the date of establishment of the relationship.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2070,17 +2254,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2792,
-  "output_tokens": 162,
-  "seconds": 33.887,
+  "input_tokens": 2822,
+  "output_tokens": 168,
+  "seconds": 2.614,
   "question": "What monthly withdrawal limit applied to small accounts in 2021?",
   "as_of": "2021-08-01",
   "answer": [
    {
-    "text": "The aggregate of all withdrawals and transfers in a month does not exceed rupees ten thousand.",
+    "text": "The aggregate of all withdrawals and transfers in a month for a small account does not exceed rupees ten thousand.",
     "clause": "rbi-md-kyc-2016 23(ii)",
-    "quote": "the aggregate of all withdrawals and transfers in a month does not exceed rupees ten thousand;"
+    "quote": "the aggregate of all withdrawals and transfers in a month does not exceed rupees ten thousand; and",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2098,17 +2284,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2201,
-  "output_tokens": 143,
-  "seconds": 4.679,
+  "input_tokens": 2249,
+  "output_tokens": 138,
+  "seconds": 2.184,
   "question": "Did every member of a self help group need KYC to open a savings account in 2022?",
   "as_of": "2022-03-01",
   "answer": [
    {
-    "text": "CDD of all the members of SHG shall not be required while opening the savings bank account of the SHG.",
+    "text": "CDD of all members of an SHG is not required when opening its savings bank account.",
     "clause": "rbi-md-kyc-2016 43(a)",
-    "quote": "CDD of all the members of SHG shall not be required while opening the savings bank account of the SHG."
+    "quote": "CDD of all the members of SHG shall not be required while opening the savings bank account of the SHG.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2126,17 +2314,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2234,
-  "output_tokens": 229,
-  "seconds": 2.898,
+  "input_tokens": 2313,
+  "output_tokens": 227,
+  "seconds": 3.293,
   "question": "Could banks open accounts for foreign students on a passport alone in 2020?",
   "as_of": "2020-09-01",
   "answer": [
    {
-    "text": "Banks have the option to open an NRO bank account for a foreign student based on their passport with visa and immigration endorsement, along with a photograph and a letter offering admission from the educational institution in India.",
+    "text": "Banks can open an NRO bank account of a foreign student on the basis of a passport with visa and immigration endorsement, together with a photograph and an admission offering letter from an Indian educational institution.",
     "clause": "rbi-md-kyc-2016 44(a)",
-    "quote": "Banks shall, at their option, open a Non-Resident Ordinary (NRO) bank account of a foreign student on the basis of his/her passport (with visa & immigration endorsement) bearing the proof of identity and address in the home country together with a photograph and a letter offering admission from the educational institution in India."
+    "quote": "Banks shall, at their option, open a Non-Resident Ordinary (NRO) bank account of a foreign student on the basis of his/her passport (with visa & immigration endorsement) bearing the proof of identity and address in the home country together with a photograph and a letter offering admission from the educational institution in India.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2154,17 +2344,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 4,
-  "input_tokens": 7781,
-  "output_tokens": 289,
-  "seconds": 13.272,
+  "doubted_claims": 0,
+  "llm_calls": 2,
+  "input_tokens": 2679,
+  "output_tokens": 184,
+  "seconds": 5.609,
   "question": "What approval was needed for a student from Pakistan in 2019?",
   "as_of": "2019-12-01",
   "answer": [
    {
-    "text": "Students with Pakistani nationality require prior approval of the Reserve Bank for opening an account.",
+    "text": "Students with Pakistani nationality require prior approval of the Reserve Bank for opening the account.",
     "clause": "rbi-md-kyc-2016 44(c)",
-    "quote": "Students with Pakistani nationality shall require prior approval of the Reserve Bank for opening the account."
+    "quote": "Students with Pakistani nationality shall require prior approval of the Reserve Bank for opening the account.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2182,17 +2374,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 1960,
+  "input_tokens": 2028,
   "output_tokens": 181,
-  "seconds": 7.085,
+  "seconds": 3.736,
   "question": "How soon after account opening did records go to the central KYC registry in 2023?",
   "as_of": "2023-06-01",
   "answer": [
    {
-    "text": "Regulated entities must capture a customer's KYC records and upload them onto the Central KYC Records Registry within 10 days of starting an account-based relationship.",
+    "text": "Regulated entities shall capture customer's KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",
     "clause": "rbi-md-kyc-2016 56(b)",
-    "quote": "REs shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer."
+    "quote": "REs shall capture customer’s KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2210,17 +2404,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2234,
-  "output_tokens": 163,
-  "seconds": 7.972,
+  "input_tokens": 2228,
+  "output_tokens": 181,
+  "seconds": 6.251,
   "question": "Maximum balance for OTP e-KYC deposit accounts in 2022",
   "as_of": "2022-05-01",
   "answer": [
    {
-    "text": "The aggregate balance of all the deposit accounts of the customer shall not exceed rupees one lakh.",
+    "text": "The aggregate balance of all deposit accounts for a customer opened using Aadhaar OTP based e-KYC in non-face-to-face mode shall not exceed rupees one lakh.",
     "clause": "rbi-md-kyc-2016 17(iii)",
-    "quote": "The aggregate balance of all the deposit accounts of the customer shall not exceed rupees one lakh."
+    "quote": "The aggregate balance of all the deposit accounts of the customer shall not exceed rupees one lakh.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2238,17 +2434,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2413,
+  "input_tokens": 2405,
   "output_tokens": 190,
-  "seconds": 4.265,
+  "seconds": 2.235,
   "question": "How often did risk categories have to be reviewed in 2018?",
   "as_of": "2018-10-01",
   "answer": [
    {
     "text": "A system of periodic review of risk categorisation of accounts, with such periodicity being at least once in six months, and the need for applying enhanced due diligence measures shall be put in place.",
     "clause": "rbi-md-kyc-2016 37(a)",
-    "quote": "A system of periodic review of risk categorisation of accounts, with such periodicity being at least once in six months, and the need for applying enhanced due diligence measures shall be put in place."
+    "quote": "A system of periodic review of risk categorisation of accounts, with such periodicity being at least once in six months, and the need for applying enhanced due diligence measures shall be put in place.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2266,17 +2464,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2534,
-  "output_tokens": 147,
-  "seconds": 4.991,
+  "input_tokens": 2529,
+  "output_tokens": 144,
+  "seconds": 4.97,
   "question": "Were NBFC accounts without documents capped at a certain balance in 2020?",
   "as_of": "2020-11-01",
   "answer": [
    {
-    "text": "Balances in all accounts taken together for persons unable to produce documents in NBFCs shall not exceed rupees fifty thousand at any point of time.",
+    "text": "Balances in all accounts taken together for NBFC accounts without standard documents shall not exceed rupees fifty thousand at any point of time.",
     "clause": "rbi-md-kyc-2016 24(d)",
-    "quote": "Balances in all their accounts taken together shall not exceed rupees fifty thousand at any point of time."
+    "quote": "Balances in all their accounts taken together shall not exceed rupees fifty thousand at any point of time.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2294,17 +2494,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2386,
+  "input_tokens": 2460,
   "output_tokens": 192,
-  "seconds": 3.573,
+  "seconds": 3.874,
   "question": "How long did transaction records have to be kept in 2017?",
   "as_of": "2017-03-01",
   "answer": [
    {
     "text": "REs shall maintain all necessary records of transactions between the RE and the customer, both domestic and international, for at least five years from the date of transaction.",
     "clause": "rbi-md-kyc-2016 46(a)",
-    "quote": "maintain all necessary records of transactions between the RE and the customer, both domestic and international, for at least five years from the date of transaction;"
+    "quote": "maintain all necessary records of transactions between the RE and the customer, both domestic and international, for at least five years from the date of transaction;",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2322,17 +2524,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3661,
+  "input_tokens": 5553,
   "output_tokens": 160,
-  "seconds": 5.981,
+  "seconds": 5.76,
   "question": "Could the principal officer also serve as designated director in 2021?",
   "as_of": "2021-02-01",
   "answer": [
    {
-    "text": "In no case shall the principal officer be nominated as the designated director.",
+    "text": "In no case may the Principal Officer be nominated as the Designated Director.",
     "clause": "rbi-md-kyc-2016 6(d)",
-    "quote": "In no case, the Principal Officer shall be nominated as the 'Designated Director'."
+    "quote": "In no case, the Principal Officer shall be nominated as the 'Designated Director'.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2350,17 +2554,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 6503,
-  "output_tokens": 265,
-  "seconds": 45.06,
+  "input_tokens": 6695,
+  "output_tokens": 258,
+  "seconds": 42.826,
   "question": "Was an introducer needed to open an account in 2018?",
   "as_of": "2018-05-01",
   "answer": [
    {
-    "text": "Introduction is not to be sought while opening accounts.",
+    "text": "Introduction was not to be sought while opening accounts.",
     "clause": "rbi-md-kyc-2016 13(g)",
-    "quote": "REs shall ensure that introduction is not to be sought while opening accounts."
+    "quote": "REs shall ensure that introduction is not to be sought while opening accounts.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2378,17 +2584,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2288,
+  "input_tokens": 2359,
   "output_tokens": 151,
-  "seconds": 5.283,
+  "seconds": 5.194,
   "question": "Which countries could a third party doing KYC not be based in, in 2022?",
   "as_of": "2022-07-01",
   "answer": [
    {
     "text": "The third party shall not be based in a country or jurisdiction assessed as high risk.",
     "clause": "rbi-md-kyc-2016 14(d)",
-    "quote": "The third party shall not be based in a country or jurisdiction assessed as high risk."
+    "quote": "The third party shall not be based in a country or jurisdiction assessed as high risk.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2406,27 +2614,25 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3121,
-  "output_tokens": 391,
-  "seconds": 38.857,
+  "input_tokens": 3142,
+  "output_tokens": 335,
+  "seconds": 38.447,
   "question": "What was required for non-profit customers in 2024?",
   "as_of": "2024-03-01",
   "answer": [
    {
-    "text": "REs shall ensure that in case of customers who are non-profit organisations, the details of such customers are registered on the DARPAN Portal of NITI Aayog.",
+    "text": "Regulated entities must ensure that non-profit organization customers are registered on the DARPAN Portal of NITI Aayog, and register them if they are not.",
     "clause": "rbi-md-kyc-2016 46A",
-    "quote": "REs shall ensure that in case of customers who are non-profit organisations, the details of such customers are registered on the DARPAN Portal of NITI Aayog."
+    "quote": "REs shall ensure that in case of customers who are non-profit organisations, the details of such customers are registered on the DARPAN Portal of NITI Aayog. If the same are not registered, RE shall register the details on the DARPAN Portal.",
+    "doubt": ""
    },
    {
-    "text": "If the same are not registered, RE shall register the details on the DARPAN Portal.",
+    "text": "Regulated entities must maintain registration records for non-profit organization customers for five years after the business relationship ends or the account is closed, whichever is later.",
     "clause": "rbi-md-kyc-2016 46A",
-    "quote": "If the same are not registered, RE shall register the details on the DARPAN Portal."
-   },
-   {
-    "text": "REs shall also maintain such registration records for a period of five years after the business relationship between the customer and the RE has ended or the account has been closed, whichever is later.",
-    "clause": "rbi-md-kyc-2016 46A",
-    "quote": "REs shall also maintain such registration records for a period of five years after the business relationship between the customer and the RE has ended or the account has been closed, whichever is later."
+    "quote": "REs shall also maintain such registration records for a period of five years after the business relationship between the customer and the RE has ended or the account has been closed, whichever is later.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2444,17 +2650,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2972,
+  "input_tokens": 2955,
   "output_tokens": 166,
-  "seconds": 3.076,
+  "seconds": 2.683,
   "question": "In 2024, could video KYC data be stored abroad?",
   "as_of": "2024-08-01",
   "answer": [
    {
-    "text": "The entire data and recordings of V-CIP must be stored in a system or systems located in India.",
+    "text": "The entire data and recordings of V-CIP shall be stored in a system / systems located in India.",
     "clause": "rbi-md-kyc-2016 18(c)(i)",
-    "quote": "The entire data and recordings of V-CIP shall be stored in a system / systems located in India."
+    "quote": "The entire data and recordings of V-CIP shall be stored in a system / systems located in India.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2472,17 +2680,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2236,
-  "output_tokens": 226,
-  "seconds": 5.641,
+  "input_tokens": 2267,
+  "output_tokens": 223,
+  "seconds": 33.748,
   "question": "In 2023, did regulated entities need to identify owners behind pooled accounts of professional intermediaries?",
   "as_of": "2023-08-01",
   "answer": [
    {
-    "text": "Regulated entities must identify all beneficial owners when funds held by intermediaries are not co-mingled at the RE level, or look for them when funds are co-mingled.",
+    "text": "All beneficial owners must be identified where funds held by professional intermediaries are co-mingled at the level of the regulated entity or where sub-accounts are not used.",
     "clause": "rbi-md-kyc-2016 42(d)",
-    "quote": "All the beneficial owners shall be identified where funds held by the intermediaries are not co-mingled at the level of RE, and there are 'sub-accounts', each of them attributable to a beneficial owner, or where such funds are co-mingled at the level of RE, the RE shall look for the beneficial owners."
+    "quote": "All the beneficial owners shall be identified where funds held by the intermediaries are not co-mingled at the level of RE, and there are 'sub-accounts', each of them attributable to a beneficial owner, or where such funds are co-mingled at the level of RE, the RE shall look for the beneficial owners.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2492,25 +2702,33 @@
   "question_id": "D080",
   "answerable": true,
   "status": "answered",
-  "facts_found": 0.5,
+  "facts_found": 1,
   "outdated_fact": false,
-  "correct": false,
+  "correct": true,
   "citation_precision": 1.0,
-  "citation_recall": 0.25,
+  "citation_recall": 0.5,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2855,
-  "output_tokens": 316,
-  "seconds": 3.159,
+  "input_tokens": 2732,
+  "output_tokens": 271,
+  "seconds": 2.961,
   "question": "What did a village panchayat need to open an account in 2024?",
   "as_of": "2024-02-01",
   "answer": [
    {
-    "text": "For opening an account of a village panchayat, certified copies of documents to establish the legal existence of such an entity or their equivalent e-documents must be obtained and verified.",
+    "text": "For opening an account of a village panchayat, certified copies or equivalent e-documents of documents as may be required by the RE to establish the legal existence of such an entity/juridical person shall be obtained and verified.",
     "clause": "rbi-md-kyc-2016 33B(c)",
-    "quote": "For opening account of a customer who is a juridical person (not specifically covered in the earlier part) such as societies, universities and local bodies like village panchayats, etc., or who purports to act on behalf of such juridical person or individual or trust, certified copies of the following documents or the equivalent e-documents thereof shall be obtained and verified: Provided that in case of a trust, the RE shall ensure that trustees disclose their status at the time of commencement of an account-based relationship or when carrying out transactions as specified in clauses (b), (e) and (f) of paragraph 13 of this MD. Such documents as may be required by the RE to establish the legal existence of such an entity/juridical person."
+    "quote": "Such documents as may be required by the RE to establish the legal existence of such an entity/juridical person.",
+    "doubt": ""
+   },
+   {
+    "text": "For opening an account of a village panchayat, a document showing the name of the person authorised to act on behalf of the entity shall be obtained and verified.",
+    "clause": "rbi-md-kyc-2016 33B(a)",
+    "quote": "Document showing name of the person authorised to act on behalf of the entity",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2528,17 +2746,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2940,
-  "output_tokens": 172,
-  "seconds": 36.819,
+  "input_tokens": 2861,
+  "output_tokens": 174,
+  "seconds": 2.4,
   "question": "What share of a company makes someone its controlling owner?",
   "as_of": "2020-06-01",
   "answer": [
    {
-    "text": "Ownership of or entitlement to more than 25 per cent of the shares or capital or profits of the company constitutes a controlling ownership interest.",
+    "text": "Controlling ownership interest means ownership of or entitlement to more than 25 per cent of the shares, capital, or profits of the company.",
     "clause": "rbi-md-kyc-2016 3(a)(iv)(a)(1)",
-    "quote": "“Controlling ownership interest” means ownership of/entitlement to more than 25 per cent of the shares or capital or profits of the company."
+    "quote": "“Controlling ownership interest” means ownership of/entitlement to more than 25 per cent of the shares or capital or profits of the company.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2556,17 +2776,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2762,
+  "input_tokens": 2729,
   "output_tokens": 170,
-  "seconds": 2.98,
+  "seconds": 2.267,
   "question": "What share of a company makes someone its controlling owner?",
   "as_of": "2024-06-01",
   "answer": [
    {
     "text": "Controlling ownership interest means ownership of or entitlement to more than 10 percent of the shares or capital or profits of the company.",
     "clause": "rbi-md-kyc-2016 3(a)(iv)(a)(1)",
-    "quote": "“Controlling ownership interest” means ownership of/entitlement to more than 10 percent of the shares or capital or profits of the company."
+    "quote": "“Controlling ownership interest” means ownership of/entitlement to more than 10 percent of the shares or capital or profits of the company.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2584,17 +2806,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
   "input_tokens": 2717,
-  "output_tokens": 212,
-  "seconds": 2.476,
+  "output_tokens": 211,
+  "seconds": 2.682,
   "question": "What percentage interest makes a trust beneficiary a beneficial owner?",
   "as_of": "2021-01-01",
   "answer": [
    {
-    "text": "Where the customer is a trust, the identification of beneficial owners includes beneficiaries with 15% or more interest in the trust.",
+    "text": "Where the customer is a trust, a beneficiary with 15% or more interest in the trust is a beneficial owner.",
     "clause": "rbi-md-kyc-2016 3(a)(iv)(d)",
-    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 15% or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership."
+    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 15% or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2612,17 +2836,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2715,
-  "output_tokens": 211,
-  "seconds": 5.108,
+  "input_tokens": 2669,
+  "output_tokens": 209,
+  "seconds": 2.47,
   "question": "What percentage interest makes a trust beneficiary a beneficial owner?",
   "as_of": "2024-01-15",
   "answer": [
    {
-    "text": "Where the customer is a trust, a beneficiary with 10 percent or more interest in the trust is a beneficial owner.",
+    "text": "For a trust customer, a beneficiary with 10 percent or more interest in the trust is a beneficial owner.",
     "clause": "rbi-md-kyc-2016 3(a)(iv)(d)",
-    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 10 percent or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership."
+    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 10 percent or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2640,17 +2866,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2612,
+  "input_tokens": 2620,
   "output_tokens": 213,
-  "seconds": 2.52,
+  "seconds": 2.339,
   "question": "What percentage interest makes a trust beneficiary a beneficial owner?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "Where the customer is a trust, a beneficiary with 10 percent or more interest in the trust is identified as a beneficial owner.",
+    "text": "Where the customer is a trust, a beneficiary with 10 percent or more interest in the trust is included as a beneficial owner.",
     "clause": "rbi-nbfc-kyc-2025 5(1)(iv)(d)",
-    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 10 percent or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership."
+    "quote": "Where the customer is a trust, the identification of beneficial owner(s) shall include identification of the author of the trust, the trustee, the beneficiaries with 10 percent or more interest in the trust and any other natural person exercising ultimate effective control over the trust through a chain of control or ownership.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2668,17 +2896,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2427,
+  "input_tokens": 2458,
   "output_tokens": 209,
-  "seconds": 6.636,
+  "seconds": 6.056,
   "question": "How quickly must we get due diligence records from a third party we rely on?",
   "as_of": "2022-01-01",
   "answer": [
    {
     "text": "Records or the information of the customer due diligence carried out by the third party must be obtained within two days from the third party or from the Central KYC Records Registry.",
     "clause": "rbi-md-kyc-2016 14(a)",
-    "quote": "Records or the information of the customer due diligence carried out by the third party is obtained within two days from the third party or from the Central KYC Records Registry."
+    "quote": "Records or the information of the customer due diligence carried out by the third party is obtained within two days from the third party or from the Central KYC Records Registry.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2688,25 +2918,27 @@
   "question_id": "D087",
   "answerable": true,
   "status": "answered",
-  "facts_found": 0,
+  "facts_found": 1,
   "outdated_fact": false,
-  "correct": false,
-  "citation_precision": 0.0,
-  "citation_recall": 0.0,
+  "correct": true,
+  "citation_precision": 1.0,
+  "citation_recall": 1.0,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2528,
-  "output_tokens": 225,
-  "seconds": 6.233,
+  "input_tokens": 2644,
+  "output_tokens": 205,
+  "seconds": 5.998,
   "question": "How quickly must we get due diligence records from a third party we rely on?",
   "as_of": "2024-01-01",
   "answer": [
    {
-    "text": "Adequate steps must be taken by REs to satisfy themselves that copies of identification data and other relevant documentation relating to the customer due diligence requirements shall be made available from the third party upon request without delay.",
-    "clause": "rbi-md-kyc-2016 14(b)",
-    "quote": "Adequate steps are taken by REs to satisfy themselves that copies of identification data and other relevant documentation relating to the customer due diligence requirements shall be made available from the third party upon request without delay."
+    "text": "Records or the information of the customer due diligence carried out by the third party must be obtained immediately from the third party or from the Central KYC Records Registry.",
+    "clause": "rbi-md-kyc-2016 14(a)",
+    "quote": "Records or the information of the customer due diligence carried out by the third party is obtained immediately from the third party or from the Central KYC Records Registry.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2716,25 +2948,27 @@
   "question_id": "D088",
   "answerable": true,
   "status": "answered",
-  "facts_found": 0,
+  "facts_found": 1,
   "outdated_fact": false,
-  "correct": false,
-  "citation_precision": 0.0,
-  "citation_recall": 0.0,
+  "correct": true,
+  "citation_precision": 1.0,
+  "citation_recall": 1.0,
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2977,
-  "output_tokens": 223,
-  "seconds": 9.842,
+  "input_tokens": 3126,
+  "output_tokens": 194,
+  "seconds": 6.156,
   "question": "How quickly must we get due diligence records from a third party we rely on?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall take adequate steps to satisfy itself that the third party will make copies of identification data and other relevant documentation relating to the customer due diligence requirements available, upon request, without delay.",
-    "clause": "rbi-nbfc-kyc-2025 22(2)",
-    "quote": "The NBFC shall take adequate steps to satisfy itself that the third party will make copies of identification data and other relevant documentation relating to the customer due diligence requirements available, upon request, without delay."
+    "text": "The NBFC must obtain the customer due diligence records or information from the third party immediately.",
+    "clause": "rbi-nbfc-kyc-2025 22(1)",
+    "quote": "The NBFC obtains the records or information of the customer due diligence carried out by the third party immediately from the third party or from the Central KYC Records Registry.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2752,17 +2986,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2383,
+  "input_tokens": 2294,
   "output_tokens": 185,
-  "seconds": 2.327,
+  "seconds": 1.877,
   "question": "Does an existing customer need fresh KYC for another product from the same entity?",
   "as_of": "2020-02-01",
   "answer": [
    {
     "text": "If an existing KYC compliant customer of a RE desires to open another account with the same RE, there shall be no need for a fresh CDD exercise.",
     "clause": "rbi-md-kyc-2016 10(f)",
-    "quote": "Thus, if an existing KYC compliant customer of a RE desires to open another account with the same RE, there shall be no need for a fresh CDD exercise."
+    "quote": "Thus, if an existing KYC compliant customer of a RE desires to open another account with the same RE, there shall be no need for a fresh CDD exercise.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2780,17 +3016,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2501,
-  "output_tokens": 210,
-  "seconds": 2.565,
+  "input_tokens": 2585,
+  "output_tokens": 217,
+  "seconds": 2.285,
   "question": "Does an existing customer need fresh KYC for another product from the same entity?",
   "as_of": "2025-01-15",
   "answer": [
    {
-    "text": "If an existing KYC compliant customer of an RE desires to open another account or avail any other product or service from the same RE, there is no need for a fresh CDD exercise for customer identification.",
+    "text": "If an existing KYC compliant customer of a regulated entity desires to open another account or avail any other product or service from the same regulated entity, there is no need for a fresh customer due diligence exercise as far as identification of the customer is concerned.",
     "clause": "rbi-md-kyc-2016 10(f)",
-    "quote": "Thus, if an existing KYC compliant customer of a RE desires to open another account or avail any other product or service from the same RE, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned."
+    "quote": "if an existing KYC compliant customer of a RE desires to open another account or avail any other product or service from the same RE, there shall be no need for a fresh CDD exercise as far as identification of the customer is concerned",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2808,17 +3046,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7423,
-  "output_tokens": 288,
-  "seconds": 8.647,
+  "input_tokens": 7572,
+  "output_tokens": 289,
+  "seconds": 5.225,
   "question": "May an application be rejected without recording a reason?",
   "as_of": "2025-09-01",
   "answer": [
    {
-    "text": "No application for onboarding or periodic updation of KYC shall be rejected without application of mind, and the reasons for rejection must be duly recorded.",
+    "text": "No application for onboarding or periodic updation of KYC shall be rejected without application of mind, and reasons for rejection must be recorded by the concerned officer.",
     "clause": "rbi-md-kyc-2016 11",
-    "quote": "No application for onboarding or periodic updation of KYC shall be rejected without application of mind. Reason(s) of rejection shall be duly recorded by the officer concerned."
+    "quote": "No application for onboarding or periodic updation of KYC shall be rejected without application of mind. Reason(s) of rejection shall be duly recorded by the officer concerned.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2836,17 +3076,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 6601,
-  "output_tokens": 198,
-  "seconds": 7.161,
+  "input_tokens": 6685,
+  "output_tokens": 197,
+  "seconds": 7.322,
   "question": "Which Government order on freezing terrorist assets has to be followed?",
   "as_of": "2019-06-01",
   "answer": [
    {
     "text": "The procedure laid down in the UAPA Order dated August 27, 2009 shall be strictly followed.",
     "clause": "rbi-md-kyc-2016 51(c)",
-    "quote": "The procedure laid down in the UAPA Order dated August 27, 2009 (Annex I of this Master Direction shall be strictly followed and meticulous compliance with the Order issued by the Government shall be ensured."
+    "quote": "The procedure laid down in the UAPA Order dated August 27, 2009 (Annex I of this Master Direction shall be strictly followed and meticulous compliance with the Order issued by the Government shall be ensured.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2864,17 +3106,19 @@
   "stale_citation": false,
   "source_found": false,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 6898,
-  "output_tokens": 209,
-  "seconds": 9.733,
+  "input_tokens": 6846,
+  "output_tokens": 188,
+  "seconds": 6.36,
   "question": "Which Government order on freezing terrorist assets has to be followed?",
   "as_of": "2022-06-01",
   "answer": [
    {
-    "text": "The Unlawful Activities (Prevention) Act, 1967 defines \"Order\" as the Prevention and Suppression of Terrorism (Implementation of Security Council Resolutions) Order, 2007, as may be amended from time to time.",
-    "clause": "rbi-md-kyc-2016 Annex II/8.1",
-    "quote": "\"Order\" means the Prevention and Suppression of Terrorism (Implementation of Security Council Resolutions) Order, 2007, as may be amended from time to time."
+    "text": "The Order that must be followed is the Prevention and Suppression of Terrorism (Implementation of Security Council Resolutions) Order, 2007.",
+    "clause": "rbi-md-kyc-2016 Annex II/6.2",
+    "quote": "\"Order\" means the Prevention and Suppression of Terrorism (Implementation of Security Council Resolutions) Order, 2007, as may be amended from time to time.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2892,17 +3136,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3197,
-  "output_tokens": 217,
-  "seconds": 7.833,
+  "input_tokens": 3158,
+  "output_tokens": 212,
+  "seconds": 6.458,
   "question": "Which Government order on freezing terrorist assets has to be followed?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall strictly follow the procedure laid down in the UAPA Order dated February 2, 2021 for freezing assets under section 51A of UAPA, 1967.",
+    "text": "The NBFC shall strictly follow the procedure laid down in the UAPA Order dated February 2, 2021, and shall ensure meticulous compliance with the Order issued by the Government.",
     "clause": "rbi-nbfc-kyc-2025 54(4)",
-    "quote": "The NBFC shall strictly follow the procedure laid down in the UAPA Order dated February 2, 2021 (Annex I of these Directions), and shall ensure the meticulous compliance with the Order issued by the Government."
+    "quote": "The NBFC shall strictly follow the procedure laid down in the UAPA Order dated February 2, 2021 (Annex I of these Directions), and shall ensure the meticulous compliance with the Order issued by the Government.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2920,17 +3166,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2608,
-  "output_tokens": 183,
-  "seconds": 5.566,
+  "input_tokens": 2983,
+  "output_tokens": 184,
+  "seconds": 5.94,
   "question": "Should a suspicious transaction report be considered when due diligence cannot be completed?",
   "as_of": "2024-02-15",
   "answer": [
    {
     "text": "The RE shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer.",
     "clause": "rbi-md-kyc-2016 10(b)",
-    "quote": "The RE shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer."
+    "quote": "The RE shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2948,17 +3196,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
-  "llm_calls": 2,
-  "input_tokens": 2876,
-  "output_tokens": 186,
-  "seconds": 5.752,
+  "doubted_claims": 0,
+  "llm_calls": 4,
+  "input_tokens": 8926,
+  "output_tokens": 296,
+  "seconds": 8.647,
   "question": "Should a suspicious transaction report be considered when due diligence cannot be completed?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "The NBFC shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer.",
     "clause": "rbi-nbfc-kyc-2025 17(2)",
-    "quote": "The NBFC shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer."
+    "quote": "The NBFC shall consider filing an STR, if necessary, when it is unable to comply with the relevant CDD measures in relation to the customer.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -2976,17 +3226,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2504,
+  "input_tokens": 2309,
   "output_tokens": 180,
-  "seconds": 9.518,
+  "seconds": 5.997,
   "question": "What does ongoing due diligence mean?",
   "as_of": "2022-09-01",
   "answer": [
    {
     "text": "On-going Due Diligence means regular monitoring of transactions in accounts to ensure that they are consistent with the customers’ profile and source of funds.",
     "clause": "rbi-md-kyc-2016 3(b)(xi)",
-    "quote": "“On-going Due Diligence” means regular monitoring of transactions in accounts to ensure that they are consistent with the customers’ profile and source of funds."
+    "quote": "“On-going Due Diligence” means regular monitoring of transactions in accounts to ensure that they are consistent with the customers’ profile and source of funds.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -3004,17 +3256,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2938,
-  "output_tokens": 196,
-  "seconds": 6.519,
+  "input_tokens": 2679,
+  "output_tokens": 205,
+  "seconds": 6.336,
   "question": "What does ongoing due diligence mean?",
   "as_of": "2024-09-01",
   "answer": [
    {
-    "text": "On-going due diligence means regular monitoring of transactions in accounts to ensure consistency with knowledge about customers, business, risk profile, and source of funds or wealth.",
+    "text": "On-going Due Diligence means regular monitoring of transactions in accounts to ensure that those are consistent with RE’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth.",
     "clause": "rbi-md-kyc-2016 3(b)(xi)",
-    "quote": "“On-going Due Diligence” means regular monitoring of transactions in accounts to ensure that those are consistent with RE’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth."
+    "quote": "“On-going Due Diligence” means regular monitoring of transactions in accounts to ensure that those are consistent with RE’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -3032,17 +3286,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 2809,
-  "output_tokens": 209,
-  "seconds": 6.876,
+  "input_tokens": 2845,
+  "output_tokens": 208,
+  "seconds": 6.29,
   "question": "What does ongoing due diligence mean?",
   "as_of": "2026-12-01",
   "answer": [
    {
     "text": "On-going due diligence means regular monitoring of transactions in accounts to ensure that transactions are consistent with the NBFC’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth.",
     "clause": "rbi-nbfc-kyc-2025 5(2)(x)",
-    "quote": "‘On-going Due Diligence’ means regular monitoring of transactions in accounts to ensure that transactions are consistent with the NBFC’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth."
+    "quote": "‘On-going Due Diligence’ means regular monitoring of transactions in accounts to ensure that transactions are consistent with the NBFC’s knowledge about the customers, customers’ business and risk profile, the source of funds / wealth.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -3060,17 +3316,19 @@
   "stale_citation": false,
   "source_found": true,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
   "input_tokens": 2670,
-  "output_tokens": 194,
-  "seconds": 65.78,
+  "output_tokens": 189,
+  "seconds": 65.631,
   "question": "Who is responsible for checking identity when KYC records were last updated in the central registry by another entity?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The RE that has last uploaded or updated the customer’s KYC records in the CKYCR shall be responsible for verifying the identity and / or address of the customer, as applicable.",
+    "text": "The RE that has last uploaded or updated the customer’s KYC records in the CKYCR is responsible for verifying the identity and or address of the customer.",
     "clause": "rbi-nbfc-kyc-2025 63(9)(iv)",
-    "quote": "The RE that has last uploaded or updated the customer’s KYC records in the CKYCR shall be responsible for verifying the identity and / or address of the customer, as applicable."
+    "quote": "The RE that has last uploaded or updated the customer’s KYC records in the CKYCR shall be responsible for verifying the identity and / or address of the customer, as applicable.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -3088,14 +3346,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7482,
-  "output_tokens": 193,
-  "seconds": 45.057,
+  "input_tokens": 7505,
+  "output_tokens": 192,
+  "seconds": 37.598,
   "question": "What interest rate may an NBFC charge on a personal loan?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The interest rate an NBFC may charge on a personal loan",
+  "note": "Not found in the rules: The sources do not specify the interest rate an NBFC may charge on a personal loan.",
   "dropped": []
  },
  {
@@ -3110,14 +3369,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 9338,
-  "output_tokens": 219,
-  "seconds": 41.389,
+  "input_tokens": 9539,
+  "output_tokens": 205,
+  "seconds": 5.607,
   "question": "How much capital does a new NBFC need to get a licence?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The capital requirement for a new NBFC to get a licence is not mentioned in the sources.",
+  "note": "Not found in the rules: The capital requirement to get a licence for a new NBFC.",
   "dropped": []
  },
  {
@@ -3132,14 +3392,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 9191,
-  "output_tokens": 216,
-  "seconds": 39.574,
+  "input_tokens": 8794,
+  "output_tokens": 204,
+  "seconds": 35.468,
   "question": "What fee can we charge a customer for a KYC update?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "What fee can we charge a customer for a KYC update",
+  "note": "Not found in the rules: What fee can we charge a customer for a KYC update",
   "dropped": []
  },
  {
@@ -3154,14 +3415,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 5477,
-  "output_tokens": 206,
-  "seconds": 7.203,
+  "input_tokens": 5504,
+  "output_tokens": 200,
+  "seconds": 5.214,
   "question": "How many people must work in the compliance team?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify the number of people who must work in the compliance team.",
+  "note": "Not found in the rules: The number of people who must work in the compliance team",
   "dropped": []
  },
  {
@@ -3176,14 +3438,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8838,
-  "output_tokens": 192,
-  "seconds": 10.404,
+  "input_tokens": 8461,
+  "output_tokens": 205,
+  "seconds": 7.865,
   "question": "What fine does the RBI impose for each missing KYC record?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The RBI fine for each missing KYC record",
+  "note": "Not found in the rules: The sources do not specify any fine imposed by the RBI for each missing KYC record.",
   "dropped": []
  },
  {
@@ -3198,22 +3461,19 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 2,
-  "input_tokens": 3371,
-  "output_tokens": 310,
-  "seconds": 2.894,
+  "input_tokens": 3215,
+  "output_tokens": 216,
+  "seconds": 2.881,
   "question": "What limits apply to small accounts opened by an NBFC?",
   "as_of": "2026-12-01",
   "answer": [
    {
-    "text": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise operations will be stopped.",
+    "text": "The NBFC shall notify the customer when the balance reaches 40000 rupees or the total credit in a year reaches 80000 rupees that appropriate documents for conducting the KYC must be submitted otherwise operations will be stopped.",
     "clause": "rbi-nbfc-kyc-2025 28(vii)",
-    "quote": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above."
-   },
-   {
-    "text": "The NBFC shall make the customer aware that no further transactions will be permitted until the full KYC procedure is completed in case specific limits are breached.",
-    "clause": "rbi-nbfc-kyc-2025 28(vi)",
-    "quote": "The NBFC shall make customer aware that no further transactions will be permitted until the full KYC procedure is completed in case Directions (4) and (5) above are breached by him."
+    "quote": "The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above.",
+    "doubt": ""
    }
   ],
   "note": "",
@@ -3231,14 +3491,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 10914,
-  "output_tokens": 244,
-  "seconds": 6.033,
+  "input_tokens": 9769,
+  "output_tokens": 254,
+  "seconds": 5.41,
   "question": "Can an NBFC open an account for a foreign student under the 30-day address rule?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not mention anything about foreign students or a 30-day address rule.",
+  "note": "Not found in the rules: The sources do not contain any information regarding opening an account for a foreign student or a 30-day address rule.",
   "dropped": []
  },
  {
@@ -3253,14 +3514,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8036,
-  "output_tokens": 230,
-  "seconds": 7.689,
+  "input_tokens": 8144,
+  "output_tokens": 217,
+  "seconds": 6.105,
   "question": "Must an NBFC do KYC for every member of a self help group?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not contain information on whether an NBFC must do KYC for every member of a self help group.",
+  "note": "Not found in the rules: The sources do not contain information on whether an NBFC must do KYC for every member of a self help group.",
   "dropped": []
  },
  {
@@ -3275,14 +3537,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 10020,
-  "output_tokens": 259,
-  "seconds": 5.373,
+  "input_tokens": 9971,
+  "output_tokens": 256,
+  "seconds": 4.402,
   "question": "What does the RBI say about lending against cryptocurrency?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The RBI does not provide any information about lending against cryptocurrency in the sources.",
+  "note": "Not found in the rules: The sources do not contain any information about lending against cryptocurrency.",
   "dropped": []
  },
  {
@@ -3297,14 +3560,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8195,
-  "output_tokens": 269,
-  "seconds": 6.588,
+  "input_tokens": 8163,
+  "output_tokens": 270,
+  "seconds": 6.375,
   "question": "How do we do KYC for a mutual fund investor under SEBI rules?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "How do we do KYC for a mutual fund investor under SEBI rules",
+  "note": "Not found in the rules: The sources do not contain information on how to do KYC for a mutual fund investor under SEBI rules.",
   "dropped": []
  },
  {
@@ -3319,14 +3583,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 6639,
-  "output_tokens": 193,
-  "seconds": 8.609,
+  "input_tokens": 6748,
+  "output_tokens": 177,
+  "seconds": 7.545,
   "question": "How long must CCTV footage of a branch be kept?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify how long CCTV footage of a branch must be kept.",
+  "note": "Not found in the rules: CCTV footage retention period for a branch",
   "dropped": []
  },
  {
@@ -3341,14 +3606,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7828,
-  "output_tokens": 196,
-  "seconds": 7.081,
+  "input_tokens": 7929,
+  "output_tokens": 197,
+  "seconds": 4.492,
   "question": "What is the maximum tenure of a gold loan?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify the maximum tenure of a gold loan.",
+  "note": "Not found in the rules: The maximum tenure of a gold loan is not mentioned in the sources.",
   "dropped": []
  },
  {
@@ -3363,14 +3629,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8145,
+  "input_tokens": 7942,
   "output_tokens": 206,
-  "seconds": 5.394,
+  "seconds": 35.75,
   "question": "Which software vendor should we buy the video KYC system from?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify which software vendor to buy the video KYC system from.",
+  "note": "Not found in the rules: The sources do not specify which software vendor to buy the video KYC system from.",
   "dropped": []
  },
  {
@@ -3385,14 +3652,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7504,
-  "output_tokens": 207,
-  "seconds": 5.845,
+  "input_tokens": 7401,
+  "output_tokens": 199,
+  "seconds": 5.235,
   "question": "How many seconds must a video KYC call last at least?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify a minimum duration in seconds for a video KYC call.",
+  "note": "Not found in the rules: The sources do not specify any minimum duration in seconds for a video KYC call.",
   "dropped": []
  },
  {
@@ -3407,14 +3675,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7321,
+  "input_tokens": 7483,
   "output_tokens": 205,
-  "seconds": 4.844,
+  "seconds": 4.437,
   "question": "What minimum age must a loan customer have?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify the minimum age required for a loan customer.",
+  "note": "Not found in the rules: The sources do not specify any minimum age for a loan customer.",
   "dropped": []
  },
  {
@@ -3429,14 +3698,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 9288,
-  "output_tokens": 198,
-  "seconds": 6.946,
+  "input_tokens": 8793,
+  "output_tokens": 199,
+  "seconds": 4.901,
   "question": "Which languages must our KYC form be printed in?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify which languages the KYC form must be printed in.",
+  "note": "Not found in the rules: The sources do not mention the languages in which the KYC form must be printed.",
   "dropped": []
  },
  {
@@ -3451,14 +3721,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 7107,
-  "output_tokens": 203,
-  "seconds": 6.358,
+  "input_tokens": 7370,
+  "output_tokens": 208,
+  "seconds": 4.77,
   "question": "How many dependants may a borrower list on a loan application?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not specify how many dependants a borrower may list on a loan application.",
+  "note": "Not found in the rules: The sources do not specify how many dependants a borrower may list on a loan application.",
   "dropped": []
  },
  {
@@ -3473,6 +3744,7 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 1,
   "input_tokens": 117,
   "output_tokens": 46,
@@ -3495,6 +3767,7 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 1,
   "input_tokens": 117,
   "output_tokens": 53,
@@ -3517,14 +3790,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 9088,
-  "output_tokens": 241,
-  "seconds": 36.477,
+  "input_tokens": 8919,
+  "output_tokens": 251,
+  "seconds": 35.725,
   "question": "What is the income limit for a priority sector loan?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The income limit for a priority sector loan.",
+  "note": "Not found in the rules: What is the income limit for a priority sector loan?",
   "dropped": []
  },
  {
@@ -3539,14 +3813,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8484,
-  "output_tokens": 201,
-  "seconds": 4.888,
+  "input_tokens": 8207,
+  "output_tokens": 208,
+  "seconds": 4.559,
   "question": "How much insurance cover does a deposit with an NBFC have?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The sources do not contain information regarding the insurance cover for a deposit with an NBFC.",
+  "note": "Not found in the rules: The sources do not contain information about the insurance cover for a deposit with an NBFC.",
   "dropped": []
  },
  {
@@ -3561,14 +3836,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8440,
+  "input_tokens": 8670,
   "output_tokens": 189,
-  "seconds": 6.022,
+  "seconds": 5.36,
   "question": "What salary must a principal officer be paid?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "Salary of the principal officer",
+  "note": "Not found in the rules: The salary of a principal officer is not specified in the sources.",
   "dropped": []
  },
  {
@@ -3583,14 +3859,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8485,
-  "output_tokens": 197,
-  "seconds": 36.994,
+  "input_tokens": 8195,
+  "output_tokens": 204,
+  "seconds": 35.875,
   "question": "How soon must we resolve a customer complaint?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "time limit or procedure for resolving a customer complaint",
+  "note": "Not found in the rules: The sources do not specify a time limit or requirement for resolving a customer complaint.",
   "dropped": []
  },
  {
@@ -3605,14 +3882,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 10864,
-  "output_tokens": 198,
-  "seconds": 42.412,
+  "input_tokens": 10665,
+  "output_tokens": 212,
+  "seconds": 42.213,
   "question": "Can we accept a school leaving certificate as proof of income?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "proof of income documents",
+  "note": "Not found in the rules: The sources do not mention whether a school leaving certificate can be accepted as proof of income.",
   "dropped": []
  },
  {
@@ -3627,14 +3905,15 @@
   "stale_citation": false,
   "source_found": null,
   "dropped_claims": 0,
+  "doubted_claims": 0,
   "llm_calls": 4,
-  "input_tokens": 8272,
-  "output_tokens": 98,
-  "seconds": 9.155,
+  "input_tokens": 8370,
+  "output_tokens": 100,
+  "seconds": 8.334,
   "question": "Who won the cricket world cup in 2023?",
   "as_of": "2026-12-01",
   "answer": [],
-  "note": "The winner of the 2023 cricket world cup.",
+  "note": "Not found in the rules: Who won the cricket world cup in 2023",
   "dropped": []
  }
 ]

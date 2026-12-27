@@ -1,14 +1,14 @@
 # Project status
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
 ## Current phase
 
-Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. **Its gate is not closed:** an answer written by Gemini has not been tested through the page yet, and the P50 and P95 of the Gemini steps are not measured. Both wait for the next free daily limit.
+Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). **Its gate is not closed:** no test has used the page itself with a real Gemini answer yet. The new page files load without missing parts.
 
-Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is written but not measured, better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
+Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 80 of 100 dev answers are right, as before, and the only warning was a false alarm (E012, draft labels). Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
-Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are incomplete (672, for 240 of 966 clauses) and **no model has been fine-tuned yet**, so the gate is open.
+Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. The training questions are finished (2,646 for 882 of 966 clauses), and the files for Colab are in `data/colab` (git-ignored). **No model has been fine-tuned yet**, so the gate is open.
 
 Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
 
@@ -26,7 +26,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 - Phase 5 so far: a local reranker before links are followed (ADR-020), a split by topic (ADR-021), tools that write training questions and export data, and a Colab notebook rehearsed with tiny models only (ADR-022).
 
-- Phase 6 so far: 236 draft-labelled claims, three local entailment models compared, warnings in the app (ADR-023, ADR-024), a Gemini judge that is not switched on.
+- Phase 6 so far: 236 draft-labelled claims, three local entailment models compared, warnings in the app (ADR-023, ADR-024), a Gemini judge that is measured and not switched on, answers measured with reranker and warnings.
 
 - Phase 7: a FastAPI server with server-sent events, request and model-call limits, local traces (ADR-026), and a Next.js page sent by the same server (ADR-025).
 
@@ -34,6 +34,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 - Phase 7: on the Windows laptop (2026-12-25), mypy, 375 unit and 48 integration tests passed.
 - Phase 6 so far: On the Windows laptop (25 Dec 2026): mypy clean, 360 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments.
+- 26 and 27 December: one real question through the API; the judge (E011); 125 dev questions with reranker and warnings (E012). A new unit test checks that the training export never trains on what a fold is tested on. On the laptop, mypy and all 379 unit tests passed; the integration tests were not run again.
 - Phase 5 so far: on the Windows laptop (2026-12-25), mypy, 340 unit and 45 integration tests passed. Search with the reranker is measured in E008.
 - Phase 4: on the Windows laptop (2026-12-25), mypy, 317 unit and 45 integration tests passed. Ruff reports 7 errors, all in lines of uncommitted study comments. `ingest` stored 200 references (764 links in total).
 - Phase 3: on the Windows laptop (2026-12-25), mypy, 259 unit and 39 integration tests passed, and the search index was rebuilt. No test calls a real model.
@@ -44,9 +45,11 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Not done / known gaps
 
-- **Phase 5 gate:** no pretrained against fine-tuned comparison yet. The notebook has not run on Colab. The effect of the reranker on the answers is not measured.
+- **Phase 5 gate:** no pretrained against fine-tuned comparison yet. The notebook has not run on Colab.
 - **Phase 3 gate:** 0 of 275 answer labels checked by a person.
-- About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones.
+- About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones, and on 125 dev questions its only warning was a false alarm (E012).
+- **Incomplete answers are the largest group of mistakes:** 8 of the 16 wrong or incomplete dev answers leave out something the rule asks for (the assistant's reading, E012). No check looks for missing facts.
+- A quote may come from the parent of the cited clause. In 6 of 157 claims it does, and for D093 that makes the citation misleading (E012).
 - The search terms added by the model are not measured on their own (setup `no-terms`).
 - Following links did not change the answers on the 125 dev questions (80 of 100 right before and after, E007). The 20 link questions have not been answered by the model, so we do not know if links improve answers there.
 - The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.
@@ -67,4 +70,5 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). Then run `answering.cli eval` again (saved replies are reused). For Phase 5: finish the training questions once the free daily limit resets, then train on Colab.
+1. Prince trains the models on Colab with the two files in `data/colab` and sends back `scores.npz`. Then `experiments/fine_tuning/evaluate.py` turns the scores into metrics.
+2. Prince checks the labels of `answer_dev_v1.csv` (those of `retrieval_dev_v1.csv` are done). D041, D043, D045, D066, D067 and U006 first: the assistant thinks these labels may be too strict or wrong. He also checks `claims_dev_v1.csv`. Then run `answering.cli eval` and `verify.cli report` again (saved replies are reused).

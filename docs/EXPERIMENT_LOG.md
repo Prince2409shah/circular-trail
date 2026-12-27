@@ -203,7 +203,7 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Correction:** the choice was first made with clauses cut at 256 tokens, which gave 0.756 for the chosen variant on general questions. The app reads 512 tokens and gets 0.738 (C5.4). The table shows 512. The chosen variant is still the best on all 120 questions together.
 
 - **Conclusion:** the reranker stays on. Alone it clearly helps on general questions. Together with links the gain is not clear on either set alone. Read the gain with care: it is the best of several variants on these questions.
-- **Not measured:** the effect on Gemini's answers.
+- **Not measured here:** the effect on Gemini's answers. See E012: no more right answers.
 
 ## E009: Which checker finds unsupported claims? (2026-12-25)
 
@@ -227,7 +227,7 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Real claims only:** the setup in the app flagged 1 of 100 right claims and 0 of 2 wrong ones.
 - **If 2% of real claims are wrong:** 61% of the app's warnings would be right, against 20% with the 5% limit.
 - **Conclusion:** use the smallest model with the strict limit, as a warning (ADR-023, ADR-024). The limit 0.5 was chosen on these same claims.
-- **Not measured:** Gemini as judge, and the effect on whole answers.
+- **Measured later:** Gemini as judge (E011) and the effect on whole answers (E012).
 
 ## E010: Can the reranker's best score show that the rules have no answer? (2026-12-26)
 
@@ -248,4 +248,73 @@ On all 120 questions, the chosen variant gains +0.055 over links without a reran
 - **Doubtful label:** U006 ("What limits apply to small accounts opened by an NBFC?") has the highest score of all. "Small account" is a term for banks, so it is labelled unanswerable. But paragraph 28 sets limits for simplified NBFC accounts, and a reader may mean those. The label needs a person's decision.
 - **Limits:** the limit was chosen on the same questions, so the table is a best case.
 - **Conclusion:** not used. Gemini with the quote check refused 24 of 25 (E002). Instead, a refusal now offers the three closest clauses, so a wrong refusal costs the reader less.
-- **Not measured:** the refusals of the current setup with reranker (next evaluation with Gemini).
+- **Measured later:** the refusals with the reranker (E012): again 24 of 25, and 4 instead of 3 wrong refusals.
+
+## E011: Gemini as judge (2026-12-26)
+
+- **Question:** does a language model find unsupported claims better than the small local model?
+- **Data:** the 236 claims of E009, 84 of them wrong. 102 are real claims of Gemini (2 wrong), 134 were written by the assistant for this test. **All labels are drafts, 0 checked by a person.**
+- **Where:** Prince's laptop, `gemini-3.5-flash-lite`, 30 calls. Recorded cost $0 (free tier).
+- **Command:** `uv run python -m circulartrail.verify.cli judge`. Full table: `evaluation/results/claims_v1/report.md`, verdicts: `judge.json`.
+
+| | Judge (Gemini) | Local model, as in the app |
+|---|---|---|
+| Wrong claims found (recall) | 99% | 51% |
+| Flagged claims that are wrong (precision) | 98% | 98% |
+| Right claims flagged (false alarms) | 1.3% | 0.7% |
+| Real claims only: wrong ones found | 1 of 2 | 0 of 2 |
+| Real claims only: right ones flagged | 1 of 100 | 1 of 100 |
+
+- **Cohen's kappa:** 0.97 between the judge and the draft labels, 0.56 between the judge and the local model.
+- **Caution:** the assistant wrote the invented claims and all labels. A language model may find such mistakes easy, so 99% says little about real mistakes. Of those we have two.
+- **The real mistake it missed (C236):** the claim names the wrong Government order, but its clause does contain the name of that order. The judge called it supported.
+- **Conclusion:** **not switched on for now.** It costs one more Gemini call for each answer, on a free limit of 500 a day. The evidence on real mistakes is two claims. And E012 shows that most answers which are not right have a problem that a check of single claims cannot see. The code is ready (`JudgeVerifier`), so this can be reversed.
+- **Not measured:** the judge on whole answers, and on labels checked by a person.
+
+## E012: Answers with the reranker and the warnings (2026-12-27)
+
+- **Question:** do the answers improve now that the search has a reranker (E008), and do the warnings help?
+- **Data:** as E002 and E007: 100 answerable questions and 25 that must be refused. **The answer labels are drafts.**
+- **Where:** Prince's laptop, `gemini-3.5-flash-lite`, 160 new replies. Recorded cost $0 (free tier).
+- **Command:** `uv run python -m circulartrail.answering.cli eval`
+
+| Measure | E002, 16 sources | E007, + links | E012, + reranker + warnings |
+|---|---|---|---|
+| Correct answers | 80% | 80% | **80%** |
+| Key facts found | 84.3% | 84.7% | 84.6% |
+| Answers with an outdated fact | 0% | 0% | 0% |
+| Answers citing a clause not in force | 0% | 0% | 0% |
+| Citation precision | 92.3% | 92.3% | 94.5% |
+| Citation recall | 78.7% | 78.8% | 80.0% |
+| A right clause was among the sources | 94% | 94% | 94% |
+| Refusal precision / recall | 88.9% / 96% | 88.9% / 96% | 85.7% / 96% |
+| Claims removed by the checks | 3 | 3 | 2 |
+| Claims shown with a warning | | | 1 |
+| Tokens per question, in / out | 4424 / 240 | 4473 / 244 | 4323 / 239 |
+
+- **Changed sides since E007:** D080, D087 and D088 became right. D007, D055 and D062 became wrong. For D055 the right clause is no longer among the sources. For the other two it is.
+- **Not right:** 20 questions. 4 are refusals (D001, D009, D012, D032), 16 are wrong or incomplete.
+- **The assistant's reading of these 16 (an opinion, not a measurement):**
+
+| Reading | Questions |
+|---|---|
+| Incomplete: something the rule asks for is missing | 8: D005, D007, D018, D034, D056, D061, D062, D063 |
+| Beside the question: a true rule that does not answer it | 2: D021, D055 |
+| Says something wrong | 1: D093 names the order of 2007, not the one of 2 February 2021 |
+| The label may be too strict | 5: D041, D043, D045, D066, D067 |
+
+- **D045 needs a person:** the answer says the account must be closed if the customer refuses in writing. Paragraph 43 says exactly that. The label accepts only the temporary stop.
+- **Warnings:** one, on D058, and it is a false alarm. None of the 16 answers got a warning. Missing facts cannot be seen by a check that reads one claim at a time.
+- **A quote can come from the parent clause:** the check accepts that on purpose, for list items. In 6 of 157 claims the quote needs text of the parent. For D093 this makes the citation misleading: it names Annex II/6.2, but the quote stands in the opening part of Annex II.
+
+| Step | P50 | P95 |
+|---|---|---|
+| Search terms (Gemini) | 1.4 s | 32.6 s |
+| Search with reranker and links | 3.8 s | 6.4 s |
+| Writing (Gemini) | 1.4 s | 2.9 s |
+| Claim check | 0.4 s | 1.9 s |
+| Whole question | 10.2 s | 43.7 s |
+
+- **Read the times with care:** 160 of 161 search-term times come from replies saved on 25 December, a slow day. The writing times are from 27 December. So the 43.7 s mix two days. One question through the API on 26 December took 168 s, 160 s of it in two Gemini calls.
+- **Conclusion:** better ranking (E008) did not give more right answers here. The reranker stays: it helps the search and does no clear harm to the answers. It costs time for each question (about 0.8 s when measured alone in Phase 5).
+- **Not measured:** how much the results move when the same run is repeated, the 20 link questions, and the reranker's effect without the warnings.

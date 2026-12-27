@@ -32,3 +32,11 @@ Real problems only: symptom, root cause, fix, lesson.
 
 - **Cause:** equal scores came back from Qdrant in a different order after each index rebuild.
 - **Fix:** `break_ties` in `retrieval/search.py`. Longer versions of both stories: C2.1 and C2.2 in `docs/learning/CHALLENGES_AND_SOLUTIONS.md`.
+
+## 2026-12-26: Gemini was overloaded during a long run
+
+- **Symptom:** the run that writes training questions stopped six times with error 503 ("high demand"). It was not the daily limit.
+- **Cause:** Google's free service was busy. Our client tries a 503 again a few times, then gives up.
+- **Way around it:** a small loop around the command. After a 503 it waited one minute and started again, and every finished reply came from the saved ones. On any other error, such as the daily limit, it stopped.
+- **Not changed:** the loop is not part of the program.
+- **Lesson:** save each result as it arrives. Then starting again costs nothing.

@@ -25,6 +25,11 @@ DRAFT labels: do not quote these numbers until every claim is checked.
 | NLI base, context | 0.90 (0.86 to 0.94) | 0.68 | 0.89 | 4.6% | 1126 ms |
 | NLI base, context, contradiction | 0.91 (0.87 to 0.95) | 0.75 | 0.88 | 5.9% | 1126 ms |
 | in the app: NLI xsmall, clause, contradiction > 0.5 |  | 0.51 | 0.98 | 0.7% |  |
+| judge |  | 0.99 | 0.98 | 1.3% |  |
+| judge reads what the app doubts |  | 0.51 | 1.00 | 0.0% |  |
+| app or judge |  | 0.99 | 0.97 | 2.0% |  |
+
+Judge against the labels: Cohen's kappa 0.97. No clear verdict on 0 claims.
 
 | Wrong claims found, by kind | actor | as given | condition | extra | modality | reversed | scope | value |
 |---|---|---|---|---|---|---|---|---|
@@ -49,6 +54,9 @@ DRAFT labels: do not quote these numbers until every claim is checked.
 | NLI base, context | 9 of 10 | 1 of 2 | 9 of 21 | 3 of 4 | 11 of 15 | 8 of 9 | 13 of 19 | 3 of 4 |
 | NLI base, context, contradiction | 9 of 10 | 0 of 2 | 13 of 21 | 1 of 4 | 11 of 15 | 9 of 9 | 16 of 19 | 4 of 4 |
 | in the app: NLI xsmall, clause, contradiction > 0.5 | 6 of 10 | 0 of 2 | 9 of 21 | 1 of 4 | 9 of 15 | 9 of 9 | 9 of 19 | 0 of 4 |
+| judge | 10 of 10 | 1 of 2 | 21 of 21 | 4 of 4 | 15 of 15 | 9 of 9 | 19 of 19 | 4 of 4 |
+| judge reads what the app doubts | 6 of 10 | 0 of 2 | 9 of 21 | 1 of 4 | 9 of 15 | 9 of 9 | 9 of 19 | 0 of 4 |
+| app or judge | 10 of 10 | 1 of 2 | 21 of 21 | 4 of 4 | 15 of 15 | 9 of 9 | 19 of 19 | 4 of 4 |
 
 | Flagged claims that are really wrong, if this share is wrong: | 2% | 10% | 30% |
 |---|---|---|---|
@@ -73,3 +81,6 @@ DRAFT labels: do not quote these numbers until every claim is checked.
 | NLI base, context | 23% | 62% | 86% |
 | NLI base, context, contradiction | 21% | 58% | 84% |
 | in the app: NLI xsmall, clause, contradiction > 0.5 | 61% | 90% | 97% |
+| judge | 61% | 89% | 97% |
+| judge reads what the app doubts | 100% | 100% | 100% |
+| app or judge | 51% | 85% | 96% |

@@ -209,7 +209,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 - **Status:** accepted (2026-12-25), on draft labels (E009).
 - **Decision:** `nli-deberta-v3-xsmall` (87 MB, CPU) reads the clause's own words and the claim. A claim is doubtful if the chance of a contradiction is above 0.5.
-- **Alternatives:** demanding proof (fails for list items, C6.1); the larger models (no clear gain, two to three times the size); a language model for every answer (one more call, not measured yet); word overlap (as good as guessing).
+- **Alternatives:** demanding proof (fails for list items, C6.1); the larger models (no clear gain, two to three times the size); a language model for every answer (one more call; measured in E011, see the note in ADR-024); word overlap (as good as guessing).
 - **Trade-offs:** about half of the wrong test claims get no warning, and the reason is always the same sentence.
 - **Upgrade path:** `JudgeVerifier` with this model as its first reader.
 - **Interview answer:** "The question decides the quality: 'does the clause rule this out?' worked, 'does it prove this?' did not."
@@ -221,6 +221,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Alternatives:** removing them (at 2% wrong claims, about four of ten removed claims would be right); a lower limit (finds more, but four of five warnings would be wrong); no check.
 - **Trade-offs:** the user has to read the clause for a doubtful claim. An error without a warning looks safe.
 - **Interview answer:** "A certain check may delete. An uncertain one may only warn."
+- **Note, 2026-12-27, the judge stays off:** on draft labels Gemini as judge found 99% of the wrong claims with 1.3% false alarms (E011). It is still not switched on. It needs one more call for each answer on a limit of 500 a day, there are only 2 real mistakes as evidence (it found 1), and most answers that are not right have problems a check of single claims cannot see (E012). To reverse this: check the labels, collect more real mistakes, then use `JudgeVerifier`.
 
 ## ADR-025: One Python server sends the API and a prebuilt web page
 

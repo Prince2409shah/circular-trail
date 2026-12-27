@@ -1,14 +1,18 @@
 """Phase 5.1-5.3: topics, folds, training questions and hard negatives. No model is called."""
 
+import json
 from datetime import date
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 from pydantic import BaseModel
 
+from circulartrail.config import Settings
 from circulartrail.evaluation.retrieval import Question
 from circulartrail.llm.client import BadReplyError, Reply, Usage
 from circulartrail.retrieval.units import SearchUnit
+from circulartrail.training import cli
 from circulartrail.training.pairs import make_examples, rules
 from circulartrail.training.questions import (
     PER_CALL,
@@ -176,3 +180,51 @@ def test_the_dated_example_is_right_on_its_day() -> None:
         assert len(e.outdated) == 2
         assert not any(by_id[i].in_force_on(e.as_of) for i in e.outdated)
     assert len(days) == 3  # every version of the rule gets its turn
+
+
+def test_the_export_never_trains_on_what_a_fold_is_tested_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Reads the three files as the notebook does, with the database and the search replaced."""
+    tested = [
+        question("A", OLD, "10(a)"),
+        question("C", OLD, "11"),
+        question("D", NEW, "90"),
+    ]
+    written = [
+        TrainingQuestion(u.instrument_key, u.path, u.valid_from, "plain", f"About {u.id}?")
+        for u in UNITS
+    ]
+    for name in ("make_engine", "make_session_factory", "FastEmbedder", "QdrantClient"):
+        monkeypatch.setattr(cli, name, MagicMock())
+    monkeypatch.setattr(cli, "load_units", lambda *_, **__: UNITS)
+    monkeypatch.setattr(cli, "same_rule_pairs", lambda _: SAME_RULE)
+    monkeypatch.setattr(cli, "evaluation_questions", lambda _: tested)
+    monkeypatch.setattr(cli, "read", lambda _: written)
+    search = MagicMock()
+    search.return_value.search.return_value = UNITS
+    monkeypatch.setattr(cli, "Retriever", search)
+
+    cli._export(Settings(), tmp_path)
+
+    def lines(name: str) -> list[dict[str, object]]:
+        text = (tmp_path / cli.EXPORT / name).read_text(encoding="utf-8")
+        return [json.loads(line) for line in text.splitlines()]
+
+    clause = {u.id: (u.instrument_key, paragraph(u.path)) for u in UNITS}
+    fold_of_clause = {u["id"]: u["fold"] for u in lines("units.jsonl")}
+    examples = lines("examples.jsonl")
+    assert len(examples) == len(UNITS)
+    # Written by hand: the paragraphs that say the same as the ones each question is about.
+    forbidden = {
+        "A": {(OLD, "10"), (NEW, "70")},  # its other versions, 10(b), and its copy of 2025
+        "C": {(OLD, "11"), (NEW, "80")},  # the same words in the other direction
+        "D": {(NEW, "90")},
+    }
+    for q in lines("questions.jsonl"):
+        trained = {clause[str(e["positive"])] for e in examples if e["fold"] != q["fold"]}
+        assert trained
+        assert not trained & forbidden[str(q["id"])]
+        # The notebook drops a wrong answer by the fold of its clause, so that must be right too.
+        held_out = {clause[str(i)] for i, fold in fold_of_clause.items() if fold == q["fold"]}
+        assert forbidden[str(q["id"])] <= held_out
