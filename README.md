@@ -1,7 +1,47 @@
 # CircularTrail
 
-Time-aware regulatory RAG over RBI circulars and Master Directions.
+Ask a question about RBI's KYC rules and get the answer that was right **on a given day**, with the
+exact clause, its dates and a word-for-word quote.
 An informational research tool, not legal advice.
+
+| Question: what share makes someone the beneficial owner of a company? | Answer |
+|---|---|
+| On 1 June 2020 | More than 25 percent (2016 Direction, clause 3(a)(iv)(a)(1)) |
+| Today | More than 10 percent (2025 Directions, clause 5(1)(iv)(a)) |
+
+RBI changes single paragraphs through later circulars. A search over all these texts returns old and
+new wordings side by side, and a language model cannot tell which one counts. CircularTrail stores
+every wording with the days on which it was in force, and only searches the ones that count.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Q[Question and date] --> S[Search the wordings in force: BM25 + embeddings + reranker]
+  S --> L[Follow links between clauses]
+  L --> G[Gemini writes claims with quotes]
+  G --> C[Code checks quote, number and date]
+  C --> A[Answer with clauses, or a refusal]
+  P[(PostgreSQL: clause versions)] --> S
+  P --> L
+```
+
+## Results
+
+Measured on 100 questions with an answer and 24 without one. A person checked all labels. The system
+was improved while looking at these questions, so the numbers are optimistic.
+
+| Measure | Without dates | CircularTrail |
+|---|---|---|
+| First search result is outdated | 62% | 0% |
+| Search quality (nDCG@10) | 0.486 | 0.738 |
+| Right answers | 70 of 100 | 82 of 100 |
+| Refused when the rules have no answer | | 24 of 24 |
+
+The 70 was measured with an earlier version, which also got 82 with dates.
+
+The final test on 150 separate questions has not been run yet. All experiments, also those that did
+not help, are in `docs/EXPERIMENT_LOG.md`. A five-minute tour is in `docs/DEMO.md`.
 
 ## Local setup (Windows, PowerShell)
 

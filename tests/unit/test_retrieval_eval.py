@@ -3,9 +3,12 @@
 from datetime import date
 from math import log2
 from pathlib import Path
+from typing import cast
 
 import pytest
+from qdrant_client import QdrantClient
 
+from circulartrail.config import get_settings
 from circulartrail.evaluation.ranking import (
     ndcg_at_k,
     paired_bootstrap,
@@ -21,6 +24,7 @@ from circulartrail.evaluation.retrieval import (
     unanswerable,
 )
 from circulartrail.ingestion.corpus import CorpusEntry
+from circulartrail.retrieval import cli
 from circulartrail.retrieval.cli import repeal_dates
 from circulartrail.retrieval.search import Hit
 from circulartrail.retrieval.units import SearchUnit
@@ -96,3 +100,18 @@ def test_repeal_date_is_the_issue_date_of_the_replacement() -> None:
     entries = {"new": entry("new", "old"), "old": entry("old", None)}
     assert repeal_dates(entries, {"new": NEW, "old": OLD}) == {"old": NEW}
     assert repeal_dates(entries, {"new": None}) == {}
+
+
+def test_the_test_set_stays_locked_until_a_person_checked_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    folder = tmp_path / "evaluation/datasets"
+    folder.mkdir(parents=True)
+    (folder / "retrieval_test_v1.csv").write_text(
+        "id,question,as_of,instrument_key,relevant_paths,category,status,note\n"
+        "T1,Why?,2026-12-01,k,1,current,draft,\n",
+        encoding="utf-8",
+    )
+    # The client is never used: the check comes first.
+    assert cli._eval(get_settings(), tmp_path, cast(QdrantClient, None), "retrieval_test_v1") == 1
+    assert "1 test questions are not checked" in capsys.readouterr().out

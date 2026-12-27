@@ -250,3 +250,18 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Trade-offs:** we give up a likely gain on questions that need cross-references.
 - **To reverse this:** more checked link questions that confirm the gain, then train once on all topics (`--fold -2`) and export to ONNX.
 - **Interview answer:** "I fine-tuned 15 models with topic-held-out folds, and the ready-made reranker was as good on my checked questions. So I shipped the simpler one."
+
+## ADR-028: Where to run the app (proposed, 2026-12-27, waits for Prince)
+
+**Needs:** PostgreSQL, Qdrant, about 250 MB of local models on the CPU, a secret Gemini key and server-sent events for live progress. There is no login in the app. Anyone who can open it can use up the free daily limit of Gemini.
+
+| Option | Cost | For it | Against it |
+|---|---|---|---|
+| **A. Laptop only, plus a recorded demo** (recommended) | $0 | Nothing to secure. The video always works | No live link to send |
+| B. Laptop plus a Cloudflare quick tunnel during a meeting | $0 | `--allowed-mail` lets in only named email addresses, with a one-time PIN | Quick tunnels do not support server-sent events, so the page must first get a mode without live progress. The laptop must be on |
+| C. Oracle Always Free server | $0, but needs a cloud account | Always online. 2 ARM cores and 12 GB of memory should be enough | Our stack is not tested on ARM. Oracle may take back idle servers. We must add a password and HTTPS, and keep the server updated |
+| D. Hugging Face Docker Space | Needs a paid plan | Simple to publish | Docker Spaces are no longer free. The disk is not permanent |
+
+Checked on 27 December 2026 in the official pages: [Cloudflare quick tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), [protected quick tunnels](https://developers.cloudflare.com/changelog/post/2026-10-02-protected-quick-tunnels/), [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm), [Hugging Face Spaces](https://huggingface.co/docs/hub/en/spaces-overview). None of the options was tried.
+
+**Before B, C or D:** a login, a daily limit per person, and a check that the server never listens to a network without them.

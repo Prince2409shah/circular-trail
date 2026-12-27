@@ -36,6 +36,7 @@ RESULTS = Path("evaluation/results")
 # links_dev: only questions whose answer needs a clause that another clause points to. It was
 # written to test link following, so it shows what links can do, not how often they matter.
 QUESTION_SETS = ("retrieval_dev_v1", "links_dev_v1")
+TEST_SET = "retrieval_test_v1"
 
 
 def repeal_dates(
@@ -96,6 +97,11 @@ def _search(settings: Settings, client: QdrantClient, args: argparse.Namespace) 
 def _eval(settings: Settings, root: Path, client: QdrantClient, name: str) -> int:
     file = root / DATASETS / f"{name}.csv"
     questions = read_questions(file)
+    if name == TEST_SET and (drafts := sum(not q.verified for q in questions)):
+        print(
+            f"{drafts} test questions are not checked by a person yet, so the test set is locked."
+        )
+        return 1
     problems = unanswerable(questions, load_units(settings, root, with_context=True))
     if problems:
         print("The question file has labels that can never be found:", *problems, sep="\n  ")
@@ -136,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=Path.cwd(), help="repository root")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("index", help="rebuild the search index from PostgreSQL")
-    sub.add_parser("eval", help="rebuild the index, then measure every setup")
+    e = sub.add_parser("eval", help="rebuild the index, then measure every setup")
+    e.add_argument("--set", choices=["dev", "test"], default="dev", help="test: once, at the end")
     s = sub.add_parser("search", help="search clauses in force on a date")
     s.add_argument("query")
     s.add_argument("--as-of", type=date.fromisoformat, default=date.today())
@@ -153,7 +160,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     _index(settings, args.root, client)
     if args.command == "eval":
-        return max(_eval(settings, args.root, client, name) for name in QUESTION_SETS)
+        names = QUESTION_SETS if args.set == "dev" else (TEST_SET,)
+        return max(_eval(settings, args.root, client, name) for name in names)
     return 0
 
 
