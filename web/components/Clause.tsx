@@ -78,7 +78,13 @@ export function TrailCard({ trail, brief = false }: { trail: Trail; brief?: bool
         </p>
       </div>
       {!brief && trail.text && <p className="clause">{trail.text}</p>}
-      <Changes changes={trail.changes} />
+      {(trail.changes.length > 0 || !trail.predecessor_unknown) && <Changes changes={trail.changes} />}
+      {trail.predecessor_unknown && (
+        <p className="text-sm">
+          This history may be incomplete. The document replaced an older one, and the older version of this clause is not
+          known.
+        </p>
+      )}
       {trail.replaced_by && (
         <p className="text-sm">
           The whole document was replaced by {documentName(trail.replaced_by)} on {day(trail.replaced_on)}.

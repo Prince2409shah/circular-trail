@@ -36,6 +36,11 @@ class ClauseTrail:
     has_predecessor: bool = False  # the document replaced an older one
 
     @property
+    def predecessor_unknown(self) -> bool:
+        """The document replaced an older one, but no older version of this clause was matched."""
+        return self.has_predecessor and not self.older
+
+    @property
     def last_change(self) -> ClauseChange | None:
         """The change that led to the wording of the day."""
         past = [c for c in self.changes if c.effective_on and c.effective_on <= self.as_of]
@@ -134,7 +139,7 @@ def describe(t: ClauseTrail) -> str:
         lines.append(f"  {c.effective_on} {c.path} {c.kind} by {c.source_title}{unsure}")
     if not t.changes:
         lines.append("  no recorded amendment")
-    if t.has_predecessor and not t.older:
+    if t.predecessor_unknown:
         lines.append(
             "  its counterpart in the older document is not known, so this may be incomplete"
         )

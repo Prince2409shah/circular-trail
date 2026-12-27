@@ -41,9 +41,11 @@ Real problems only: symptom, root cause, fix, lesson.
 - **Not changed:** the loop is not part of the program.
 - **Lesson:** save each result as it arrives. Then starting again costs nothing.
 
-## 2026-12-27: The page says "No change is recorded" for a rule that changed (open)
+## 2026-12-27: The page says "No change is recorded" for a rule that changed (page fixed, missing link open)
 
 - **Symptom:** for clause 5(1)(iv)(a) of the 2025 Direction (beneficial owner, 10%), the page shows no change. The limit was 25% until 28 April 2023.
 - **Found by:** Prince's first question on the page with a real Gemini answer. The answer itself was right.
 - **Cause:** the clause has no link to its 2016 counterpart, 3(a)(iv)(a)(1). `trail.describe` warns about this case, but `TrailOut` in `api/schemas.py` does not pass `has_predecessor` on, so the page cannot warn.
-- **Not fixed yet.** Smallest fix: pass the flag on and show the warning. The missing link is a separate problem.
+- **Fixed, the warning:** `ClauseTrail.predecessor_unknown` is true when the document replaced an older one and no older clause was matched. The API sends it. The page then says "This history may be incomplete" instead of "No change is recorded".
+- **Still open, the link:** 5(1)(iv)(a) of 2025 is not linked to 3(a)(iv)(a)(1) of 2016, so the page cannot show the change from 25% to 10%.
+- **Lesson:** when the data has a known gap, every output must say so, not only the command line.

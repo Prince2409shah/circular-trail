@@ -4,7 +4,7 @@ Last updated: 2026-12-27.
 
 ## Current phase
 
-Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). On 27 December Prince asked a question on the page and got a real Gemini answer (right, with the right clause). **This closes its gate.** The test showed one open problem: the page hides that a clause's history may be incomplete (see known gaps). The new page files load without missing parts.
+Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). On 27 December Prince asked a question on the page and got a real Gemini answer (right, with the right clause). **This closes its gate.** The test showed that the page hid when a clause's history may be incomplete. The page now warns; the missing link behind it is still open (see known gaps). The new page files load without missing parts.
 
 Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 82 of 100 dev answers are right with the checked answer key (E012), the same as without them, and the only warning was a false alarm. Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
@@ -63,7 +63,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 - 63(9)(iv) of the 2025 Direction has no wording between 28 November and 28 December 2025.
 - Annex IV (19,550 characters) is cut for dense search.
 - Phase 1 manual checks: the 100-footnote gold sheet is not labelled, so extraction precision and recall are not measured; the 20-paragraph spot check is not recorded as done.
-- **Open, found on 27 December:** for 5(1)(iv)(a) of the 2025 Direction the page says "No change is recorded for this clause". But the limit was 25% until 28 April 2023, in clause 3(a)(iv)(a)(1) of the 2016 Direction. The two clauses are not linked. The command line warns that the history may be incomplete; the API and the page leave the warning out.
+- **Open, found on 27 December:** for 5(1)(iv)(a) of the 2025 Direction the page cannot show how the rule changed. The limit was 25% until 28 April 2023, in clause 3(a)(iv)(a)(1) of the 2016 Direction. The two clauses are not linked. Since 27 December the page warns that the history may be incomplete, as the command line does; the missing link itself is not fixed.
 - 68 periods where no source gives a clause's wording; 106 NBFC clauses with no confident match to 2016.
 - Duplicate paths inside Annexes II and III (C1.9 in `docs/learning/CHALLENGES_AND_SOLUTIONS.md`); annex decimals such as "Annex II/3.1" are treated as children of the annex.
 
@@ -73,6 +73,6 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 
 ## Exact next task
 
-1. Decide on the fix for the missing history warning on the page (known gaps).
+1. Decide what to do about the missing link between 5(1)(iv)(a) of 2025 and 3(a)(iv)(a)(1) of 2016 (known gaps). The page already warns.
 2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1) and the 20 link questions of `links_dev_v1.csv`. Then run `verify.cli report` again (saved replies are reused).
 3. Before Phase 8: check the 150 test questions. The test set runs once, at the end.

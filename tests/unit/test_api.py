@@ -19,7 +19,7 @@ from circulartrail.graph.compare import Comparison, diff_words
 from circulartrail.graph.trail import ClauseTrail
 from circulartrail.llm.client import LLMError
 from circulartrail.retrieval.search import Hit
-from circulartrail.storage.queries import ClauseChange, ClauseVersion
+from circulartrail.storage.queries import ClauseChange, ClauseVersion, Counterpart
 
 START, DAY = date(2016, 2, 25), date(2024, 1, 1)
 CLAIM = CitedClaim("Ten percent.", "more than 10 percent", "md", "3(a)", START, None, "look")
@@ -158,6 +158,15 @@ def test_too_many_questions_are_refused_with_the_time_to_wait() -> None:
 def test_other_host_names_are_refused() -> None:
     reply = client(FakeBackend()).get("/api/health", headers={"host": "evil.example"})
     assert reply.status_code == 400
+
+
+def test_the_page_learns_that_an_older_version_is_not_known() -> None:
+    t = _trail(date(2026, 1, 1), "ten")
+    assert not schemas.TrailOut.of(t).predecessor_unknown  # the first document of its line
+    lost = replace(t, has_predecessor=True)
+    assert schemas.TrailOut.of(lost).predecessor_unknown
+    found = replace(lost, older=(Counterpart("old", "3(a)", 0.9),))
+    assert not schemas.TrailOut.of(found).predecessor_unknown
 
 
 def test_trail_and_compare() -> None:

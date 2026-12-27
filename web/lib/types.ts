@@ -34,6 +34,7 @@ export type Trail = {
   newer: Related[];
   replaced_by: string | null;
   replaced_on: string | null;
+  predecessor_unknown: boolean;
 };
 
 export type Edit = { kind: "same" | "removed" | "added"; text: string };

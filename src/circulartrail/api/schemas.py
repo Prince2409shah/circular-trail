@@ -57,6 +57,7 @@ class TrailOut(ClauseRef):
     newer: list[RelatedClause]
     replaced_by: str | None
     replaced_on: date | None
+    predecessor_unknown: bool  # earlier changes of this rule may be missing
 
     @classmethod
     def of(cls, t: ClauseTrail) -> "TrailOut":
@@ -74,6 +75,7 @@ class TrailOut(ClauseRef):
             newer=[RelatedClause.model_validate(c, from_attributes=True) for c in t.newer],
             replaced_by=t.replaced_by,
             replaced_on=t.replaced_on,
+            predecessor_unknown=t.predecessor_unknown,
         )
 
 
