@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Paper, ink, and one accent. Green and red are kept for words added and removed. */
+@theme {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-paper: #f6f7f9;
+  --color-sheet: #ffffff;
+  --color-ink: #16202e;
+  --color-quiet: #56637a;
+  --color-line: #d5dbe5;
+  --color-accent: #1f4e9c;
+  --color-accent-soft: #e7eefa;
+  --color-added: #0c6b40;
+  --color-added-soft: #ddf3e6;
+  --color-removed: #a32626;
+  --color-removed-soft: #fbe5e3;
+  --color-warn: #7a4b00;
+  --color-warn-soft: #fdf0d5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #10161f;
+    --color-sheet: #18202c;
+    --color-ink: #e6ebf3;
+    --color-quiet: #9aa7bb;
+    --color-line: #2e3a4b;
+    --color-accent: #8db4f5;
+    --color-accent-soft: #1f2f4a;
+    --color-added: #7fd6a6;
+    --color-added-soft: #16382a;
+    --color-removed: #f2a09a;
+    --color-removed-soft: #452222;
+    --color-warn: #f0c674;
+    --color-warn-soft: #3a2d12;
+  }
+}
+
+@layer base {
+  html { color-scheme: light dark; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { @apply text-accent underline underline-offset-2; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@layer components {
+  .field { @apply rounded-md border border-line bg-sheet px-3 py-2 text-ink; }
+  .button { @apply rounded-md bg-accent px-4 py-2 font-semibold text-sheet disabled:opacity-50; }
+  .button-plain { @apply rounded-md border border-line bg-sheet px-3 py-1.5 text-left text-sm text-ink hover:border-accent; }
+  .sheet { @apply rounded-lg border border-line bg-sheet p-4 sm:p-5; }
+  .clause { @apply font-serif text-[1.05rem] leading-relaxed whitespace-pre-line wrap-break-word; }
+}

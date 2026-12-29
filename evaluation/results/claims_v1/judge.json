@@ -1,0 +1,946 @@
+{
+ "C118": {
+  "verdict": "unsupported",
+  "reason": "The text states NBFC shall not put any restriction on operations based on STR."
+ },
+ "C128": {
+  "verdict": "supported",
+  "reason": "The text says cross-border wire transfers shall include the originator account number."
+ },
+ "C173": {
+  "verdict": "supported",
+  "reason": "The text requires certified copies of specified documents or equivalent e-documents for those persons."
+ },
+ "C068": {
+  "verdict": "unsupported",
+  "reason": "The text says CDD shall be carried out within twelve months, not after."
+ },
+ "C120": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall ensure not to carry out transactions if particulars match."
+ },
+ "C136": {
+  "verdict": "supported",
+  "reason": "The text states certified copies of the registration certificate or equivalent e-documents thereof shall be obtained."
+ },
+ "C167": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall review it at least annually."
+ },
+ "C179": {
+  "verdict": "supported",
+  "reason": "The text states periodicity shall be at least once in six months."
+ },
+ "C117": {
+  "verdict": "supported",
+  "reason": "The text states a delay of each day in reporting constitutes a separate violation."
+ },
+ "C211": {
+  "verdict": "supported",
+  "reason": "The text defines beneficial owner for trusts to include beneficiaries with 10 percent or more interest."
+ },
+ "C093": {
+  "verdict": "supported",
+  "reason": "The text requires at least three advance intimations, including at least one by letter."
+ },
+ "C052": {
+  "verdict": "unsupported",
+  "reason": "The text allows operation beyond one year if identification is carried out per paragraphs 23, 26, or 27."
+ },
+ "C088": {
+  "verdict": "supported",
+  "reason": "The text requires verification of the declared address through positive confirmation within two months."
+ },
+ "C041": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC shall at its option rely on customer due diligence."
+ },
+ "C047": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC shall cease account operations, not close it permanently."
+ },
+ "C116": {
+  "verdict": "unsupported",
+  "reason": "The text places the registration duty on the NBFC, not mentioning pre-opening registration by the organisation."
+ },
+ "C089": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall verify the declared address, so it must be verified."
+ },
+ "C119": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall ensure not to carry out transactions in such cases."
+ },
+ "C203": {
+  "verdict": "supported",
+  "reason": "The text says the V-CIP infrastructure shall be capable of preventing connections from outside or spoofed IPs."
+ },
+ "C138": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain the Registration certificate for opening a partnership firm account."
+ },
+ "C178": {
+  "verdict": "supported",
+  "reason": "The text explicitly states instructions shall also apply to family members or close associates."
+ },
+ "C066": {
+  "verdict": "unsupported",
+  "reason": "The text requires data to be stored in India and is not optional."
+ },
+ "C100": {
+  "verdict": "unsupported",
+  "reason": "The text states alternate mobile numbers shall not be linked post CDD, contrary to the claim."
+ },
+ "C151": {
+  "verdict": "supported",
+  "reason": "The text states all cross-border wire transfers shall be accompanied by the name of the beneficiary."
+ },
+ "C050": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall sanction only term loans up to 60000 rupees, not any type."
+ },
+ "C045": {
+  "verdict": "supported",
+  "reason": "The text states operations cease until CDD is completed if balances exceed one lakh rupees."
+ },
+ "C152": {
+  "verdict": "unsupported",
+  "reason": "The text mentions certified copies of the PAN, but does not mention equivalent e-documents."
+ },
+ "C206": {
+  "verdict": "supported",
+  "reason": "The text explicitly includes walk-in customers when they structure transactions below the threshold."
+ },
+ "C113": {
+  "verdict": "unsupported",
+  "reason": "The text says records are preserved for five years after the business relationship has ended, not from opening."
+ },
+ "C124": {
+  "verdict": "unsupported",
+  "reason": "The text forbids divulging details for cross-selling without express permission, contradicting the claim."
+ },
+ "C236": {
+  "verdict": "supported",
+  "reason": "The text defines Order verbatim as the Prevention and Suppression of Terrorism Order, 2007, as amended."
+ },
+ "C107": {
+  "verdict": "supported",
+  "reason": "The text requires the intermediary to be a regulated and supervised entity."
+ },
+ "C234": {
+  "verdict": "supported",
+  "reason": "The text states that each day of delay constitutes a separate violation."
+ },
+ "C014": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall review it at least annually."
+ },
+ "C111": {
+  "verdict": "unsupported",
+  "reason": "The text says both domestic and international transactions must be maintained."
+ },
+ "C031": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall not pursue CDD and file an STR instead."
+ },
+ "C221": {
+  "verdict": "supported",
+  "reason": "The text states customer risk categorisation and reasons must be kept confidential."
+ },
+ "C222": {
+  "verdict": "supported",
+  "reason": "The text defines the beneficial owner as having entitlement to more than 15 percent."
+ },
+ "C148": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain Memorandum and Articles of Association."
+ },
+ "C197": {
+  "verdict": "supported",
+  "reason": "The text lists geographical risk, products, delivery channels, and transaction types."
+ },
+ "C169": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall put in place an on-going employee training programme."
+ },
+ "C070": {
+  "verdict": "unsupported",
+  "reason": "The text says total credit in all accounts taken together shall not exceed Rupees One Lakh."
+ },
+ "C030": {
+  "verdict": "unsupported",
+  "reason": "The text requires the officer to record reasons, but not to send them in writing."
+ },
+ "C033": {
+  "verdict": "unsupported",
+  "reason": "The text adds a condition about tipping off, not whenever it suspects money laundering."
+ },
+ "C105": {
+  "verdict": "supported",
+  "reason": "The text includes family members or close associates of PEPs entrusted by a foreign country."
+ },
+ "C077": {
+  "verdict": "supported",
+  "reason": "The text allows accepting one document if contact point verification and business activity confirmation are done."
+ },
+ "C059": {
+  "verdict": "supported",
+  "reason": "The text mandates undertaking video process of V-CIP within three working days of obtaining identification information."
+ },
+ "C135": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain certified copies of the registration certificate or equivalent e-document."
+ },
+ "C133": {
+  "verdict": "unsupported",
+  "reason": "The text states the training focus shall be different for various staff groups."
+ },
+ "C020": {
+  "verdict": "unsupported",
+  "reason": "The text requires communication to both FIU-IND and RBI, not only FIU-IND."
+ },
+ "C110": {
+  "verdict": "unsupported",
+  "reason": "The text states records are kept for five years from the date of transaction."
+ },
+ "C220": {
+  "verdict": "supported",
+  "reason": "The text explicitly requires that rejections are not without application of mind and reasons are recorded."
+ },
+ "C072": {
+  "verdict": "supported",
+  "reason": "The text says the NBFC shall notify the customer when the balance reaches ₹40,000."
+ },
+ "C129": {
+  "verdict": "unsupported",
+  "reason": "The text specifies requirements for cross-border wire transfers, not domestic ones."
+ },
+ "C180": {
+  "verdict": "supported",
+  "reason": "The text states balances in all accounts taken together shall not exceed rupees fifty thousand."
+ },
+ "C199": {
+  "verdict": "supported",
+  "reason": "The text lists disclosure under compulsion of law as an exception."
+ },
+ "C007": {
+  "verdict": "unsupported",
+  "reason": "The text explicitly states that the term body of individuals includes societies."
+ },
+ "C040": {
+  "verdict": "supported",
+  "reason": "The text requires the NBFC to obtain the records immediately."
+ },
+ "C160": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain certified copies of the registered office and principal place of business."
+ },
+ "C170": {
+  "verdict": "supported",
+  "reason": "The text states it should be reviewed at least annually."
+ },
+ "C002": {
+  "verdict": "unsupported",
+  "reason": "The text defines controlling ownership interest as more than 10 percent, not at least 10 percent."
+ },
+ "C044": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC will have the ultimate responsibility."
+ },
+ "C060": {
+  "verdict": "unsupported",
+  "reason": "The text limits the video process to be undertaken within three working days."
+ },
+ "C097": {
+  "verdict": "unsupported",
+  "reason": "The text requires giving an accessible notice and a reasonable opportunity before temporarily ceasing operations."
+ },
+ "C027": {
+  "verdict": "unsupported",
+  "reason": "The text only mentions no fresh CDD at the same NBFC, not another NBFC."
+ },
+ "C198": {
+  "verdict": "supported",
+  "reason": "The text explicitly defines controlling ownership interest as ownership of more than 25 percent."
+ },
+ "C210": {
+  "verdict": "supported",
+  "reason": "The text explicitly prohibits alternate mobile numbers and allows transactions only from the opening number."
+ },
+ "C147": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain certified copies or e-documents of the company PAN."
+ },
+ "C226": {
+  "verdict": "supported",
+  "reason": "The text says printed copy of equivalent e-document, including an e-PAN, is not valid."
+ },
+ "C219": {
+  "verdict": "supported",
+  "reason": "The text states the KYC policy shall be duly approved by the Board or its committee."
+ },
+ "C005": {
+  "verdict": "supported",
+  "reason": "The text states that if no natural person is identified, the beneficial owner is the senior managing official."
+ },
+ "C098": {
+  "verdict": "unsupported",
+  "reason": "The text does not mention any penalty payment for customers who refuse to submit the PAN."
+ },
+ "C095": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall give at least three reminders after the due date."
+ },
+ "C012": {
+  "verdict": "unsupported",
+  "reason": "The text states the Board of Directors or a delegated committee approves the policy."
+ },
+ "C051": {
+  "verdict": "supported",
+  "reason": "The text states identification under specific paragraphs is required to operate for more than one year."
+ },
+ "C212": {
+  "verdict": "supported",
+  "reason": "The text states information shall not be divulged without express customer permission."
+ },
+ "C153": {
+  "verdict": "supported",
+  "reason": "The text requires obtaining certified copies or equivalent e-documents of the names of senior management."
+ },
+ "C233": {
+  "verdict": "supported",
+  "reason": "The text mandates preserving identification and address records for at least five years after relationship ends."
+ },
+ "C209": {
+  "verdict": "supported",
+  "reason": "The text requires storing entire data and recordings of V-CIP in a system or systems located in India."
+ },
+ "C185": {
+  "verdict": "supported",
+  "reason": "The text defines controlling ownership interest as entitlement to more than 10 percent of shares, capital, or profits."
+ },
+ "C183": {
+  "verdict": "supported",
+  "reason": "The text states the third party shall not be based in a high risk country."
+ },
+ "C132": {
+  "verdict": "supported",
+  "reason": "The text says front desk staff shall be specially trained to handle issues from lack of customer education."
+ },
+ "C158": {
+  "verdict": "supported",
+  "reason": "The text matches the claim regarding low-risk customers, six months period, and genuine inability."
+ },
+ "C069": {
+  "verdict": "supported",
+  "reason": "The text states total credit in all accounts taken together shall not exceed Rupees One Lakh in a year."
+ },
+ "C145": {
+  "verdict": "supported",
+  "reason": "The text lists Monitoring of Transactions as one of the four key elements."
+ },
+ "C149": {
+  "verdict": "supported",
+  "reason": "The text mandates obtaining a certified copy of the company PAN or equivalent e-document."
+ },
+ "C006": {
+  "verdict": "unsupported",
+  "reason": "The text defines the beneficial owner as the senior managing official, not the first member."
+ },
+ "C096": {
+  "verdict": "supported",
+  "reason": "The text requires an accessible notice and a reasonable opportunity to be heard before ceasing operations."
+ },
+ "C202": {
+  "verdict": "supported",
+  "reason": "The text defines 'Order' using the exact wording provided in the claim."
+ },
+ "C013": {
+  "verdict": "unsupported",
+  "reason": "The text allows delegation to any committee, so the Board is not the only option."
+ },
+ "C008": {
+  "verdict": "supported",
+  "reason": "The text states identification includes the author and trustee of the trust."
+ },
+ "C055": {
+  "verdict": "unsupported",
+  "reason": "The text requires preventing connections from IP addresses outside India, unlike the claim."
+ },
+ "C227": {
+  "verdict": "supported",
+  "reason": "The text states applications shall not be rejected without application of mind and reasons recorded."
+ },
+ "C022": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall open no account where it is unable to apply CDD."
+ },
+ "C166": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain the address of the registered office and principal place of business."
+ },
+ "C029": {
+  "verdict": "unsupported",
+  "reason": "The text says CAP shall not result in denial of facility to PwDs, but does not ban rejection."
+ },
+ "C196": {
+  "verdict": "supported",
+  "reason": "The text states REs may rely on third-party CDD subject to the exact specified regulatory conditions."
+ },
+ "C232": {
+  "verdict": "supported",
+  "reason": "The text defines controlling ownership interest as entitlement to more than 25 per cent."
+ },
+ "C035": {
+  "verdict": "unsupported",
+  "reason": "The text explicitly states the NBFC shall keep the risk categorisation and reasons confidential."
+ },
+ "C094": {
+  "verdict": "unsupported",
+  "reason": "The text says at least three advance intimations including at least one intimation by letter, not all."
+ },
+ "C003": {
+  "verdict": "unsupported",
+  "reason": "The text expressly allows beneficial owners through other means besides shares."
+ },
+ "C207": {
+  "verdict": "supported",
+  "reason": "The text says identification of beneficial owner includes beneficiaries with 15% or more interest."
+ },
+ "C214": {
+  "verdict": "supported",
+  "reason": "The text verbatim matches the claim for subsidiaries of such listed entities."
+ },
+ "C043": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC will have the ultimate responsibility for customer due diligence."
+ },
+ "C215": {
+  "verdict": "supported",
+  "reason": "The text directly states that the RE shall close the account and settle obligations in writing."
+ },
+ "C189": {
+  "verdict": "supported",
+  "reason": "The text says NBFC shall undertake identification for walk-in customers for single or connected transactions of 50000 or more."
+ },
+ "C174": {
+  "verdict": "supported",
+  "reason": "The text states the RE shall consider filing an STR if necessary when unable to comply with CDD measures."
+ },
+ "C015": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall review it at least annually, leaving no exception to skip."
+ },
+ "C079": {
+  "verdict": "unsupported",
+  "reason": "The text requires contact point verification and other information, contradicting the claim that no verification is needed."
+ },
+ "C042": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC obtains records from the third party, not the other way around."
+ },
+ "C231": {
+  "verdict": "supported",
+  "reason": "The text says the entire data and recordings of V-CIP shall be stored in a system located in India."
+ },
+ "C046": {
+  "verdict": "unsupported",
+  "reason": "The text states the aggregate balance of all deposit accounts combined shall not exceed Rupees One Lakh."
+ },
+ "C102": {
+  "verdict": "unsupported",
+  "reason": "The text requires a credit from an existing KYC-complied bank account, not any account."
+ },
+ "C090": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall verify the address, not the customer."
+ },
+ "C083": {
+  "verdict": "unsupported",
+  "reason": "The text states periodic updation is once in every 10 years for low-risk customers."
+ },
+ "C200": {
+  "verdict": "supported",
+  "reason": "The text states such documents shall be accepted as proof of address."
+ },
+ "C064": {
+  "verdict": "supported",
+  "reason": "The text states the video recording must bear the date and time stamp."
+ },
+ "C058": {
+  "verdict": "unsupported",
+  "reason": "The text does not mention that the customer has to generate the Aadhaar XML file during the video call."
+ },
+ "C216": {
+  "verdict": "supported",
+  "reason": "The text states that in no case shall the Principal Officer be nominated."
+ },
+ "C143": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain a certificate of incorporation for opening a company account."
+ },
+ "C054": {
+  "verdict": "supported",
+  "reason": "The text states the V-CIP must prevent connection from IP addresses outside India."
+ },
+ "C106": {
+  "verdict": "unsupported",
+  "reason": "The text states instructions shall also apply to family members, not that they are exempt."
+ },
+ "C076": {
+  "verdict": "unsupported",
+  "reason": "The text explicitly states not just the acknowledgement is required for the Income Tax Return."
+ },
+ "C087": {
+  "verdict": "unsupported",
+  "reason": "The text allows obtaining a self-declaration through email, mobile, digital channels, or letter, not visiting a branch."
+ },
+ "C165": {
+  "verdict": "supported",
+  "reason": "The text says certified copies of documents relating to beneficial owners, managers, officers or employees holding an attorney shall be obtained."
+ },
+ "C225": {
+  "verdict": "supported",
+  "reason": "The text says the NBFC shall obtain PAN from the customer and verify it from the verification facility."
+ },
+ "C109": {
+  "verdict": "supported",
+  "reason": "The text states records shall be maintained for at least five years from the date of transaction."
+ },
+ "C061": {
+  "verdict": "unsupported",
+  "reason": "The text does not mention downloading the identification information again if interrupted."
+ },
+ "C071": {
+  "verdict": "unsupported",
+  "reason": "The text says total credit shall not exceed one lakh in a year, not total balance."
+ },
+ "C101": {
+  "verdict": "supported",
+  "reason": "The text requires the first transaction to be a credit from an existing KYC-complied bank account."
+ },
+ "C163": {
+  "verdict": "supported",
+  "reason": "The text states all cross-border wire transfers shall be accompanied by the originator account number where used."
+ },
+ "C010": {
+  "verdict": "unsupported",
+  "reason": "The text specifies beneficiaries with 10 percent or more interest, not less than 10 percent."
+ },
+ "C039": {
+  "verdict": "unsupported",
+  "reason": "The text explicitly includes several transactions that appear to be connected."
+ },
+ "C034": {
+  "verdict": "supported",
+  "reason": "The text requires the NBFC to keep risk categorisation confidential and not reveal it to avoid tipping off."
+ },
+ "C023": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC shall consider filing an STR, if necessary, not that it must."
+ },
+ "C018": {
+  "verdict": "unsupported",
+  "reason": "The text strictly prohibits the NBFC from nominating the Principal Officer as the Designated Director."
+ },
+ "C122": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall verify every day, not once when opening an account."
+ },
+ "C186": {
+  "verdict": "supported",
+  "reason": "The text explicitly conditions that the third party shall not be based in a high risk country."
+ },
+ "C009": {
+  "verdict": "unsupported",
+  "reason": "The text includes the author, trustee, beneficiaries with 10 percent or more interest, and others."
+ },
+ "C177": {
+  "verdict": "supported",
+  "reason": "The text states total credit shall not exceed Rupees One Lakh in a year under simplified procedure."
+ },
+ "C171": {
+  "verdict": "supported",
+  "reason": "The text provides that the NBFC undertakes contact point verification and collects required information."
+ },
+ "C048": {
+  "verdict": "supported",
+  "reason": "The text states that as regards borrowal accounts, the NBFC shall sanction only term loans."
+ },
+ "C156": {
+  "verdict": "supported",
+  "reason": "The text defines Officially Valid Document as including the driving licence."
+ },
+ "C168": {
+  "verdict": "supported",
+  "reason": "The text states any two of the following documents shall also be obtained as proof of business."
+ },
+ "C162": {
+  "verdict": "supported",
+  "reason": "The text explicitly states the NBFC shall obtain the names of relevant persons holding a senior management position."
+ },
+ "C235": {
+  "verdict": "unsupported",
+  "reason": "The text defines the order and mentions the U.N. resolution obligates countries to freeze funds, but does not explicitly state the order itself has to be followed."
+ },
+ "C192": {
+  "verdict": "supported",
+  "reason": "The text explicitly allows REs to rely on intermediary CDD under the mentioned conditions."
+ },
+ "C188": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain documents relating to beneficial owner, managers, officers or employees holding an attorney, as specified."
+ },
+ "C074": {
+  "verdict": "unsupported",
+  "reason": "The text states operations stop when limits exceed directions (4) and (5), not as soon as the balance reaches 40,000."
+ },
+ "C154": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain the PAN of the partnership firm for account opening."
+ },
+ "C191": {
+  "verdict": "supported",
+  "reason": "The text mandates the Registrar to freeze any transaction for such designated individual or entity."
+ },
+ "C139": {
+  "verdict": "supported",
+  "reason": "The text states the KYC policy shall include four key elements, including Risk Management."
+ },
+ "C175": {
+  "verdict": "supported",
+  "reason": "The text states REs shall capture and upload KYC records within 10 days of account-based relationship commencement."
+ },
+ "C184": {
+  "verdict": "supported",
+  "reason": "The text states wire transfer instructions exclude credit or debit card or PPI payments for goods or services if card numbers or PPI identifiers accompany transfers."
+ },
+ "C032": {
+  "verdict": "unsupported",
+  "reason": "The text says not to pursue CDD and file an STR instead, whereas the claim says to complete CDD."
+ },
+ "C075": {
+  "verdict": "supported",
+  "reason": "The text mentions a complete Income Tax Return as proof of business for the proprietary firm."
+ },
+ "C190": {
+  "verdict": "supported",
+  "reason": "The text states that the NBFC shall obtain a self-declaration from the customer in case of no change."
+ },
+ "C224": {
+  "verdict": "supported",
+  "reason": "The text says such accounts shall not be allowed for more than one year unless identification is carried out."
+ },
+ "C028": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall not reject an application without application of mind and reasons must be recorded."
+ },
+ "C126": {
+  "verdict": "supported",
+  "reason": "The text says upload onto CKYCR within 10 days of commencement of an account-based relationship."
+ },
+ "C229": {
+  "verdict": "supported",
+  "reason": "The text states that the NBFC may carry out fresh KYC wherever required upon becoming major."
+ },
+ "C082": {
+  "verdict": "unsupported",
+  "reason": "The text specifies high-risk customers need updation at least once in every two years, not sooner."
+ },
+ "C021": {
+  "verdict": "unsupported",
+  "reason": "The text only mentions communicating details to FIU-IND and RBI, not appointment by them."
+ },
+ "C182": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain the board resolution and power of attorney for company accounts."
+ },
+ "C115": {
+  "verdict": "supported",
+  "reason": "The text says if they are not registered, the NBFC shall register the details on DARPAN."
+ },
+ "C140": {
+  "verdict": "supported",
+  "reason": "The text states certified copies of Certificate of incorporation or equivalent e-documents shall be obtained."
+ },
+ "C037": {
+  "verdict": "supported",
+  "reason": "The text requires identification when the amount is equal to or exceeds ₹50,000."
+ },
+ "C062": {
+  "verdict": "supported",
+  "reason": "The text states the use of printed copy of equivalent e-document, including e-PAN, is not valid."
+ },
+ "C057": {
+  "verdict": "unsupported",
+  "reason": "The text states the generation date is not older than three working days, not at least three days old."
+ },
+ "C146": {
+  "verdict": "supported",
+  "reason": "The text explicitly states the KYC policy includes CIP as one of its four key elements."
+ },
+ "C049": {
+  "verdict": "unsupported",
+  "reason": "The text sets an aggregate annual limit of sixty thousand for term loans, contradicting the claim."
+ },
+ "C017": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall not nominate the Principal Officer as the Designated Director."
+ },
+ "C084": {
+  "verdict": "unsupported",
+  "reason": "The text specifies every eight years for medium risk, whereas the claim says every two years."
+ },
+ "C063": {
+  "verdict": "unsupported",
+  "reason": "The text states that a printed copy of an e-PAN is not valid for V-CIP."
+ },
+ "C086": {
+  "verdict": "supported",
+  "reason": "The text allows obtaining a self-declaration through the customer's registered email-id."
+ },
+ "C127": {
+  "verdict": "unsupported",
+  "reason": "The text says upload within 10 days of commencement, whereas the claim says 10 days before."
+ },
+ "C193": {
+  "verdict": "supported",
+  "reason": "The text explicitly mentions walk-in customers when there is reason to believe intentional structuring."
+ },
+ "C001": {
+  "verdict": "supported",
+  "reason": "The text states controlling ownership interest means entitlement to more than 10 percent of capital."
+ },
+ "C161": {
+  "verdict": "supported",
+  "reason": "The text states the aggregate balance of all deposit accounts shall not exceed rupees one lakh."
+ },
+ "C172": {
+  "verdict": "supported",
+  "reason": "The text states all cross-border wire transfers shall be accompanied by the listed originator information."
+ },
+ "C103": {
+  "verdict": "supported",
+  "reason": "The text requires the NBFC to obtain approval from senior management to open an account."
+ },
+ "C024": {
+  "verdict": "unsupported",
+  "reason": "The text states the NBFC shall open no account where it is unable to apply CDD."
+ },
+ "C141": {
+  "verdict": "supported",
+  "reason": "The text mandates obtaining certified copies of the partnership deed for a partnership firm account."
+ },
+ "C016": {
+  "verdict": "unsupported",
+  "reason": "The text says the Board or its committee determines the periodicity, not the RBI."
+ },
+ "C004": {
+  "verdict": "supported",
+  "reason": "The text says control includes the right to appoint the majority of the directors."
+ },
+ "C230": {
+  "verdict": "supported",
+  "reason": "The text states the XML file or QR code must not be older than three working days."
+ },
+ "C134": {
+  "verdict": "unsupported",
+  "reason": "The text requires an on-going training programme, not a one-time one."
+ },
+ "C114": {
+  "verdict": "unsupported",
+  "reason": "The text says records must be preserved for at least five years, not destroyed."
+ },
+ "C223": {
+  "verdict": "supported",
+  "reason": "The text explicitly states REs shall ensure not to carry out transactions in such cases."
+ },
+ "C142": {
+  "verdict": "supported",
+  "reason": "The text lists property or municipal tax receipts as deemed OVDs for address proof."
+ },
+ "C053": {
+  "verdict": "unsupported",
+  "reason": "The text states the limit applies to both deposit and borrowal accounts, contrary to the claim."
+ },
+ "C164": {
+  "verdict": "supported",
+  "reason": "The text requires all cross-border wire transfers to be accompanied by the beneficiary account number when used."
+ },
+ "C157": {
+  "verdict": "supported",
+  "reason": "The text explicitly states aggregate term loans shall not exceed ₹60,000 in a year."
+ },
+ "C081": {
+  "verdict": "unsupported",
+  "reason": "The text states it is not necessary to identify shareholders."
+ },
+ "C112": {
+  "verdict": "supported",
+  "reason": "The text specifies preserving records for at least five years after business ends."
+ },
+ "C091": {
+  "verdict": "supported",
+  "reason": "The text says the NBFC shall obtain fresh photographs upon becoming a major."
+ },
+ "C204": {
+  "verdict": "supported",
+  "reason": "The text states the first transaction shall be a credit from existing KYC-complied bank account."
+ },
+ "C144": {
+  "verdict": "supported",
+  "reason": "The text states the KYC policy shall include four key elements including Customer Acceptance Policy."
+ },
+ "C121": {
+  "verdict": "supported",
+  "reason": "The text requires the NBFC to verify every day the UNSCR 1718 list."
+ },
+ "C085": {
+  "verdict": "unsupported",
+  "reason": "The text states counting starts from the date of opening or last KYC updation."
+ },
+ "C176": {
+  "verdict": "supported",
+  "reason": "The text explicitly states that periodic updation for high-risk customers shall be carried out at least once in every two years."
+ },
+ "C019": {
+  "verdict": "supported",
+  "reason": "The text requires communicating the Principal Officer's name, designation, address, and contact details to FIU-IND and RBI."
+ },
+ "C187": {
+  "verdict": "supported",
+  "reason": "The text lists the Voter's Identity Card issued by the Election Commission of India as an OVD."
+ },
+ "C026": {
+  "verdict": "unsupported",
+  "reason": "The text states there shall be no need for a fresh CDD exercise for existing KYC-compliant customers."
+ },
+ "C080": {
+  "verdict": "supported",
+  "reason": "The text says it is not necessary to identify shareholders or beneficial owners for subsidiaries of listed entities."
+ },
+ "C038": {
+  "verdict": "unsupported",
+  "reason": "The text specifies identification for walk-in customers when the amount is equal to or exceeds ₹50,000."
+ },
+ "C155": {
+  "verdict": "supported",
+  "reason": "The text states certified copies of PAN or Form No.60 of the trust shall be obtained."
+ },
+ "C208": {
+  "verdict": "supported",
+  "reason": "The text states risk categorisation is undertaken based on geographical risk, products offered, delivery channels, and transaction types."
+ },
+ "C181": {
+  "verdict": "supported",
+  "reason": "The text explicitly states the NBFC shall strictly follow the procedure laid down in the UAPA Order."
+ },
+ "C137": {
+  "verdict": "supported",
+  "reason": "The text explicitly states certified copies of the trust deed or equivalent e-documents shall be obtained."
+ },
+ "C065": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC shall store the entire data and recordings of V-CIP in India."
+ },
+ "C205": {
+  "verdict": "supported",
+  "reason": "The text states banks at their option open NRO accounts based on those exact documents."
+ },
+ "C159": {
+  "verdict": "supported",
+  "reason": "The text specifies term loans sanctioned shall not exceed sixty thousand in a year for those accounts."
+ },
+ "C025": {
+  "verdict": "supported",
+  "reason": "The text states an existing KYC-compliant customer opening another account needs no fresh identification CDD exercise."
+ },
+ "C194": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall obtain senior management approval to open an account for a PEP."
+ },
+ "C218": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall at its option rely on third party CDD subject to conditions."
+ },
+ "C073": {
+  "verdict": "unsupported",
+  "reason": "The text states notification happens when the balance reaches ₹40,000, not ₹80,000."
+ },
+ "C036": {
+  "verdict": "unsupported",
+  "reason": "The text explicitly states the risk categorisation must not be revealed."
+ },
+ "C130": {
+  "verdict": "supported",
+  "reason": "The text states wire transfer instructions apply when a card is used for person-to-person transfers."
+ },
+ "C056": {
+  "verdict": "supported",
+  "reason": "The text states the file must not be older than three working days."
+ },
+ "C150": {
+  "verdict": "supported",
+  "reason": "The text states all cross-border wire transfers shall be accompanied by the name of the originator."
+ },
+ "C092": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC may carry out fresh KYC, not that it shall."
+ },
+ "C123": {
+  "verdict": "supported",
+  "reason": "The text says details cannot be divulged for cross-selling without the customer's express permission."
+ },
+ "C078": {
+  "verdict": "unsupported",
+  "reason": "The text says the NBFC may accept one document, making it discretionary rather than mandatory."
+ },
+ "C213": {
+  "verdict": "supported",
+  "reason": "The text states the aggregate of withdrawals and transfers in a month does not exceed ten thousand."
+ },
+ "C201": {
+  "verdict": "supported",
+  "reason": "The text matches the claim about identifying or looking for beneficial owners based on co-mingling."
+ },
+ "C104": {
+  "verdict": "unsupported",
+  "reason": "The text requires senior management approval, not approval from the RBI."
+ },
+ "C125": {
+  "verdict": "unsupported",
+  "reason": "The text allows divulging information with the express permission of the customer."
+ },
+ "C131": {
+  "verdict": "unsupported",
+  "reason": "The text states wire transfer instructions apply to person-to-person transfers made with a debit card."
+ },
+ "C067": {
+  "verdict": "supported",
+  "reason": "The text states the account remains operational for twelve months, with CDD carried out within that time."
+ },
+ "C011": {
+  "verdict": "supported",
+  "reason": "The text says a committee to which the Board delegated power can approve it."
+ },
+ "C108": {
+  "verdict": "unsupported",
+  "reason": "The text requires the intermediary to be a regulated and supervised entity."
+ },
+ "C228": {
+  "verdict": "supported",
+  "reason": "The text states that REs may carry out fresh KYC of such customers on their becoming a major."
+ },
+ "C195": {
+  "verdict": "supported",
+  "reason": "The text requires identification for walk-in customers when transactions equal or exceed fifty thousand."
+ },
+ "C099": {
+  "verdict": "supported",
+  "reason": "The text states the NBFC shall permit transactions only from the mobile number used for account opening."
+ },
+ "C217": {
+  "verdict": "supported",
+  "reason": "The text allows REs to rely on third party CDD subject to obtaining records immediately."
+ }
+}

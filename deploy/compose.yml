@@ -1,0 +1,65 @@
+# CircularTrail on a server. Only Caddy can be reached from outside, on ports 80 and 443.
+# Start with deploy/setup.sh, which writes the .env file next to this one.
+name: circulartrail-online
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: circulartrail
+      POSTGRES_USER: circulartrail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run setup.sh first}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U circulartrail]
+      interval: 5s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [qdrant:/qdrant/storage]
+
+  app:
+    build: ..
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    environment:
+      CT_POSTGRES_HOST: postgres
+      CT_POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      CT_QDRANT_URL: http://qdrant:6333
+      CT_GEMINI_API_KEY: ${GEMINI_API_KEY-}
+      CT_ALLOW_PAID_LLM_CALLS: "false"
+      CT_API_PASSWORD_HASH: ${PASSWORD_HASH-}
+      CT_API_HTTPS: "true"
+      CT_API_HOSTS: '["${SITE:?run setup.sh first}"]'
+      # Caddy is the only one who can reach this port, and it says who the visitor is.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - models:/app/models
+      - data:/app/data
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE: ${SITE}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  postgres:
+  qdrant:
+  models:
+  data:
+  caddy:

@@ -1,0 +1,5 @@
+doc_key,instrument_key,regulator,instrument_type,role,replaces
+md-kyc-2016-current,rbi-md-kyc-2016,RBI,master_direction,current,
+md-kyc-2016-asof-2018-07-12,rbi-md-kyc-2016,RBI,master_direction,snapshot,
+nbfc-kyc-2025,rbi-nbfc-kyc-2025,RBI,direction,current,rbi-md-kyc-2016
+nbfc-kyc-2025-amend-2025-12-29,rbi-nbfc-kyc-2025-amend-2025-12-29,RBI,amendment,current,

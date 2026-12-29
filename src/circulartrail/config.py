@@ -22,13 +22,35 @@ class Settings(BaseSettings):
     postgres_user: str = "circulartrail"
     postgres_password: SecretStr = SecretStr("circulartrail")
 
-    # Qdrant (vector store)
-    qdrant_url: str = "http://localhost:6333"
+    # Qdrant (vector store). Not "localhost": Windows tries IPv6 first, where Docker isn't
+    # listening, and the client opens a new connection (and waits again) for every request.
+    qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_collection_prefix: str = "ct_units"
+
+    # Local embedding model (ONNX, runs on CPU, downloaded once). See ADR-009.
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str = "models"  # git-ignored
+    # Reads question and clause together and orders the best 20 hits again. See ADR-020.
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+
+    # Says whether a clause contradicts a claim. See ADR-023.
+    entailment_model: str = "Xenova/nli-deberta-v3-xsmall"
 
     # LLM access and cost guards. Paid calls stay disabled until explicitly approved.
     gemini_api_key: SecretStr | None = None
     allow_paid_llm_calls: bool = False
     max_usd_per_run: float = Field(default=0.0, ge=0.0)
+    max_llm_calls_per_run: int = Field(default=200, ge=0)  # also on the free tier
+    llm_model: str = "gemini-3.5-flash-lite"
+    llm_cache_dir: str = "data/llm_cache"  # git-ignored
+
+    # Web API. Only these names may appear in the address bar, see api/app.py.
+    api_hosts: list[str] = ["localhost", "127.0.0.1"]
+    api_questions_per_minute: int = Field(default=10, ge=1)
+    # Login, see api/login.py. Without a hash there is no login, and the server then refuses to
+    # listen to anything but this computer.
+    api_password_hash: SecretStr | None = None
+    api_https: bool = False  # true behind HTTPS: the browser then never sends the cookie without it
 
     @property
     def database_url(self) -> str:

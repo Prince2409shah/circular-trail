@@ -1,0 +1,18 @@
+# Nothing goes into the image unless it is named here. So no .env, key or private question can.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!alembic.ini
+!src/
+!migrations/
+!corpus/
+!evaluation/
+!data/
+data/*
+!data/raw/
+!web/
+web/node_modules/
+web/.next/
+web/out/
+**/__pycache__/
