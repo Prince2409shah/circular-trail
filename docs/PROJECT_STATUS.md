@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-29.
 
 ## Current phase
 
@@ -34,6 +34,8 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Actually tested
 
+- E015, 29 December, on the laptop: the 2x2 ablation reproduced all 920 saved search scores. mypy and all 397 unit tests passed, and ruff is clean on the new files. The integration tests were not run again, because no search or storage code changed.
+
 - Login and server package, 27 December, in a cloud workspace: the image builds, `deploy/setup.sh` ran to the end without the search index, and through Caddy login, logout, the limit on guessing and live progress worked in a browser. Not tested: the search index and a real answer inside the container, an ARM server, a public certificate.
 - Phase 8, 27 December, on the laptop: ruff on the changed files, mypy, 381 unit and 48 integration tests passed. Search test on 110 and answer test on 150 checked questions (`evaluation/results/retrieval_test_v1`, `answer_test_v1/full`).
 - Phase 7: on the Windows laptop (2026-12-25), mypy, 375 unit and 48 integration tests passed.
@@ -49,6 +51,8 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 - CI has only run the Phase 0 skeleton (commit `ebb4194`). Later phases are not pushed.
 
 ## Not done / known gaps
+
+- **Reranker and links (E015, 29 December):** on general questions links give no gain, and after the reranker they make the order slightly worse (nDCG@10 -0.030 on test). **Unresolved:** the reranker's gain (+0.049 on test, not confirmed; about 340 questions would be needed) and the value of links on questions that need two clauses (20 draft questions). The app is unchanged.
 
 - Phase 5: the tuned reranker is better on the 20 link questions (+0.119), but those labels are drafts and the set is small (E013). No tuned model was exported.
 - **Phase 3 labels:** 124 of 124 dev answer labels and 150 of 150 test labels are checked. 39 test keys were reworded before the run; with the earlier keys the score would be 91 instead of 92 of 110. For many dev rows Prince had the assistant's opinion in view, so this is weaker than an independent check.

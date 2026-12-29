@@ -440,3 +440,58 @@ No answer had an outdated fact or cited a clause that was not in force. Citation
 - **Conclusion:** the date filter is confirmed. The gains from reranker and links are not. The setup stays as it is, because choosing by test scores would be tuning on the test set.
 - **Not finished:** the same test without dates stopped at 42 of 150 questions at the free daily limit. No numbers from it are used.
 - **Limits:** one run, one model, one day. The labels were not checked independently.
+
+## E015: Do the reranker and the links help? A 2x2 ablation (2026-12-29)
+
+- **Question:** E014 did not confirm a gain from the reranker (Phase 5) or the links (Phase 4). Do they help, alone or together?
+- **Setups:** base (hybrid + date + context), + reranker, + links, + both (the app). Nothing was tuned.
+- **Data:** 110 test questions (main result), 100 dev questions (they were used to choose the setup, so they can only support), 20 link questions (**draft labels**, written from the links; never mixed with the others).
+- **Commands:** `python experiments/ablation/reranker_links.py search`, then `... analyse`. Laptop, CPU, $0, no language model. Files: `evaluation/results/ablation_v1` (`report.md` has every table).
+- **Check:** all 920 nDCG@10 values are the same as in the saved runs of E001, E003, E008 and E014.
+- **Not a fresh test:** the averages of the four setups on the test set were known since E014. The plan and the rule below were written before this run, but after those averages were seen. The test set has now been read a second time, for analysis only.
+- **Rule set in advance:** a gain or loss counts as shown only if p < 0.05 on test after Holm's correction for six comparisons, and dev points the same way.
+- **Method:** questions that share a right clause are resampled together (106 groups of 110 questions), so the intervals differ a little from E014. p-values come from a sign-flip permutation test.
+
+| nDCG@10 | Test (110) | Dev (100) | Links (20, draft) |
+|---|---|---|---|
+| base | 0.750 | 0.696 | 0.505 |
+| + reranker | **0.799** | **0.770** | 0.485 |
+| + links | 0.732 | 0.700 | 0.611 |
+| + both (in the app) | 0.769 | 0.738 | **0.751** |
+
+| Comparison on test | Change | 95% interval | p, Holm | Better / same / worse | Shown? |
+|---|---|---|---|---|---|
+| Reranker, no links | +0.049 | -0.012 to +0.108 | 0.490 | 32 / 62 / 16 | no |
+| Reranker, with links | +0.037 | -0.025 to +0.098 | 0.684 | 32 / 60 / 18 | no |
+| Links, no reranker | -0.018 | -0.040 to +0.002 | 0.490 | 1 / 101 / 8 | no |
+| **Links, with reranker** | **-0.030** | **-0.050 to -0.012** | **0.002** | **0 / 98 / 12** | **yes, a small loss** (dev: -0.032) |
+| Both against base | +0.019 | -0.044 to +0.080 | 0.684 | 30 / 59 / 21 | no |
+| Interaction | -0.012 | -0.031 to +0.006 | 0.684 | 3 / 98 / 9 | no |
+
+**What the answer model sees.** The app gives Gemini 16 sources, so it matters more whether a right clause is among them than on which place:
+
+| A right clause among the 16 | Test | Dev |
+|---|---|---|
+| base | 103 of 110 | 90 of 100 |
+| + reranker | 103 | 91 |
+| + links | 103 | 89 |
+| + both | 103 | 91 |
+
+- **Why links cost places:** after reranking there is one main list. A linked clause that is already in it gets points from two lists and jumps up. In 8 of the 12 worse test questions the right clause fell from place 1 to place 2 or 3. With the reranker, links changed Recall@16 for no test or dev question.
+- **Answers (dev, saved replies, checked key):** 82 of 100 right with base (E002), with links (E007) and with both (E012). Base to links: no question changed. Links to both: 3 gained, 3 lost (p = 1.0). E012 also added the claim warnings. These replies used Gemini's extra search terms, which this ablation leaves out, so 94 of 100 there and 90 here are not the same measure.
+- **Test and dev together (exploratory, dev favours the chosen setup):** reranker without links +0.061 (+0.020 to +0.102); with links +0.037 (-0.005 to +0.079); links after the reranker -0.031 (-0.048 to -0.015).
+- **Link questions (draft):** with the reranker on, links raise Recall@16 from 0.571 to 0.892 (+0.137 to +0.441 for the gain). But these are 13 independent groups, the p-value after Holm is 0.181, and the questions were written to need links.
+
+**Conclusion**
+
+| Part | Verdict | State |
+|---|---|---|
+| Links, general questions | No gain. After the reranker, a small loss in the order and no change in Recall@16 | settled for these questions |
+| Links, questions that need two clauses | Looks like a large gain | **unresolved:** 20 draft questions |
+| Reranker, search order | Positive on test and dev, not confirmed on test | **unresolved:** too few questions |
+| Reranker, answers | No more right answers on dev | measured on dev only, not on test |
+
+- **How many questions would settle the reranker?** With 110 the test can reliably see (80% power) a change of about 0.086 or more. To see 0.049 it needs roughly 340 questions. "Not shown" does not mean "no effect".
+- **The app is not changed.** Choosing a setup by its test score would be tuning on the test set.
+- **Proposed, not built and not tested:** put linked clauses *behind* the reranked list, after its first places, and not fuse them into it. It should be chosen on new dev questions.
+- **Exploratory only:** the 14 changed-rule test questions go from 0.698 to 0.554 with the reranker, but the 20 on dev go from 0.806 to 0.881. The directions disagree, so this says nothing yet.

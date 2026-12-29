@@ -150,7 +150,8 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Decision:** the clauses that the 3 best hits point to are fused with the BM25 and dense lists by RRF. The number of results does not change. Links are copied into the Qdrant points, so search needs no database query.
 - **Alternatives:** add linked clauses on top of the results (more text for the model on every question); add children or whole clause families (worse on the dev questions); a reranker (Phase 5).
 - **Trade-offs:** no measurable change on general questions; it helps questions that need two linked clauses. Changing links means rebuilding the index.
-- **Interview answer:** "It costs nothing when it isn't needed and helps when it is. I report both numbers."
+- **Later (29 December, E015):** "costs nothing" is no longer right. After the reranker, links lower nDCG@10 on general questions by about 0.03 (test and dev). Recall@16 stays the same. Whether they help the questions they were built for is unresolved (20 draft questions). The decision stays until there are new dev questions.
+- **Interview answer:** "On general questions it gives no gain and costs a little in the order. It was built for questions that need a second clause, and there I only have a small draft set. I report both."
 
 ## ADR-017: PostgreSQL stays the graph store
 
@@ -187,6 +188,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Alternatives:** `bge-reranker-base` (about 1 GB, slower on a CPU; not measured); a reranking API (cost, and questions leave the machine); reranking after the links (pushed linked clauses down, C5.3); no reranker.
 - **Trade-offs:** about 0.8 s more per question on the laptop, a gain that is not clear on either question set alone, and one more model of about 80 MB to download once.
 - **Upgrade path:** a fine-tuned version behind the same `Reranker` protocol.
+- **Later (29 December, E015):** the reranker's gain is positive on test and dev, but not confirmed on test (+0.049, -0.012 to +0.108). It does not change how often a right clause is among the 16 sources on test. The decision stays; the question is open.
 - **Interview answer:** "A fast model finds, a careful model sorts. And a clause that came in through a link is not judged by its looks."
 
 ## ADR-021: Hold out whole topics, with five folds
