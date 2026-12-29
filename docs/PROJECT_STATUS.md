@@ -4,7 +4,7 @@ Last updated: 2026-12-29.
 
 ## Current phase
 
-Phase 8 (final evaluation, demo, hosting) is in progress on branch `phase8-final`. Prince checked all 150 test labels on 27 December, and the final run was made the same day. **Answers:** 92 of 110 right (83.6%, 95% Wilson interval 75.6% to 89.4%), and 39 of 40 unanswerable questions refused (97.5%, 87.1% to 99.6%). No answer had an outdated fact or cited a clause that was not in force. **Search:** nDCG@10 0.769 with the app's setup; the date filter adds 0.225. The comparison without dates stopped at Gemini's daily limit after 42 of 150 questions, so it has no result yet. Nothing was changed after the results were seen. Prince wants the site online behind a login, for Prince only. The login (ADR-029) and the server package are built and tested on branch `phase8-online`. On 29 December the plan changed from an Oracle server to Google Cloud Run and Neon (ADR-030, `docs/DEPLOYMENT.md`). The code for it is tested on the laptop. Nothing is online yet.
+Phase 8 (final evaluation, demo, hosting) is in progress on branch `phase8-final`. Prince checked all 150 test labels on 27 December, and the final run was made the same day. **Answers:** 92 of 110 right (83.6%, 95% Wilson interval 75.6% to 89.4%), and 39 of 40 unanswerable questions refused (97.5%, 87.1% to 99.6%). No answer had an outdated fact or cited a clause that was not in force. **Search:** nDCG@10 0.769 with the app's setup; the date filter adds 0.225. The comparison without dates stopped at Gemini's daily limit after 42 of 150 questions, so it has no result yet. Nothing was changed after the results were seen. Prince wants the site online behind a login, for Prince only. The login (ADR-029) and the server package are built and tested on branch `phase8-online`. On 29 December the plan changed from an Oracle server to Google Cloud Run and Neon (ADR-030, `docs/DEPLOYMENT.md`). It is online since that evening, behind the login.
 
 Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The page answers questions with live progress, compares a clause on two dates and shows quality and speed. One real question was answered by Gemini through the API (26 December, correct, 168 seconds because Gemini was slow), and P50 and P95 of all steps are measured (E012). On 27 December Prince asked a question on the page and got a real Gemini answer (right, with the right clause). **This closes its gate.** The test showed that the page hid when a clause's history may be incomplete. The page now warns; the missing link behind it is still open (see known gaps). The new page files load without missing parts.
 
@@ -34,7 +34,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Actually tested
 
-- Hosting package for Cloud Run, 29 December, on the laptop: ruff, mypy, 402 unit and 48 integration tests passed. The image ran with 1 CPU and 2 GB: 16 seconds to the first page, 1.3 GB at most. 360 searches gave the same clauses in the same order with the index in a folder as with the Qdrant server. Not tested: Google, Neon, and a real answer from the container.
+- Hosting package for Cloud Run, 29 December, on the laptop: ruff, mypy, 402 unit and 48 integration tests passed. The image ran with 1 CPU and 2 GB: 16 seconds to the first page, 1.3 GB at most. 360 searches gave the same clauses in the same order with the index in a folder as with the Qdrant server. On the real site the login wall and the limit on guessing were checked. Not checked yet: the two questions of step 5 in `docs/DEPLOYMENT.md`.
 
 - E015, 29 December, on the laptop: the 2x2 ablation reproduced all 920 saved search scores. mypy and all 397 unit tests passed, and ruff is clean on the new files. The integration tests were not run again, because no search or storage code changed.
 
@@ -86,4 +86,5 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 1. Decide what to do about the missing link between 5(1)(iv)(a) of 2025 and 3(a)(iv)(a)(1) of 2016 (known gaps). The page already warns.
 2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1). Then run `verify.cli report` again (saved replies are reused).
 3. After 13:30 on 28 December: finish the comparison without dates with `answering.cli eval --set test --setup no-date` (saved replies are reused). Then commit its results.
-4. Prince creates the Google Cloud and Neon accounts. Then follow `docs/DEPLOYMENT.md`, and check a real answer and the limit on guessing on the real site.
+4. Ask the two questions of step 5 in `docs/DEPLOYMENT.md` on the real site.
+5. Before 30 March 2027: decide whether to upgrade the Google account. Otherwise the site stops.

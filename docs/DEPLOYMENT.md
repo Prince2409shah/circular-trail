@@ -2,7 +2,7 @@
 
 Time: about 45 minutes, most of it waiting. Cost: expected to be between nothing and a few rupees a month for light use. Google does not guarantee zero: use above the free allowance is charged.
 
-**What was tested (29 December 2026, on the laptop):** see "Tested and not tested" at the end. The script has **not run on Google yet**.
+**What was tested (29 December 2026, on the laptop):** see "Tested and not tested" at the end. The site is online since that evening.
 
 ```
 browser --https--> Cloud Run: one container (login, page, API, models, search index)
@@ -18,7 +18,7 @@ Cloud Run starts the container when somebody visits and stops it when nobody doe
 
 ## 2. Google Cloud (you)
 1. Sign up at https://console.cloud.google.com and add a payment method under **Billing**.
-2. Create a **new project** for this. Do not use the project of your Gemini key: with billing, that key could leave the free tier.
+2. Use a project that has billing and nothing else in it. Prince used "My First Project", which Google made with the trial. Do not use the project of your Gemini key: with billing, that key could leave the free tier.
 3. **Billing > Budgets & alerts > Create budget**: 100 rupees, alerts at 50% and 100%. This sends an email. It does **not** stop the spending.
 
 ## 3. Pack the app (laptop)
@@ -33,7 +33,7 @@ uv run python deploy/pack.py
 This makes `data\server.tgz`. It holds no key, no `.env` and nothing from `docs/`.
 
 ## 4. Start it (Google Cloud Shell)
-1. In the Google Cloud console, choose the new project and press **Activate Cloud Shell** (the `>_` sign at the top right).
+1. In the Google Cloud console, choose that project and press **Activate Cloud Shell** (the `>_` sign at the top right).
 2. In the Cloud Shell menu (three dots), choose **Upload** and pick `data\server.tgz`.
 3. Run:
 
@@ -70,6 +70,14 @@ What keeps the cost low: at most one container, none while nobody visits, and ol
 - 360 searches gave the same clauses in the same order as the Qdrant server.
 - The script ran to its end with a stand-in for `gcloud` that only writes down the commands.
 
-**Not tested:** Google Cloud Run, Neon, a real Gemini answer from the container, and where Google puts the visitor's address (step 5, number 3).
+**Checked on the real site, 29 December 2026:**
+- The script ran to its end, and the job loaded the RBI pages into Neon.
+- Without a login, the page, the API and the list of endpoints are closed. `http` leads to `https`.
+- The limit on guessing works: five tries with a new made-up address each time, and the sixth was refused. A visitor from another address was not blocked.
+- Prince logged in and says that it works.
+
+**Not checked yet:** the two questions of step 5 with their expected answers, the time of a cold start on Google, and the real cost after a month.
+
+**Known limit:** one person can have very many IPv6 addresses, and each has its own five tries. So the password must be long.
 
 The earlier plan, a server of our own, is in `docs/DEPLOYMENT_OWN_SERVER.md`.
