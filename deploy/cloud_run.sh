@@ -74,8 +74,10 @@ fi
 
 echo "== Building the image and starting the app (10 minutes or more the first time)"
 # One copy at most, and none while nobody visits: that keeps the cost near zero.
+# --no-invoker-iam-check: anybody may reach the app, and the app's own login decides. New Google
+# accounts often forbid the older way, --allow-unauthenticated.
 gcloud run deploy "$NAME" --source . --region "$REGION" --service-account "$app" \
-  --allow-unauthenticated --port 8000 --cpu 1 --memory 2Gi --cpu-boost \
+  --no-invoker-iam-check --port 8000 --cpu 1 --memory 2Gi --cpu-boost \
   --min-instances 0 --max-instances 1 --concurrency 20 --timeout 300 --quiet \
   --set-env-vars "^@^CT_ALLOW_PAID_LLM_CALLS=false@CT_API_HTTPS=true@CT_API_BEHIND_PROXY=true@CT_API_HOSTS=[\"$site\"]" \
   --set-secrets "CT_POSTGRES_URL=ct-postgres-url:latest,CT_GEMINI_API_KEY=ct-gemini-key:latest,CT_API_PASSWORD_HASH=ct-password-hash:latest"

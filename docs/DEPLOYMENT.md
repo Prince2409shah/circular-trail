@@ -56,6 +56,7 @@ The script shows the project and waits for `yes`. Then it asks for the Neon conn
 | Login | Ends when the container stops, because sessions are kept in memory. Log in again |
 | Speed figures on the quality page | Start from zero when the container stops |
 | New version | Do steps 3 and 4 again. The saved secrets are used again |
+| End of the free trial | 90 days after the sign-up (Prince: 30 March 2027) Google stops everything unless the account is upgraded, and deletes it after about 30 more days. After an upgrade the monthly free allowance stays, and use above it is charged |
 | New password | `gcloud secrets delete ct-password-hash`, then run the script again |
 | Delete everything | Delete the Google Cloud project and the Neon project |
 
