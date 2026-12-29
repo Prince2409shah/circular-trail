@@ -8,7 +8,6 @@ from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 
-from qdrant_client import QdrantClient
 from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -19,6 +18,7 @@ from circulartrail.config import Settings
 from circulartrail.graph.compare import Comparison, compare
 from circulartrail.graph.trail import ClauseTrail, TrailReader
 from circulartrail.retrieval.cli import collection_name
+from circulartrail.retrieval.client import make_client
 from circulartrail.retrieval.search import Hit
 from circulartrail.storage.db import make_engine, make_session_factory
 
@@ -30,8 +30,8 @@ class Service:
         self._engine: Engine = make_engine(settings)
         sessions: sessionmaker[Session] = make_session_factory(self._engine)
         self._reader = TrailReader(sessions)
-        self._qdrant = QdrantClient(url=settings.qdrant_url, timeout=60)
-        self._retriever = make_retriever(settings)
+        self._qdrant = make_client(settings)
+        self._retriever = make_retriever(settings, self._qdrant)
         self._pipeline: Pipeline | None = None
         self._made_on: date | None = None
         # The models use every processor core, so two answers at once would only slow each other.

@@ -33,6 +33,7 @@ from circulartrail.api.schemas import (
     TrailOut,
 )
 from circulartrail.api.traces import Usage
+from circulartrail.api.visitor import VisitorAddress
 from circulartrail.graph.compare import Comparison
 from circulartrail.graph.trail import ClauseTrail
 from circulartrail.llm.client import LLMError
@@ -63,6 +64,7 @@ def create_app(
     web: Path | None = None,
     sessions: Sessions | None = None,
     https: bool = False,
+    behind_proxy: bool = False,
 ) -> FastAPI:
     app = FastAPI(title="CircularTrail", description="Not legal advice.")
     # The middleware added last runs first: the name of the server, then the login, then the rest.
@@ -72,6 +74,8 @@ def create_app(
     # Only the names we expect: otherwise a web site could point its own name at this server
     # and read the answers through the visitor's browser.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+    if behind_proxy:
+        app.add_middleware(VisitorAddress)
 
     def limited(request: Request) -> None:
         wait = limiter.wait(request.client.host if request.client else "unknown")

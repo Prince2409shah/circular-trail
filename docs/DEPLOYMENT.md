@@ -1,64 +1,74 @@
-# Put CircularTrail on a free server
+# Put CircularTrail online with Google Cloud Run and Neon
 
-Time: about one hour. Cost: $0, as long as you do not upgrade the Oracle account and keep to the sizes below.
+Time: about 45 minutes, most of it waiting. Cost: expected to be between nothing and a few rupees a month for light use. Google does not guarantee zero: use above the free allowance is charged.
 
-**What was tested (27 December 2026, in a cloud workspace):** building the image, `setup.sh`, loading the RBI pages, HTTPS, login, logout, the limit on guessing and the live steps through Caddy. **Not tested yet:** an Oracle server, an ARM processor, a public certificate, and a real answer on the server.
+**What was tested (29 December 2026, on the laptop):** see "Tested and not tested" at the end. The script has **not run on Google yet**.
 
 ```
-browser --https--> Caddy --> app (login, page, API) --> PostgreSQL, Qdrant
-                                  \--> Gemini (free key)
+browser --https--> Cloud Run: one container (login, page, API, models, search index)
+                       |--> Neon: PostgreSQL
+                       \--> Gemini (free key)
 ```
-Only Caddy can be reached from outside. The databases have no open port.
+Cloud Run starts the container when somebody visits and stops it when nobody does. The container keeps nothing, so the clauses live in Neon. The search index never changes between two versions, so it is inside the image.
 
-## 1. Create the Oracle account (you)
-1. Open https://www.oracle.com/cloud/free/ and press **Start for free**. Oracle asks for a phone number and a credit card to check who you are. It says that the card is not charged unless you upgrade the account.
-2. Choose the **home region** carefully, for example India West (Mumbai) or India South (Hyderabad). Free servers exist only there.
+## 1. Neon (you)
+1. Sign up at https://neon.com. The free plan is enough.
+2. Create a project `circulartrail` on AWS in **Singapore**. The region cannot be changed later.
+3. Press **Connect**, switch **Connection pooling** off, and leave the page open. You need the connection string in step 4. It holds a password: never paste it into a chat.
 
-## 2. Create the server
-**Compute > Instances > Create instance**
-- Image: **Canonical Ubuntu 24.04**.
-- Shape: **Ampere, VM.Standard.A1.Flex** with **2 OCPU and 6 GB** memory. The free limit is 2 OCPU and 12 GB. Oracle may take back a server that uses less than 20% of its processor, network **and** memory for a week. With 6 GB our programs should use more than 20% of the memory.
-- Network: a new virtual cloud network with a public IPv4 address.
-- SSH keys: **Generate a key pair** and save the private key, for example as `C:\Users\<you>\.ssh\oracle.key`. Never share it.
+## 2. Google Cloud (you)
+1. Sign up at https://console.cloud.google.com and add a payment method under **Billing**.
+2. Create a **new project** for this. Do not use the project of your Gemini key: with billing, that key could leave the free tier.
+3. **Billing > Budgets & alerts > Create budget**: 100 rupees, alerts at 50% and 100%. This sends an email. It does **not** stop the spending.
 
-If Oracle says "Out of capacity", try again later. Do not upgrade the account only for this.
-
-## 3. Open the two web ports
-**Networking > your network > Security Lists > Default Security List > Add Ingress Rules**: source `0.0.0.0/0`, protocol TCP, destination ports `80,443`. Port 22 (SSH) is open already. Open nothing else.
-
-## 4. Copy the app and start it
-In PowerShell on the laptop, with your server's IP address:
+## 3. Pack the app (laptop)
+Docker must be running.
 
 ```powershell
 cd C:\dev\circular-trail
+docker compose up -d --wait
+uv run python -m circulartrail.retrieval.cli export
 uv run python deploy/pack.py
-scp -i $HOME\.ssh\oracle.key data/server.tgz ubuntu@YOUR_IP:
-ssh -i $HOME\.ssh\oracle.key ubuntu@YOUR_IP
 ```
+This makes `data\server.tgz`. It holds no key, no `.env` and nothing from `docs/`.
 
-Then on the server:
+## 4. Start it (Google Cloud Shell)
+1. In the Google Cloud console, choose the new project and press **Activate Cloud Shell** (the `>_` sign at the top right).
+2. In the Cloud Shell menu (three dots), choose **Upload** and pick `data\server.tgz`.
+3. Run:
 
 ```bash
 tar xzf server.tgz
-bash circulartrail/deploy/setup.sh
+bash circulartrail/deploy/cloud_run.sh
 ```
-
-The script asks for the IP address, the web address (press Enter for a free one such as `1-2-3-4.sslip.io`), the Gemini key and a password for the page. Type them only there, never into a chat. At the end it prints the address of your site.
+The script shows the project and waits for `yes`. Then it asks for the Neon connection string, the Gemini key and a new password for the page. Nothing you type is shown. The values go to Google Secret Manager.
 
 ## 5. Check it
-1. Open the address in a private browser window. You must see only the login.
+1. Open the printed address in a private window. Only the login may be visible.
 2. Log in and ask: "What share makes someone the beneficial owner of a company?", once with the date 1 June 2020 (25 percent) and once without (10 percent).
-3. Log out. The page must be closed again.
+3. Type a wrong password six times in another private window. The sixth try must say "Too many attempts".
+4. Log out. The page must be closed again.
 
-## Later
-| To do | On the server, in `circulartrail/deploy` |
+## Good to know
+| Topic | What happens |
 |---|---|
-| See if all is well | `sudo docker compose ps` |
-| See what went wrong | `sudo docker compose logs app --tail 50` |
-| New version | Pack, copy and unpack again, then `bash setup.sh` |
-| New password | Empty the line `PASSWORD_HASH=` in `.env`, then `bash setup.sh` |
-| Stop it | `sudo docker compose stop` |
+| First visit after a break | Slow, because the container starts and loads the models |
+| Login | Ends when the container stops, because sessions are kept in memory. Log in again |
+| Speed figures on the quality page | Start from zero when the container stops |
+| New version | Do steps 3 and 4 again. The saved secrets are used again |
+| New password | `gcloud secrets delete ct-password-hash`, then run the script again |
+| Delete everything | Delete the Google Cloud project and the Neon project |
 
-- The server and the laptop share the free daily limit if they use the same key.
-- Questions are written to a log on the server. Never type customer data.
-- Do not add `-v` to `docker compose down`: it deletes the database, the index and the certificate.
+What keeps the cost low: at most one container, none while nobody visits, and old images are deleted. Never type customer data into the page.
+
+## Tested and not tested
+**Tested on the laptop, 29 December 2026**, with the finished image, 1 CPU, 2 GB of memory and an empty PostgreSQL 16 in place of Neon:
+- The RBI pages loaded in 21 seconds: 1,230 clause versions and 764 links, as in the laptop's own database.
+- The first page came after 16 seconds. The highest memory use was 1.3 GB. The image is 1.6 GB, about 0.48 GB packed.
+- Login, search on two dates, the history of a clause, the local claim check, and the limit on guessing with made-up addresses.
+- 360 searches gave the same clauses in the same order as the Qdrant server.
+- The script ran to its end with a stand-in for `gcloud` that only writes down the commands.
+
+**Not tested:** Google Cloud Run, Neon, a real Gemini answer from the container, and where Google puts the visitor's address (step 5, number 3).
+
+The earlier plan, a server of our own, is in `docs/DEPLOYMENT_OWN_SERVER.md`.

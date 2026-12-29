@@ -21,6 +21,7 @@ from circulartrail.graph import compare, trail
 from circulartrail.llm.cli import make_llm
 from circulartrail.llm.client import LLMError
 from circulartrail.retrieval.cli import collection_name
+from circulartrail.retrieval.client import make_client
 from circulartrail.retrieval.embed import FastEmbedder
 from circulartrail.retrieval.rerank import FastReranker
 from circulartrail.retrieval.search import Retriever
@@ -43,9 +44,9 @@ LOG = Path("data/query_log.jsonl")  # git-ignored: questions can be private
 EVAL_PAUSE = 6.5  # seconds between calls, to stay under a free tier's calls per minute
 
 
-def make_retriever(settings: Settings) -> Retriever:
+def make_retriever(settings: Settings, client: QdrantClient | None = None) -> Retriever:
     return Retriever(
-        QdrantClient(url=settings.qdrant_url, timeout=60),
+        client or make_client(settings),
         collection_name(settings, True),
         FastEmbedder(settings.embedding_model, settings.embedding_cache_dir),
         FastReranker(settings.rerank_model, settings.embedding_cache_dir),

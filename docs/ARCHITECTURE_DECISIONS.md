@@ -255,7 +255,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 
 ## ADR-028: Where to run the app
 
-- **Status:** option C chosen by Prince (27 December 2026), with a login so that only Prince can use it. The package is built and tested in a cloud workspace; ⏳ no server exists yet.
+- **Status:** replaced by ADR-030 on 29 December 2026. Before that, option C was chosen by Prince (27 December 2026), with a login so that only Prince can use it.
 
 **Needs:** PostgreSQL, Qdrant, about 250 MB of local models on the CPU, a secret Gemini key and server-sent events for live progress. There is no login in the app. Anyone who can open it can use up the free daily limit of Gemini.
 
@@ -281,3 +281,14 @@ Checked on 27 December 2026 in the official pages: [Cloudflare quick tunnels](ht
 - **Alternatives:** HTTP basic auth in Caddy (three lines, but no logout and no limit on guessing); accounts in the database (for more users); login with Google (one more service); a signed token such as JWT (cannot be ended on the server without a list, which is the list we have now).
 - **Trade-offs:** a restart logs you out. The list of attempts is per visitor, so many computers could guess together. A long password makes that hopeless: at least 12 characters are required.
 - **Interview answer:** "Deny by default. The wall stands in front of the whole app, so a new endpoint is protected without anybody remembering it."
+
+## ADR-030: Cloud Run and Neon, with the search index inside the image
+
+- **Status:** chosen by Prince (29 December 2026). Replaces option C of ADR-028. The code is written and tested on the laptop; ⏳ it has not run on Google yet.
+- **Decision:** one container on Google Cloud Run (Singapore, 1 CPU, 2 GB, at most one copy, none while idle). PostgreSQL is on Neon's free plan. The models and the search index are built into the image. The index is a folder that `qdrant-client` reads into memory, so there is no Qdrant server.
+- **Why:** there is one user and few visits, so a server that runs all day is wasted. The index has 1,517 points and changes only with a new version of the corpus. The three local models needed about 800 MB at their peak on the laptop, more than the 512 MB of the free hosts we found.
+- **Check:** 360 searches (120 questions, by words, by meaning, and combined with links) gave the same clauses in the same order as the Qdrant server. The folder is slower, 0.30 against 0.08 seconds per search on the laptop, because it compares every point. That is small next to the language model.
+- **Alternatives:** Hugging Face Docker Space (now needs a paid plan, $9 a month); Render free (512 MB, so without reranker and claim warnings); an Oracle server (free, but we would have to look after it, and Prince did not want it); vectors in Neon with pgvector (one database less to think about, but BM25 would have to be rebuilt and measured again); Qdrant Cloud (one more account and one more network call).
+- **Trade-offs:** the first visit after a break is slow. A stopped container forgets logins, saved model replies and the speed log. The account needs a payment method, and use above the free allowance is charged. A new index needs a new image.
+- **Security:** Google's proxy adds the visitor's address at the end of `X-Forwarded-For`; what stands before it can be made up. The limit on guessing therefore reads only the last address (`api/visitor.py`). ⚠ We did not find this order in Google's documents, so step 5 of `docs/DEPLOYMENT.md` tests it. The app runs under its own account, which may read three secrets and nothing else.
+- **Interview answer:** "My traffic is one person now and then, so I scale to zero. The index is small and read-only, so I ship it inside the image instead of running a vector database."

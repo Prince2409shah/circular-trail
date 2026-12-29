@@ -3,6 +3,7 @@
 uv run python -m circulartrail.retrieval.cli index
 uv run python -m circulartrail.retrieval.cli search "How long are records kept?" --as-of 2024-06-01
 uv run python -m circulartrail.retrieval.cli eval
+uv run python -m circulartrail.retrieval.cli export     # the index as a folder, for hosting
 """
 
 import argparse
@@ -23,8 +24,9 @@ from circulartrail.evaluation.retrieval import (
 )
 from circulartrail.ingestion.corpus import CorpusEntry, read_corpus
 from circulartrail.retrieval.bm25 import K1, B
+from circulartrail.retrieval.client import make_client
 from circulartrail.retrieval.embed import FastEmbedder
-from circulartrail.retrieval.index import build_index
+from circulartrail.retrieval.index import build_index, copy_index
 from circulartrail.retrieval.rerank import FastReranker
 from circulartrail.retrieval.search import CANDIDATES, LINK_SEEDS, RERANK_DEPTH, RRF_K, Retriever
 from circulartrail.retrieval.units import SearchUnit, build_units
@@ -33,6 +35,7 @@ from circulartrail.storage.queries import clause_history, issue_dates, reference
 
 DATASETS = Path("evaluation/datasets")
 RESULTS = Path("evaluation/results")
+EXPORT = Path("data/index")  # git-ignored
 # links_dev: only questions whose answer needs a clause that another clause points to. It was
 # written to test link following, so it shows what links can do, not how often they matter.
 QUESTION_SETS = ("retrieval_dev_v1", "links_dev_v1")
@@ -142,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=Path.cwd(), help="repository root")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("index", help="rebuild the search index from PostgreSQL")
+    x = sub.add_parser("export", help="copy the app's index from the server into a folder")
+    x.add_argument("--to", type=Path, default=EXPORT, help="the folder, relative to the root")
     e = sub.add_parser("eval", help="rebuild the index, then measure every setup")
     e.add_argument("--set", choices=["dev", "test"], default="dev", help="test: once, at the end")
     s = sub.add_parser("search", help="search clauses in force on a date")
@@ -154,9 +159,18 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     settings = get_settings()
-    client = QdrantClient(url=settings.qdrant_url, timeout=60)
+    client = make_client(settings)
     if args.command == "search":
         _search(settings, client, args)
+        return 0
+    if args.command == "export":
+        folder = args.root / args.to
+        target = QdrantClient(path=str(folder))
+        try:
+            count = copy_index(client, target, collection_name(settings, True))
+        finally:
+            target.close()
+        print(f"{count} points copied to {folder}")
         return 0
     _index(settings, args.root, client)
     if args.command == "eval":

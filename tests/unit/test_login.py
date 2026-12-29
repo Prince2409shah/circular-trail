@@ -130,3 +130,32 @@ def test_the_command_prints_a_line_that_works(
     login.main()
     line = capsys.readouterr().out.strip().splitlines()[-1]
     assert Sessions(line.removeprefix("CT_API_PASSWORD_HASH=")).log_in(PASSWORD)
+
+
+def _guess(c: TestClient, forwarded: str) -> int:
+    headers = {"x-forwarded-for": forwarded}
+    return c.post("/login", data={"password": "wrong"}, headers=headers).status_code
+
+
+def test_behind_a_proxy_only_the_address_it_added_counts(tmp_path: Path) -> None:
+    app = create_app(
+        FakeBackend(),
+        RateLimiter(100, 60.0),
+        ["localhost"],
+        tmp_path,
+        Sessions(HASH),
+        behind_proxy=True,
+    )
+    c = TestClient(app, base_url="http://localhost", follow_redirects=False)
+    # A new made-up address in front of the real one each time does not give new attempts.
+    for i in range(LOGIN_ATTEMPTS):
+        assert _guess(c, f"10.0.0.{i}, 203.0.113.7") == 401
+    assert _guess(c, "10.0.0.99, 203.0.113.7") == 429
+    assert _guess(c, "203.0.113.8") == 401  # somebody else is not locked out
+
+
+def test_without_a_proxy_the_header_is_not_believed(tmp_path: Path) -> None:
+    c, _ = client(tmp_path)
+    for i in range(LOGIN_ATTEMPTS):
+        assert _guess(c, f"203.0.113.{i}") == 401
+    assert _guess(c, "203.0.113.99") == 429

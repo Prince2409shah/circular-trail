@@ -24,7 +24,7 @@ services:
     volumes: [qdrant:/qdrant/storage]
 
   app:
-    build: ..
+    build: {context: .., target: server}
     restart: unless-stopped
     depends_on:
       postgres: {condition: service_healthy}

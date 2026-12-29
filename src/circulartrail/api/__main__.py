@@ -41,6 +41,7 @@ def main() -> None:
         web,
         Sessions(password.get_secret_value()) if password else None,
         settings.api_https,
+        settings.api_behind_proxy,
     )
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
 

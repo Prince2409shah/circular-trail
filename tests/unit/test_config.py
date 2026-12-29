@@ -44,3 +44,18 @@ def test_negative_budget_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CT_MAX_USD_PER_RUN", "-1")
     with pytest.raises(ValidationError):
         make_settings()
+
+
+def test_a_complete_address_replaces_the_parts(monkeypatch: pytest.MonkeyPatch) -> None:
+    given = "postgresql://me:s3cret@db.example.test/neondb?sslmode=require"
+    monkeypatch.setenv("CT_POSTGRES_URL", given)
+    settings = make_settings()
+    assert settings.database_url == given.replace("postgresql://", "postgresql+psycopg://")
+    assert "s3cret" not in repr(settings)
+
+
+def test_an_address_of_another_database_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CT_POSTGRES_URL", "mysql://me:s3cret@db.example.test/x")
+    with pytest.raises(ValueError, match="must start with") as e:
+        _ = make_settings().database_url
+    assert "s3cret" not in str(e.value)

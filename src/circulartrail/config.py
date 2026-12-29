@@ -22,9 +22,13 @@ class Settings(BaseSettings):
     postgres_user: str = "circulartrail"
     postgres_password: SecretStr = SecretStr("circulartrail")
 
+    # A complete address from a hosting service such as Neon. It replaces the five values above.
+    postgres_url: SecretStr | None = None
+
     # Qdrant (vector store). Not "localhost": Windows tries IPv6 first, where Docker isn't
     # listening, and the client opens a new connection (and waits again) for every request.
     qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_path: str | None = None  # a folder instead of a server, see retrieval/client.py
     qdrant_collection_prefix: str = "ct_units"
 
     # Local embedding model (ONNX, runs on CPU, downloaded once). See ADR-009.
@@ -51,10 +55,16 @@ class Settings(BaseSettings):
     # listen to anything but this computer.
     api_password_hash: SecretStr | None = None
     api_https: bool = False  # true behind HTTPS: the browser then never sends the cookie without it
+    api_behind_proxy: bool = False  # true on Cloud Run only, see api/visitor.py
 
     @property
     def database_url(self) -> str:
         """SQLAlchemy URL using the psycopg 3 driver."""
+        if self.postgres_url and (given := self.postgres_url.get_secret_value().strip()):
+            scheme, found, rest = given.partition("://")
+            if not found or scheme not in ("postgresql", "postgres", "postgresql+psycopg"):
+                raise ValueError("CT_POSTGRES_URL must start with postgresql://")
+            return f"postgresql+psycopg://{rest}"
         password = self.postgres_password.get_secret_value()
         return (
             f"postgresql+psycopg://{self.postgres_user}:{password}"

@@ -32,7 +32,7 @@ class SlowPipeline:
 
 @pytest.fixture
 def port(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[int]:
-    monkeypatch.setattr("circulartrail.api.service.make_retriever", lambda settings: None)
+    monkeypatch.setattr("circulartrail.api.service.make_retriever", lambda *args: None)
     monkeypatch.setattr(
         "circulartrail.api.service.make_pipeline", lambda *args, **kwargs: SlowPipeline()
     )

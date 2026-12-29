@@ -49,3 +49,17 @@ Real problems only: symptom, root cause, fix, lesson.
 - **Fixed, the warning:** `ClauseTrail.predecessor_unknown` is true when the document replaced an older one and no older clause was matched. The API sends it. The page then says "This history may be incomplete" instead of "No change is recorded".
 - **Still open, the link:** 5(1)(iv)(a) of 2025 is not linked to 3(a)(iv)(a)(1) of 2016, so the page cannot show the change from 25% to 10%.
 - **Lesson:** when the data has a known gap, every output must say so, not only the command line.
+
+## 2026-12-29: The image could not download the models (fixed)
+
+- **Symptom:** the image build stopped with "Could not load model BAAI/bge-small-en-v1.5 from any source".
+- **Cause:** `useradd` made the user `app` without a home folder. The download library of Hugging Face writes to `~/.cache` and got "Permission denied". The message about the model hides this; the real error is some lines higher.
+- **Also affected:** the server package of 27 December, which downloads the models with the same user. Its search index was never built in a container, so nobody saw it.
+- **Fix:** `useradd --create-home` in the `Dockerfile`. The image was built again and ran.
+- **Lesson:** read upwards from the last error to the first one. And "not tested" in the status file was a real warning.
+
+## 2026-12-29: Docker did not start on the laptop (worked around)
+
+- **Symptom:** Docker Desktop crashed at the start ("dockerInference: The file cannot be accessed by the system"), when it was started from the assistant's app. Started from Windows it ran, but the engine then hung with about 1 GB of memory left.
+- **Way around it:** ending the hung processes, `wsl --terminate docker-desktop`, and starting Docker Desktop from Windows. The cause of the crash was not looked into further.
+- **Lesson:** on this laptop, close other programs before starting the containers. The export of the search index copies the vectors and does not compute them again, which also saves memory.

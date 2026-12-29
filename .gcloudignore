@@ -1,0 +1,17 @@
+# What "gcloud run deploy --source" must not upload. Without this file it would follow .gitignore
+# and leave out data/, where the RBI pages and the search index are.
+.git
+.env
+.venv/
+docs/
+models/
+data/*
+!data/raw/
+!data/index/
+web/node_modules/
+web/.next/
+web/out/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
