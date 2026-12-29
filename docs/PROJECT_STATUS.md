@@ -10,9 +10,9 @@ Phase 7 (API and web page) is complete in code, on branch `phase7-api-web`. The 
 
 Phase 6 (checking claims) was started before Phase 5 was finished, because Phase 5 waits for the free daily limit. Branch `phase6-verification`. A local model warns about claims that their clause seems to contradict (E009, draft labels). The Gemini judge is measured and not switched on (E011, ADR-024). With the warnings on, 82 of 100 dev answers are right with the checked answer key (E012), the same as without them, and the only warning was a false alarm. Better refusals are built (section 6.5 of the Phase 6 guide, E010), and 0 of 236 labels are checked, so the gate is open.
 
-Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. Fifteen models were trained on Colab on 27 December and compared with the ready-made ones on held-out topics (E013). On the 100 checked questions they are not better, so the app keeps the ready-made models (ADR-027). **The comparison that the gate asks for is done.** Still open: the 20 link questions have draft labels.
+Phase 5 (reranking and fine-tuning) is in progress. The reranker and the topic split are done and tested. Fifteen models were trained on Colab on 27 December and compared with the ready-made ones on held-out topics (E013). On the 100 checked questions they are not better, so the app keeps the ready-made models (ADR-027). **The comparison that the gate asks for is done.** Prince checked the 20 link questions on 29 December, no label changed.
 
-Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. All its scores rest on unchecked draft labels, except the Neo4j comparison.
+Phase 4 (links and classifiers) is complete in code, on branch `phase4-graph`. Its gate (search with and without links, the graph store decision, the classifier against a language model) is measured in E003 to E005. The search labels are checked since 29 December. The 189 question-type labels are still drafts.
 
 Phase 3 (cited answers) is complete in code and measured (E002). Prince checked the dev answer labels on 27 December: 124 of 124 (11 keys changed, 1 question removed). With the checked key, 82 of 100 answers are right with the date filter and 70 without it, and 24 of 24 unanswerable questions are refused. **The gate is closed for the dev set.** The 150 test labels were checked later the same day (Phase 8).
 
@@ -52,9 +52,9 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 
 ## Not done / known gaps
 
-- **Reranker and links (E015, 29 December):** on general questions links give no gain, and after the reranker they make the order slightly worse (nDCG@10 -0.030 on test). **Unresolved:** the reranker's gain (+0.049 on test, not confirmed; about 340 questions would be needed) and the value of links on questions that need two clauses (20 draft questions). The app is unchanged.
+- **Reranker and links (E015, 29 December):** on general questions links give no gain, and after the reranker they make the order slightly worse (nDCG@10 -0.030 on test). **Unresolved:** the reranker's gain (+0.049 on test, not confirmed; about 340 questions would be needed) and how often real questions need links. On the 20 questions written for it, now checked, links help (+0.267, +0.145 to +0.347), but the set is small. The app is unchanged.
 
-- Phase 5: the tuned reranker is better on the 20 link questions (+0.119), but those labels are drafts and the set is small (E013). No tuned model was exported.
+- Phase 5: the tuned reranker is better on the 20 link questions (+0.119), and those labels are now checked, but the set is small (E013). No tuned model was exported.
 - **Phase 3 labels:** 124 of 124 dev answer labels and 150 of 150 test labels are checked. 39 test keys were reworded before the run; with the earlier keys the score would be 91 instead of 92 of 110. For many dev rows Prince had the assistant's opinion in view, so this is weaker than an independent check.
 - Key facts cannot see a wrong detail: D079 counts as right although the answer states one condition the wrong way round (E012).
 - About half of the wrong test claims get no warning from the new check (E009). It found neither of the 2 wrong claims among Gemini's real ones, and on 125 dev questions its only warning was a false alarm (E012).
@@ -65,7 +65,7 @@ Phase 2: the 100 dev questions are checked, and the confirming `eval` run on 26 
 - The question-type classifier is clearly weaker than Gemini (0.788 against 0.984 macro F1). Letting the search-terms call name the kind is proposed, not built.
 - The compare and history routes have no evaluation set. The history route cannot find clauses that were deleted.
 - What the reference patterns miss is not measured.
-- **Phase 2 gate:** all 100 dev questions checked by Prince on 26 December, no label changed. For most rows they had the assistant's suggested answer in view, so this is weaker than an independent check. The confirming `eval` run with the checked file ran on 26 December: every score is the same as on 25 December. The 20 link questions are not checked.
+- **Phase 2 gate:** all 100 dev questions checked by Prince on 26 December, no label changed. For most rows they had the assistant's suggested answer in view, so this is weaker than an independent check. The confirming `eval` run with the checked file ran on 26 December: every score is the same as on 25 December. The 20 link questions were checked on 29 December, no label changed.
 - 13 of 100 questions find no right clause in the top 10, partly because everyday words miss defined terms ("video KYC" against "V-CIP").
 - Clauses without their own footnote are dated from 2016, even if their parent was inserted later (5A came in October 2023, 5A(a) is stored from February 2016).
 - 63(9)(iv) of the 2025 Direction has no wording between 28 November and 28 December 2025.
@@ -82,6 +82,6 @@ $0.00 recorded of $10.00. The program cannot see whether the key's Google projec
 ## Exact next task
 
 1. Decide what to do about the missing link between 5(1)(iv)(a) of 2025 and 3(a)(iv)(a)(1) of 2016 (known gaps). The page already warns.
-2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1) and the 20 link questions of `links_dev_v1.csv`. Then run `verify.cli report` again (saved replies are reused).
+2. Prince checks the 236 labels of `claims_dev_v1.csv` (E6.1). Then run `verify.cli report` again (saved replies are reused).
 3. After 13:30 on 28 December: finish the comparison without dates with `answering.cli eval --set test --setup no-date` (saved replies are reused). Then commit its results.
 4. Prince creates the Oracle account. Then follow `docs/DEPLOYMENT.md` and check a real answer on the server.

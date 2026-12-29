@@ -1,21 +1,21 @@
 id,question,as_of,instrument_key,relevant_paths,category,status,note
-L001,A trustee must tell us their role before some transactions. What are those transactions?,2026-12-01,rbi-nbfc-kyc-2025,37(3)|21(2)|21(5)|21(6),current,draft,needs a clause that another clause points to
-L002,"An account was opened without proper papers. How long may it run, and what check has to be finished by then?",2026-12-01,rbi-nbfc-kyc-2025,28(iii)|23|26|27,current,draft,needs a clause that another clause points to
-L003,Suspicion comes up on a simplified account. Which identity check applies then?,2026-12-01,rbi-nbfc-kyc-2025,28(viii)|23|26|27,current,draft,needs a clause that another clause points to
-L004,"Which address papers may we ask for when a customer updates KYC, and what counts as the electronic version?",2026-12-01,rbi-nbfc-kyc-2025,42(3)(iii)|5(1)(xiv)|5(1)(x),current,draft,needs a clause that another clause points to
-L005,"Do the usual limits on Aadhaar OTP accounts apply when we only refresh existing KYC, and what are those limits?",2026-12-01,rbi-nbfc-kyc-2025,42(3)(v)|25,current,draft,needs a clause that another clause points to
-L006,"Employees must keep reports secret. What sharing inside the group is still allowed, and under which policy?",2026-12-01,rbi-nbfc-kyc-2025,52|8,current,draft,needs a clause that another clause points to
-L007,Many foreign transfers from one sender go out in one batch file. What are they excused from?,2026-12-01,rbi-nbfc-kyc-2025,69(1)(ii)|69(1)(i),current,draft,needs a clause that another clause points to
-L008,Which domestic wire transfers must the sending NBFC check for complete sender details?,2026-12-01,rbi-nbfc-kyc-2025,69(2)(i)(a)|69(1)(iii)|69(1)(iv),current,draft,needs a clause that another clause points to
-L009,"How must wire transfer information be preserved, and which record rules govern it?",2026-12-01,rbi-nbfc-kyc-2025,69(3)(iii)|47,current,draft,needs a clause that another clause points to
-L010,We sell third-party insurance to a walk-in customer. From what amount do we verify identity?,2026-12-01,rbi-nbfc-kyc-2025,71(1)|21(5),current,draft,needs a clause that another clause points to
-L011,How should records of third-party product sales be maintained?,2026-12-01,rbi-nbfc-kyc-2025,71(2)|47,current,draft,needs a clause that another clause points to
-L012,A customer sends an e-version of their passport. What must we verify and how is the live photo taken?,2026-12-01,rbi-nbfc-kyc-2025,23(6)(iii)|24,current,draft,needs a clause that another clause points to
-L013,"On a video call with a sole proprietor, what extra business proofs do we need?",2026-12-01,rbi-nbfc-kyc-2025,26(2)|31|32,current,draft,needs a clause that another clause points to
-L014,"After one year, what must happen to an account opened with only an Aadhaar OTP?",2026-12-01,rbi-nbfc-kyc-2025,25(6)|23|26|27,current,draft,needs a clause that another clause points to
-L015,What do we collect from the people who act as trustees of a trust?,2026-12-01,rbi-nbfc-kyc-2025,35(7)|23,current,draft,needs a clause that another clause points to
-L016,"In a video KYC, what has to be done with the Aadhaar number we capture?",2026-12-01,rbi-nbfc-kyc-2025,27(2)(vii)|23,current,draft,needs a clause that another clause points to
-L017,"Under the 2016 Direction, from what amount was a walk-in customer's identity checked for third-party products?",2024-06-01,rbi-md-kyc-2016,67(a)|13(e),historical,draft,needs a clause that another clause points to
-L018,Could group companies share analysis of unusual transactions despite confidentiality?,2024-06-01,rbi-md-kyc-2016,49|4(b),historical,draft,needs a clause that another clause points to
-L019,"How long could a simplified account run before full checks, and which checks were they?",2024-06-01,rbi-md-kyc-2016,24(c)|16|18,historical,draft,needs a clause that another clause points to
-L020,"When did a trustee have to disclose their status for transactions, and which transactions?",2024-06-01,rbi-md-kyc-2016,33B|13(b)|13(e)|13(f),historical,draft,needs a clause that another clause points to
+L001,A trustee must tell us their role before some transactions. What are those transactions?,2026-12-01,rbi-nbfc-kyc-2025,37(3)|21(2)|21(5)|21(6),current,verified,needs a clause that another clause points to
+L002,"An account was opened without proper papers. How long may it run, and what check has to be finished by then?",2026-12-01,rbi-nbfc-kyc-2025,28(iii)|23|26|27,current,verified,needs a clause that another clause points to
+L003,Suspicion comes up on a simplified account. Which identity check applies then?,2026-12-01,rbi-nbfc-kyc-2025,28(viii)|23|26|27,current,verified,needs a clause that another clause points to
+L004,"Which address papers may we ask for when a customer updates KYC, and what counts as the electronic version?",2026-12-01,rbi-nbfc-kyc-2025,42(3)(iii)|5(1)(xiv)|5(1)(x),current,verified,needs a clause that another clause points to
+L005,"Do the usual limits on Aadhaar OTP accounts apply when we only refresh existing KYC, and what are those limits?",2026-12-01,rbi-nbfc-kyc-2025,42(3)(v)|25,current,verified,needs a clause that another clause points to
+L006,"Employees must keep reports secret. What sharing inside the group is still allowed, and under which policy?",2026-12-01,rbi-nbfc-kyc-2025,52|8,current,verified,needs a clause that another clause points to
+L007,Many foreign transfers from one sender go out in one batch file. What are they excused from?,2026-12-01,rbi-nbfc-kyc-2025,69(1)(ii)|69(1)(i),current,verified,needs a clause that another clause points to
+L008,Which domestic wire transfers must the sending NBFC check for complete sender details?,2026-12-01,rbi-nbfc-kyc-2025,69(2)(i)(a)|69(1)(iii)|69(1)(iv),current,verified,needs a clause that another clause points to
+L009,"How must wire transfer information be preserved, and which record rules govern it?",2026-12-01,rbi-nbfc-kyc-2025,69(3)(iii)|47,current,verified,needs a clause that another clause points to
+L010,We sell third-party insurance to a walk-in customer. From what amount do we verify identity?,2026-12-01,rbi-nbfc-kyc-2025,71(1)|21(5),current,verified,needs a clause that another clause points to
+L011,How should records of third-party product sales be maintained?,2026-12-01,rbi-nbfc-kyc-2025,71(2)|47,current,verified,needs a clause that another clause points to
+L012,A customer sends an e-version of their passport. What must we verify and how is the live photo taken?,2026-12-01,rbi-nbfc-kyc-2025,23(6)(iii)|24,current,verified,needs a clause that another clause points to
+L013,"On a video call with a sole proprietor, what extra business proofs do we need?",2026-12-01,rbi-nbfc-kyc-2025,26(2)|31|32,current,verified,needs a clause that another clause points to
+L014,"After one year, what must happen to an account opened with only an Aadhaar OTP?",2026-12-01,rbi-nbfc-kyc-2025,25(6)|23|26|27,current,verified,needs a clause that another clause points to
+L015,What do we collect from the people who act as trustees of a trust?,2026-12-01,rbi-nbfc-kyc-2025,35(7)|23,current,verified,needs a clause that another clause points to
+L016,"In a video KYC, what has to be done with the Aadhaar number we capture?",2026-12-01,rbi-nbfc-kyc-2025,27(2)(vii)|23,current,verified,needs a clause that another clause points to
+L017,"Under the 2016 Direction, from what amount was a walk-in customer's identity checked for third-party products?",2024-06-01,rbi-md-kyc-2016,67(a)|13(e),historical,verified,needs a clause that another clause points to
+L018,Could group companies share analysis of unusual transactions despite confidentiality?,2024-06-01,rbi-md-kyc-2016,49|4(b),historical,verified,needs a clause that another clause points to
+L019,"How long could a simplified account run before full checks, and which checks were they?",2024-06-01,rbi-md-kyc-2016,24(c)|16|18,historical,verified,needs a clause that another clause points to
+L020,"When did a trustee have to disclose their status for transactions, and which transactions?",2024-06-01,rbi-md-kyc-2016,33B|13(b)|13(e)|13(f),historical,verified,needs a clause that another clause points to

@@ -88,8 +88,6 @@ A right clause among the 16 sources:
 
 ## Link questions
 
-DRAFT: 20 labels are not checked by a person. Do not quote.
-
 20 questions in 13 independent groups. Same nDCG@10 as the saved run: 80 of 80 values.
 
 | Setup | nDCG@10 | MRR@10 | Recall@10 | Recall@16 | A right clause in the 16 |

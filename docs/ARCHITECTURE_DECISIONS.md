@@ -150,8 +150,8 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Decision:** the clauses that the 3 best hits point to are fused with the BM25 and dense lists by RRF. The number of results does not change. Links are copied into the Qdrant points, so search needs no database query.
 - **Alternatives:** add linked clauses on top of the results (more text for the model on every question); add children or whole clause families (worse on the dev questions); a reranker (Phase 5).
 - **Trade-offs:** no measurable change on general questions; it helps questions that need two linked clauses. Changing links means rebuilding the index.
-- **Later (29 December, E015):** "costs nothing" is no longer right. After the reranker, links lower nDCG@10 on general questions by about 0.03 (test and dev). Recall@16 stays the same. Whether they help the questions they were built for is unresolved (20 draft questions). The decision stays until there are new dev questions.
-- **Interview answer:** "On general questions it gives no gain and costs a little in the order. It was built for questions that need a second clause, and there I only have a small draft set. I report both."
+- **Later (29 December, E015):** "costs nothing" is no longer right. After the reranker, links lower nDCG@10 on general questions by about 0.03 (test and dev). Recall@16 stays the same. On 20 questions written to need links they add +0.267 (+0.145 to +0.347; labels checked by Prince the same day). That supports the decision but is a small set made for the purpose. How often real questions need links is unknown. The decision stays.
+- **Interview answer:** "On general questions it gives no gain and costs a little in the order. It was built for questions that need a second clause, and there it helped a lot, on a small set of 20 that I checked. I report both."
 
 ## ADR-017: PostgreSQL stays the graph store
 
@@ -248,7 +248,7 @@ Each entry: context, decision, alternatives, trade-offs, upgrade path, and how t
 - **Status:** accepted (2026-12-27), from E013.
 - **Decision:** the fine-tuned embedding model and reranker are not used. The date filter stays a hard rule in the database.
 - **Why:** on the 100 checked questions the tuned reranker is not better (-0.018, interval -0.051 to +0.016). Using it would mean one more training run on all topics, an export, a place to store it, and our own model to look after.
-- **Alternatives:** the tuned reranker (clearly better on 20 link questions with draft labels); a reranker that reads dates instead of a filter (13% outdated first hits against 0%).
+- **Alternatives:** the tuned reranker (clearly better on 20 link questions; their labels were checked on 29 December and none changed); a reranker that reads dates instead of a filter (13% outdated first hits against 0%).
 - **Trade-offs:** we give up a likely gain on questions that need cross-references.
 - **To reverse this:** more checked link questions that confirm the gain, then train once on all topics (`--fold -2`) and export to ONNX.
 - **Interview answer:** "I fine-tuned 15 models with topic-held-out folds, and the ready-made reranker was as good on my checked questions. So I shipped the simpler one."

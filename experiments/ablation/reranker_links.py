@@ -62,7 +62,7 @@ CONTRASTS: dict[str, dict[str, int]] = {
 Table = dict[str, list[float]]  # setup -> one value per question
 
 
-def search() -> None:
+def search(names: Sequence[str] = SETS) -> None:
     from qdrant_client import QdrantClient
 
     from circulartrail.retrieval.embed import FastEmbedder
@@ -95,7 +95,7 @@ def search() -> None:
         Remembering(FastReranker(cfg.rerank_model, cfg.embedding_cache_dir)),
     )
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in SETS:
+    for name in names:
         questions = read_questions(DATASETS / f"{name}.csv")
         rows = {}
         for i, q in enumerate(questions, 1):
@@ -247,4 +247,7 @@ def analyse() -> None:
 
 
 if __name__ == "__main__":
-    {"search": search, "analyse": analyse}[sys.argv[1]]()
+    if sys.argv[1] == "search":
+        search(sys.argv[2:] or SETS)  # name a question set to run only that one
+    else:
+        analyse()

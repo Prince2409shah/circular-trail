@@ -445,14 +445,14 @@ No answer had an outdated fact or cited a clause that was not in force. Citation
 
 - **Question:** E014 did not confirm a gain from the reranker (Phase 5) or the links (Phase 4). Do they help, alone or together?
 - **Setups:** base (hybrid + date + context), + reranker, + links, + both (the app). Nothing was tuned.
-- **Data:** 110 test questions (main result), 100 dev questions (they were used to choose the setup, so they can only support), 20 link questions (**draft labels**, written from the links; never mixed with the others).
+- **Data:** 110 test questions (main result), 100 dev questions (they were used to choose the setup, so they can only support), 20 link questions (written from the links, never mixed with the others; checked by Prince after the first run, see below).
 - **Commands:** `python experiments/ablation/reranker_links.py search`, then `... analyse`. Laptop, CPU, $0, no language model. Files: `evaluation/results/ablation_v1` (`report.md` has every table).
 - **Check:** all 920 nDCG@10 values are the same as in the saved runs of E001, E003, E008 and E014.
 - **Not a fresh test:** the averages of the four setups on the test set were known since E014. The plan and the rule below were written before this run, but after those averages were seen. The test set has now been read a second time, for analysis only.
 - **Rule set in advance:** a gain or loss counts as shown only if p < 0.05 on test after Holm's correction for six comparisons, and dev points the same way.
 - **Method:** questions that share a right clause are resampled together (106 groups of 110 questions), so the intervals differ a little from E014. p-values come from a sign-flip permutation test.
 
-| nDCG@10 | Test (110) | Dev (100) | Links (20, draft) |
+| nDCG@10 | Test (110) | Dev (100) | Links (20) |
 |---|---|---|---|
 | base | 0.750 | 0.696 | 0.505 |
 | + reranker | **0.799** | **0.770** | 0.485 |
@@ -480,14 +480,14 @@ No answer had an outdated fact or cited a clause that was not in force. Citation
 - **Why links cost places:** after reranking there is one main list. A linked clause that is already in it gets points from two lists and jumps up. In 8 of the 12 worse test questions the right clause fell from place 1 to place 2 or 3. With the reranker, links changed Recall@16 for no test or dev question.
 - **Answers (dev, saved replies, checked key):** 82 of 100 right with base (E002), with links (E007) and with both (E012). Base to links: no question changed. Links to both: 3 gained, 3 lost (p = 1.0). E012 also added the claim warnings. These replies used Gemini's extra search terms, which this ablation leaves out, so 94 of 100 there and 90 here are not the same measure.
 - **Test and dev together (exploratory, dev favours the chosen setup):** reranker without links +0.061 (+0.020 to +0.102); with links +0.037 (-0.005 to +0.079); links after the reranker -0.031 (-0.048 to -0.015).
-- **Link questions (draft):** with the reranker on, links raise Recall@16 from 0.571 to 0.892 (+0.137 to +0.441 for the gain). But these are 13 independent groups, the p-value after Holm is 0.181, and the questions were written to need links.
+- **Link questions:** with the reranker on, links raise nDCG@10 from 0.485 to 0.751 (+0.267, +0.145 to +0.347) and Recall@16 from 0.571 to 0.892 (+0.321, +0.137 to +0.441). 14 questions got better, 5 stayed the same, 1 got worse (nDCG@10). After Holm's correction p is 0.054 for nDCG@10 and 0.181 for Recall@16. There are only 13 independent groups.
 
 **Conclusion**
 
 | Part | Verdict | State |
 |---|---|---|
 | Links, general questions | No gain. After the reranker, a small loss in the order and no change in Recall@16 | settled for these questions |
-| Links, questions that need two clauses | Looks like a large gain | **unresolved:** 20 draft questions |
+| Links, questions that need two clauses | Large gain on 20 checked questions | **supported, not confirmed:** a small set, written to need links and used to choose the settings |
 | Reranker, search order | Positive on test and dev, not confirmed on test | **unresolved:** too few questions |
 | Reranker, answers | No more right answers on dev | measured on dev only, not on test |
 
@@ -495,3 +495,11 @@ No answer had an outdated fact or cited a clause that was not in force. Citation
 - **The app is not changed.** Choosing a setup by its test score would be tuning on the test set.
 - **Proposed, not built and not tested:** put linked clauses *behind* the reranked list, after its first places, and not fuse them into it. It should be chosen on new dev questions.
 - **Exploratory only:** the 14 changed-rule test questions go from 0.698 to 0.554 with the reranker, but the 20 on dev go from 0.806 to 0.881. The directions disagree, so this says nothing yet.
+
+### Checked link labels (29 December)
+
+- Prince went through the 20 rows of `links_dev_v1.csv` with the clause texts beside them and accepted all 20. No label changed. L009 was looked up first, the other 19 after that.
+- The app's search evaluation and the 16-source search were run again for these questions. Every score and every ranking is the same as before. That is expected: only the status of the labels changed, not the labels.
+- **What this changes:** the numbers no longer rest on unchecked labels. **What it does not change:** 20 questions in 13 groups, written from the links by the assistant. They show what links do when a question needs them, not how often users ask such questions.
+- Prince saw the suggested labels while checking. That is weaker than an independent check.
+- The same labels were used in E003, E008 and E013, whose text still calls them drafts, as they were at that time.
